@@ -83,26 +83,28 @@ export function Header({ locale }: { locale: Locale }) {
       </div>
       {open ? (
         <div className="nav-sheet lg:hidden">
-          <nav className="wrap" aria-label="Primary">
-            {links.map(([label, path]) => (
-              <Link
-                key={path}
-                href={href(locale, path)}
-                className="display"
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
-            <div className="nav-sheet-lang">
-              <p className="eyebrow">{t.nav.language}</p>
-              <LocaleSwitch label={t.nav.language} />
+          <div className="wrap nav-sheet-inner">
+            <nav className="nav-sheet-links" aria-label="Primary">
+              {links.map(([label, path]) => (
+                <Link
+                  key={path}
+                  href={href(locale, path)}
+                  className="display"
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <div className="nav-sheet-foot">
+              <div className="nav-sheet-lang">
+                <p className="nav-sheet-lang-label">{t.nav.language}</p>
+                <LocaleSwitch label={t.nav.language} variant="sheet" />
+              </div>
+              <BookButton className="btn nav-sheet-book" onOpen={() => setOpen(false)}>
+                {t.nav.book}
+              </BookButton>
             </div>
-          </nav>
-          <div className="wrap mt-8 flex flex-col items-start gap-6">
-            <BookButton className="btn" onOpen={() => setOpen(false)}>
-              {t.nav.book}
-            </BookButton>
           </div>
         </div>
       ) : null}

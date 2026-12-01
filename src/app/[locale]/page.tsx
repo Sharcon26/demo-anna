@@ -44,8 +44,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="stage">
         <div className="wrap stage-inner">
           <div className="stage-copy">
-            <p className="eyebrow" data-reveal="" data-reveal-eager="">
-              {t.home.kicker}
+            <p className="place-kicker" data-reveal="" data-reveal-eager="">
+              <span className="place-kicker-mark" aria-hidden="true" />
+              <span className="place-kicker-city">
+                <span>{t.home.kickerPlace}</span>
+                <span className="place-kicker-accent">{t.home.kickerCity}</span>
+              </span>
+              <span className="place-kicker-dot" aria-hidden="true" />
+              <span className="place-kicker-region">{t.home.kickerRegion}</span>
             </p>
             <h1 className="display mt-5" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
               {t.home.h1a} {t.home.h1b}

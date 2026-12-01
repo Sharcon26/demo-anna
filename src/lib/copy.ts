@@ -39,6 +39,9 @@ export const copy = {
     },
     home: {
       kicker: "North Miami",
+      kickerPlace: "North",
+      kickerCity: "Miami",
+      kickerRegion: "FL",
       h1a: "A clear plan,",
       h1b: "before you decide",
       h1c: "on treatment.",
@@ -298,6 +301,9 @@ export const copy = {
     },
     home: {
       kicker: "Норт-Майами",
+      kickerPlace: "Норт",
+      kickerCity: "Майами",
+      kickerRegion: "FL",
       h1a: "Сначала ясный план,",
       h1b: "потом решение",
       h1c: "о процедуре.",
@@ -558,6 +564,9 @@ export const copy = {
     },
     home: {
       kicker: "North Miami",
+      kickerPlace: "North",
+      kickerCity: "Miami",
+      kickerRegion: "FL",
       h1a: "Un plan claro",
       h1b: "antes de decidir",
       h1c: "cualquier tratamiento.",

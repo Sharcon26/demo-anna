@@ -11,7 +11,13 @@ const options: { locale: Locale; label: string; short: string }[] = [
   { locale: "es", label: "Español", short: "ES" },
 ];
 
-export function LocaleSwitch({ label }: { label: string }) {
+export function LocaleSwitch({
+  label,
+  variant = "dropdown",
+}: {
+  label: string;
+  variant?: "dropdown" | "sheet";
+}) {
   const pathname = usePathname();
   const current = localeFromPath(pathname);
   const active = options.find((item) => item.locale === current) ?? options[0];
@@ -27,7 +33,7 @@ export function LocaleSwitch({ label }: { label: string }) {
   }
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || variant === "sheet") return;
 
     const onPointer = (event: MouseEvent) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
@@ -45,7 +51,28 @@ export function LocaleSwitch({ label }: { label: string }) {
       document.removeEventListener("mousedown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, variant]);
+
+  if (variant === "sheet") {
+    return (
+      <div className="locale-sheet" role="group" aria-label={label}>
+        {options.map((item) => {
+          const selected = item.locale === current;
+          return (
+            <Link
+              key={item.locale}
+              href={switchLocale(pathname, item.locale)}
+              hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
+              aria-current={selected ? "true" : undefined}
+              className={`locale-sheet-link${selected ? " is-current" : ""}`}
+            >
+              {item.short}
+            </Link>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div className={`locale-switch${open ? " is-open" : ""}`} ref={root}>

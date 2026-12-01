@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Manrope, Piazzolla } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
@@ -9,7 +9,7 @@ const manrope = Manrope({
   weight: ["400", "500", "600"],
 });
 
-const cormorant = Cormorant_Garamond({
+const piazzolla = Piazzolla({
   variable: "--font-cormorant",
   subsets: ["latin", "cyrillic"],
   weight: ["500", "600"],
@@ -33,7 +33,7 @@ export default async function RootLayout({
   const locale = (await headers()).get("x-locale") ?? "en";
 
   return (
-    <html lang={locale} className={`${manrope.variable} ${cormorant.variable}`}>
+    <html lang={locale} className={`${manrope.variable} ${piazzolla.variable}`}>
       <body className="min-h-screen bg-ivory text-espresso antialiased">{children}</body>
     </html>
   );
