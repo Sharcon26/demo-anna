@@ -1,6 +1,6 @@
 import { BookButton } from "@/components/book-modal";
 import { PageIntro } from "@/components/shell";
-import { tx } from "@/lib/content";
+import { homeFaq, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
@@ -73,6 +73,19 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
             {t.first.policy}
           </Link>
         </article>
+      </section>
+      <section className="wrap pb-14 md:pb-20">
+        <p className="eyebrow" data-reveal="">
+          {t.home.faq}
+        </p>
+        <div className="faq mt-4 max-w-2xl" data-reveal="" data-reveal-delay="1">
+          {homeFaq.map((item) => (
+            <details key={item.q.en}>
+              <summary>{item.q[raw]}</summary>
+              <p className="mt-3 text-sm leading-6">{item.a[raw]}</p>
+            </details>
+          ))}
+        </div>
       </section>
     </main>
   );

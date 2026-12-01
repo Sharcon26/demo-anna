@@ -147,9 +147,9 @@ export default async function ServicePage({
 
       <div className="wrap service-grid mt-14">
         <article data-reveal="">
-          <h2 className="eyebrow">{tx("What it addresses", "С чем работает", "Qué trata")[locale]}</h2>
+          <h2 className="eyebrow">{tx("What it's for", "Для чего подходит", "Para qué sirve")[locale]}</h2>
           <p className="lede mt-4">{service.summary[locale]}</p>
-          <h2 className="eyebrow mt-14">{tx("How it is planned", "Как это планируют", "Cómo se planifica")[locale]}</h2>
+          <h2 className="eyebrow mt-14">{tx("How we plan it", "Как мы составляем план", "Cómo lo planificamos")[locale]}</h2>
           <p className="prose mt-4">{service.body[locale]}</p>
           {options.length ? (
             <>
@@ -175,15 +175,15 @@ export default async function ServicePage({
               </li>
             ))}
           </ul>
-          <h2 className="eyebrow mt-14">{tx("Who plans it", "Кто планирует", "Quién lo planifica")[locale]}</h2>
+          <h2 className="eyebrow mt-14">{tx("Who's involved", "Кто ведёт приём", "Quién participa")[locale]}</h2>
           <p className="mt-4 max-w-xl text-sm leading-6">
             {tx(
-              "A provider signs off after a consultation. Names are confirmed at the visit, not published here.",
-              "Врач утверждает план после консультации. Имена называют на визите, здесь их нет.",
-              "Un proveedor confirma el plan después de la consulta. Los nombres se dicen en la visita, no aquí.",
+              "A provider confirms the plan after consultation. Staff names and licenses are confirmed at the visit — they aren't listed on this site.",
+              "План подтверждает врач после консультации. Имена специалистов и номера лицензий называют на приёме — на сайте их нет.",
+              "Un profesional confirma el plan después de la consulta. Los nombres y las licencias se confirman en la visita; no aparecen en este sitio.",
             )[locale]}
           </p>
-          <h2 className="eyebrow mt-14">{tx("Before treatment", "До процедуры", "Antes del tratamiento")[locale]}</h2>
+          <h2 className="eyebrow mt-14">{tx("Before you start", "Перед процедурой", "Antes de empezar")[locale]}</h2>
           <p className="mt-4 max-w-xl text-sm leading-6">{t.service.note}</p>
           <h2 className="eyebrow mt-14">{t.service.questions}</h2>
           <div className="faq mt-4 max-w-xl">

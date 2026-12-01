@@ -48,8 +48,8 @@ export function PriceBoard({ locale }: { locale: Locale }) {
         <p className="mt-3 max-w-xl text-sm leading-6">
           {tx(
             "Neurotoxin, filler and a full-face plan. The amount is confirmed before treatment.",
-            "Нейротоксин, филлер и план на всё лицо. Объём подтверждают до процедуры.",
-            "Neurotoxina, relleno y un plan de rostro. La cantidad se confirma antes del tratamiento.",
+            "Нейротоксин, филлер и план для всего лица. Объём подтверждаем до процедуры.",
+            "Neurotoxina, relleno y un plan de rostro completo. La cantidad se confirma antes del tratamiento.",
           )[locale]}
         </p>
         <p className="price-subhead">{tx("Neurotoxin", "Нейротоксин", "Neurotoxina")[locale]}</p>
@@ -83,8 +83,8 @@ export function PriceBoard({ locale }: { locale: Locale }) {
         <p className="mt-3 max-w-xl text-sm leading-6">
           {tx(
             "Skin quality work. The figure is set for your skin at consultation.",
-            "Работа с качеством кожи. Цифру назначают под вашу кожу на консультации.",
-            "Trabajo de calidad de la piel. La cifra se fija para tu piel en la consulta.",
+            "Работа с качеством кожи. Итоговую сумму подбираем под вашу кожу на консультации.",
+            "Trabajo sobre la calidad de la piel. La cifra se define para tu piel en la consulta.",
           )[locale]}
         </p>
         {skinBoosters ? (
@@ -135,7 +135,7 @@ export function PriceBoard({ locale }: { locale: Locale }) {
               <p className="mt-4 max-w-md text-sm leading-6">
                 {tx(
                   "Tone, redness, acne and texture. The area and the plan change the total.",
-                  "Тон, покраснение, акне и текстура. Зона и план меняют итог.",
+                  "Тон, покраснение, акне и текстура. Зона и план влияют на итоговую стоимость.",
                   "Tono, rojez, acné y textura. La zona y el plan cambian el total.",
                 )[locale]}
               </p>
@@ -167,8 +167,8 @@ export function PriceBoard({ locale }: { locale: Locale }) {
         <p className="mt-3 max-w-xl text-sm leading-6">
           {tx(
             "IV formulas and small areas. Not a weight-loss program.",
-            "Составы IV и небольшие зоны. Это не программа похудения.",
-            "Fórmulas IV y zonas pequeñas. No es un programa para bajar de peso.",
+            "Капельницы и локальные зоны. Это не программа снижения веса.",
+            "Fórmulas IV y zonas localizadas. No es un programa para bajar de peso.",
           )[locale]}
         </p>
         <div className="mt-6">

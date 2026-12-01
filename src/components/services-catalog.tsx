@@ -178,7 +178,7 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                 <p className="mt-6 text-sm leading-6">
                   {tx(
                     "Assessment, plan and full cost before any treatment.",
-                    "Осмотр, план и полная стоимость до любой процедуры.",
+                    "Осмотр, план и полная стоимость — до любой процедуры.",
                     "Evaluación, plan y costo completo antes de cualquier tratamiento.",
                   )[locale]}
                 </p>

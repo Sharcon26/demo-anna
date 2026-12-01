@@ -1883,62 +1883,72 @@ input[type="checkbox"] {
   transform: translateX(0.28rem);
 }
 
-.family-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.1rem;
-  width: 100%;
-  max-width: 26rem;
-  margin-top: 1.15rem;
-  border: 1.5px solid var(--espresso);
-  background: var(--paper);
-  padding: 0.95rem 1.15rem;
-  color: var(--espresso);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  transition:
-    color 180ms ease,
-    background 180ms ease,
-    border-color 180ms ease;
-}
-
-.family-cta::after {
-  content: "→";
-  color: currentColor;
-  transition: transform 200ms var(--motion-ease, ease);
-}
-
-.family-cta:hover {
-  background: var(--espresso);
-  border-color: var(--espresso);
-  color: var(--ivory);
-}
-
-.family-cta:hover::after {
-  transform: translateX(0.28rem);
-}
-
 .family-pair {
   display: grid;
   gap: 2rem;
+  align-items: stretch;
 }
 
 .feature-plate {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
 }
 
 .feature-plate .family-photo {
-  min-height: 18rem;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  height: auto;
 }
 
 .feature-meta {
-  display: grid;
-  gap: 0.15rem;
-  align-content: start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+}
+
+.feature-meta .family-blurb {
+  max-width: none;
+}
+
+.feature-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+  background: none;
+  border: 0;
+  color: var(--espresso);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.feature-cta::after {
+  content: "→";
+  flex: none;
+  text-decoration: none;
+  color: var(--accent);
+  transition: transform 200ms var(--motion-ease, ease);
+}
+
+.feature-cta:hover {
+  color: var(--accent);
+}
+
+.feature-cta:hover::after {
+  transform: translateX(0.25rem);
 }
 
 .feature-service {
@@ -2063,6 +2073,35 @@ input[type="checkbox"] {
 
 .close-still {
   height: min(60vw, 22rem);
+}
+
+.home-place {
+  background: var(--ivory);
+  color: var(--espresso);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-place-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+  padding-block: 3rem 3.5rem;
+}
+
+.home-place-copy {
+  max-width: 28rem;
+}
+
+.home-place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.home-place-photo {
+  height: min(68vw, 22rem);
 }
 
 .role-list {
@@ -2414,22 +2453,148 @@ input[type="checkbox"] {
   height: 1.5rem;
 }
 
-.contact-facts {
-  display: grid;
-  gap: 1.6rem;
-  max-width: 34rem;
+.contact-page {
+  background: var(--ivory);
+  color: var(--espresso);
 }
 
-.contact-facts dd a {
+.contact-main {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-wrap {
+  padding: 2rem 0 2.5rem;
+}
+
+.contact-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.contact-layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.contact-panel {
+  display: grid;
+  gap: 0;
+}
+
+.contact-block {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-block:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-block .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.contact-address {
+  display: grid;
+  gap: 0.05rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.contact-inline-link {
+  margin-top: 0.45rem;
+}
+
+.contact-hours {
+  display: grid;
+  max-width: 20rem;
+  margin-top: 0.15rem;
+}
+
+.contact-hours li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.28rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.contact-hours li span:last-child {
+  color: var(--warm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.contact-phone {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.contact-phone a,
+.contact-email a {
   color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-.contact-stills {
-  display: grid;
+.contact-email {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
-.contact-stills .shot {
-  height: min(70vw, 22rem);
+.contact-note {
+  max-width: 28rem;
+  margin-top: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--warm);
+}
+
+.contact-map {
+  position: relative;
+  overflow: hidden;
+  height: min(52vw, 15.5rem);
+  border: 1px solid var(--line);
+  background: var(--linen);
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.35) contrast(0.95) saturate(0.75);
+}
+
+.contact-book {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-book-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+}
+
+.contact-book-form {
+  margin-top: 1rem;
 }
 
 .treat-panel {
@@ -2505,10 +2670,12 @@ input[type="checkbox"] {
   .family-pair {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
+    align-items: stretch;
   }
 
   .feature-plate .family-photo {
-    min-height: 22rem;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
   }
 
   .family-wellness {
@@ -2572,6 +2739,17 @@ input[type="checkbox"] {
     height: 26rem;
   }
 
+  .home-place-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2.5rem 3rem;
+    padding-block: 3.5rem 4rem;
+    align-items: center;
+  }
+
+  .home-place-photo {
+    height: 28rem;
+  }
+
   .price-feature {
     grid-template-columns: 1.2fr 0.8fr;
     align-items: end;
@@ -2579,12 +2757,28 @@ input[type="checkbox"] {
     padding: 2.5rem 0;
   }
 
-  .contact-stills {
-    grid-template-columns: 1.35fr 0.65fr;
+  .contact-wrap {
+    padding: 2.25rem 0 2.75rem;
   }
 
-  .contact-stills .shot {
-    height: 24rem;
+  .contact-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 1.5rem 2rem;
+    align-items: stretch;
+    margin-top: 1.75rem;
+  }
+
+  .contact-map {
+    height: auto;
+    min-height: 18rem;
+    max-height: 22rem;
+  }
+
+  .contact-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .treat-grid {

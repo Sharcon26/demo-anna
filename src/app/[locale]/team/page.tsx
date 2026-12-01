@@ -45,7 +45,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
 
       <div className="wrap mt-14 md:mt-20">
         <p className="eyebrow" data-reveal="">
-          {tx("Roles on the visit", "Роли на визите", "Roles en la visita")[raw]}
+          {t.team.rolesKicker}
         </p>
         <div className="role-list mt-6">
           {team.map((person, index) => (
