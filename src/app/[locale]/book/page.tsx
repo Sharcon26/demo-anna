@@ -1,9 +1,10 @@
 import { BookForm } from "@/components/book-form";
-import { Kicker } from "@/components/shell";
-import { clinic } from "@/lib/content";
+import { PageIntro } from "@/components/shell";
+import { clinic, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -30,18 +31,31 @@ export default async function BookPage({
   const t = getCopy(raw);
 
   return (
-    <main className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <Kicker index="07">{t.book.kicker}</Kicker>
-        <h1 className="mt-4 text-5xl font-extralight tracking-tight md:text-7xl">{t.book.title}</h1>
-        <p className="mt-6 max-w-md text-base leading-7 text-mist">{t.book.lead}</p>
-        <p className="mt-10 text-[11px] uppercase tracking-[0.2em] text-mist">{t.book.call}</p>
-        <a href={clinic.phoneHref} className="mt-2 block text-3xl font-light">
-          {clinic.phone}
-        </a>
-        <p className="mt-2 text-sm text-mist">{clinic.timezone[raw]}</p>
+    <main className="wrap py-14 md:py-20">
+      <div className="split">
+        <div>
+          <PageIntro kicker={t.book.kicker} title={t.book.title} lede={t.book.lead} />
+          <div className="price-stamp mt-10 w-fit">
+            <span className="eyebrow">{t.book.call}</span>
+            <a href={clinic.phoneHref} className="price mt-2 block text-5xl">
+              {clinic.phone}
+            </a>
+            <small className="mt-3 block text-xs tracking-[0.08em] uppercase">{clinic.timezone[raw]}</small>
+          </div>
+          <p className="mt-6 text-sm">{clinic.address}</p>
+          <p className="mt-1 text-sm">{clinic.hours[raw]}</p>
+        </div>
+        <BookForm locale={raw} service={service} />
       </div>
-      <BookForm locale={raw} service={service} />
+      <figure className="shot page-still mt-16">
+        <Image
+          src="/photos/svc-skin-boosters.webp"
+          alt={tx("A drop of serum on skin.", "Капля сыворотки на коже.", "Una gota de sérum sobre la piel.")[raw]}
+          fill
+          sizes="100vw"
+          className="object-cover object-[32%_38%]"
+        />
+      </figure>
     </main>
   );
 }

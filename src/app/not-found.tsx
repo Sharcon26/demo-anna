@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6">
+    <main className="wrap flex min-h-screen flex-col justify-center py-24">
       <Logo locale="en" />
-      <h1 className="mt-10 text-5xl font-extralight tracking-tight">This page is not on the map.</h1>
-      <p className="mt-4 text-mist">The address does not match a treatment, a price or the clinic.</p>
-      <Link href="/" className="mt-8 text-[12px] uppercase tracking-[0.18em] underline">
+      <h1 className="display mt-10 max-w-xl text-5xl md:text-7xl">This page is not on the map.</h1>
+      <p className="mt-4 max-w-md text-warm">The address does not match a treatment, a price or the clinic.</p>
+      <Link href="/" className="btn mt-8 w-fit">
         Back to the house
       </Link>
     </main>

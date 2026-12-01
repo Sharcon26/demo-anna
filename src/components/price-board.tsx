@@ -1,56 +1,90 @@
-"use client";
-
-import { priceGroups } from "@/lib/content";
+import { priceGroups, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/locale";
-import { useState } from "react";
+import Image from "next/image";
+
+const shots: Record<string, { src: string; focus: string; alt: ReturnType<typeof tx> }> = {
+  consult: {
+    src: "/reception.jpg",
+    focus: "object-center",
+    alt: tx(
+      "Reception desk and the clinic wordmark.",
+      "Стойка ресепшен и название клиники.",
+      "Recepción y el nombre de la clínica.",
+    ),
+  },
+  tox: {
+    src: "/photos/svc-neurotoxins.webp",
+    focus: "object-center",
+    alt: tx(
+      "Close view of a forehead during an injection.",
+      "Крупный план лба во время инъекции.",
+      "Primer plano de la frente durante una inyección.",
+    ),
+  },
+  filler: {
+    src: "/photos/svc-lip-filler.webp",
+    focus: "object-[22%_42%]",
+    alt: tx("Close portrait of lips.", "Крупный план губ.", "Retrato cercano de los labios."),
+  },
+  protocols: {
+    src: "/photos/svc-aerolase-laser.webp",
+    focus: "object-center",
+    alt: tx(
+      "A laser handpiece held near a cheek.",
+      "Лазерная насадка у щеки.",
+      "Una pieza de láser junto a una mejilla.",
+    ),
+  },
+};
 
 export function PriceBoard({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
-  const [active, setActive] = useState(priceGroups[0].id);
-  const group = priceGroups.find((item) => item.id === active) ?? priceGroups[0];
-  const lead = group.items[0];
-  const rest = group.items.slice(1);
 
   return (
-    <div className="mt-12">
-      <div className="flex gap-2 overflow-x-auto pb-2">
-        {priceGroups.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="chip shrink-0"
-            aria-pressed={item.id === active}
-            onClick={() => setActive(item.id)}
-          >
-            {item.title[locale]}
-          </button>
+    <div className="mt-10">
+      <nav className="jump" aria-label={t.pricing.kicker}>
+        {priceGroups.map((group, index) => (
+          <a key={group.id} href={`#${group.id}`}>
+            <small>
+              0{index + 1} · {group.items[0]?.price}
+            </small>
+            <span>{group.title[locale]}</span>
+          </a>
+        ))}
+      </nav>
+      <div className="mt-12 space-y-16">
+        {priceGroups.map((group) => (
+          <section key={group.id} id={group.id} className="scroll-mt-28">
+            <div className={shots[group.id] ? "price-head" : undefined}>
+              {shots[group.id] ? (
+                <figure className="shot price-shot">
+                  <Image
+                    src={shots[group.id].src}
+                    alt={shots[group.id].alt[locale]}
+                    fill
+                    sizes="(min-width: 900px) 18rem, 100vw"
+                    className={`object-cover ${shots[group.id].focus}`}
+                  />
+                </figure>
+              ) : null}
+              <h2 className="display text-4xl md:text-6xl">{group.title[locale]}</h2>
+            </div>
+            <div className="mt-4">
+              {group.items.map((item) => (
+                <article key={item.name.en} className="index-row">
+                  <span>
+                    <span className="block text-lg">{item.name[locale]}</span>
+                    <small>{item.detail[locale]}</small>
+                  </span>
+                  <span className="price text-3xl">{item.price}</span>
+                </article>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
-
-      <article className="metal-stroke mt-6 grid gap-6 p-7 md:grid-cols-[1.4fr_auto] md:items-end md:p-10">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-terra">{group.title[locale]}</p>
-          <h2 className="mt-3 text-4xl font-extralight tracking-tight md:text-5xl">{lead.name[locale]}</h2>
-          <p className="mt-3 max-w-lg text-sm leading-6 text-mist">{lead.detail[locale]}</p>
-        </div>
-        <p className="display text-4xl tabular-nums text-terra md:text-5xl">{lead.price}</p>
-      </article>
-
-      {rest.length ? (
-        <ul className="mt-4 grid gap-3 md:grid-cols-2">
-          {rest.map((item) => (
-            <li key={item.name.en} className="card flex items-end justify-between gap-4 rounded-[1.4rem] p-5">
-              <div>
-                <p className="text-lg font-light">{item.name[locale]}</p>
-                <p className="mt-1 text-sm leading-6 text-mist">{item.detail[locale]}</p>
-              </div>
-              <p className="shrink-0 text-sm tabular-nums text-terra">{item.price}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <p className="mt-6 text-xs uppercase tracking-[0.16em] text-mist">{t.pricing.unit}</p>
+      <p className="mt-8 text-sm text-warm">{t.pricing.unit}</p>
     </div>
   );
 }

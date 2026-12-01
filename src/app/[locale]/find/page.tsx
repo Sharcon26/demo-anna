@@ -1,8 +1,10 @@
 import { Finder } from "@/components/finder";
-import { Kicker } from "@/components/shell";
+import { PageIntro } from "@/components/shell";
+import { tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -22,10 +24,18 @@ export default async function FindPage({ params }: { params: Promise<{ locale: s
   const t = getCopy(raw);
 
   return (
-    <main className="mx-auto max-w-[980px] px-5 py-16 md:px-8 md:py-24">
-      <Kicker>{t.find.kicker}</Kicker>
-      <h1 className="mt-4 text-5xl font-extralight tracking-tight md:text-6xl">{t.find.title}</h1>
-      <div className="mt-14">
+    <main className="wrap py-14 md:py-20">
+      <PageIntro kicker={t.find.kicker} title={t.find.title} />
+      <div className="find-layout mt-12">
+        <figure className="shot find-still">
+          <Image
+            src="/photos/svc-dermal-fillers.webp"
+            alt={tx("Profile portrait of a face.", "Портрет лица в профиль.", "Retrato de un rostro de perfil.")[raw]}
+            fill
+            sizes="(min-width: 900px) 36vw, 100vw"
+            className="object-cover object-[center_28%]"
+          />
+        </figure>
         <Finder locale={raw} />
       </div>
     </main>

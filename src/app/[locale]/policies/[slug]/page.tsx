@@ -1,7 +1,10 @@
-import { Kicker } from "@/components/shell";
+import { PageIntro } from "@/components/shell";
 import { getCopy } from "@/lib/copy";
-import { isLocale, locales, pageMeta } from "@/lib/locale";
+import { href, isLocale, locales, pageMeta } from "@/lib/locale";
+import { tx } from "@/lib/content";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const slugs = ["privacy", "booking", "terms", "accessibility"] as const;
@@ -45,14 +48,46 @@ export default async function PolicyPage({
   } as const;
   const [title, paragraphs] = map[slug as keyof typeof map];
 
+  const titles = {
+    privacy: t.legal.privacyTitle,
+    booking: t.legal.bookingTitle,
+    terms: t.legal.termsTitle,
+    accessibility: t.legal.accessTitle,
+  } as const;
+
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-      <Kicker>{t.footer.legal}</Kicker>
-      <h1 className="mt-4 text-5xl font-extralight tracking-tight">{title}</h1>
-      <div className="mt-10 space-y-6 text-base leading-7 text-mist">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+    <main className="wrap py-14 md:py-20">
+      <div className="policy-layout">
+        <div className="policy-nav">
+          <nav aria-label={t.footer.legal}>
+            {slugs.map((item) => (
+              <Link key={item} href={href(raw, `/policies/${item}`)} aria-current={item === slug ? "page" : undefined}>
+                {titles[item]}
+              </Link>
+            ))}
+          </nav>
+          <figure className="shot team-still mt-8">
+          <Image
+            src="/reception.jpg"
+            alt={tx(
+              "Reception desk and the clinic wordmark.",
+              "Стойка ресепшен и название клиники.",
+              "Recepción y el nombre de la clínica.",
+            )[raw]}
+            fill
+            sizes="(min-width: 900px) 16rem, 100vw"
+            className="object-cover"
+          />
+          </figure>
+        </div>
+        <article>
+          <PageIntro kicker={t.footer.legal} title={title} />
+          <div className="prose mt-10 space-y-6">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </article>
       </div>
     </main>
   );

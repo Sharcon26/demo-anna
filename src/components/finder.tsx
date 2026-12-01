@@ -1,5 +1,6 @@
 "use client";
 
+import { BookButton } from "@/components/book-modal";
 import { concerns, services, type ConcernId } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
@@ -20,11 +21,11 @@ export function Finder({ locale }: { locale: Locale }) {
     <div>
       {step < 3 ? (
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-terra">
+          <p className="eyebrow">
             {t.find.step} {step + 1} {t.find.of} 3
           </p>
-          <h2 className="mt-4 max-w-3xl text-4xl font-extralight tracking-tight md:text-6xl">{questions[step]}</h2>
-          <div className="mt-10 grid gap-3">
+          <h2 className="display mt-4 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]">{questions[step]}</h2>
+          <div className="mt-10">
             {step === 0
               ? concerns.map((item) => (
                   <Choice
@@ -50,7 +51,7 @@ export function Finder({ locale }: { locale: Locale }) {
                     }}
                   >
                     <span className="block">{title}</span>
-                    <span className="mt-1 block text-sm normal-case tracking-normal text-mist">{body}</span>
+                    <span className="mt-1 block font-sans text-sm tracking-normal text-warm">{body}</span>
                   </Choice>
                 ))
               : null}
@@ -65,36 +66,34 @@ export function Finder({ locale }: { locale: Locale }) {
                     }}
                   >
                     <span className="block">{title}</span>
-                    <span className="mt-1 block text-sm normal-case tracking-normal text-mist">{body}</span>
+                    <span className="mt-1 block font-sans text-sm tracking-normal text-warm">{body}</span>
                   </Choice>
                 ))
               : null}
           </div>
           {step > 0 ? (
-            <button type="button" className="mt-8 text-[11px] uppercase tracking-[0.18em] text-mist" onClick={() => setStep((value) => value - 1)}>
+            <button type="button" className="link-quiet mt-8" onClick={() => setStep((value) => value - 1)}>
               {t.find.back}
             </button>
           ) : null}
         </div>
       ) : (
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-terra">{t.find.result}</p>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-mist">{t.find.resultNote}</p>
-          <ul className="mt-8 divide-y divide-line border-y border-line">
+          <p className="eyebrow">{t.find.result}</p>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-warm">{t.find.resultNote}</p>
+          <div className="mt-8">
             {matches.map((service) => (
-              <li key={service.slug} className="flex items-end justify-between gap-6 py-6">
-                <Link href={href(locale, `/services/${service.slug}`)} className="text-3xl font-extralight">
-                  {service.name[locale]}
-                </Link>
-                <span className="tabular-nums">{service.price}</span>
-              </li>
+              <Link key={service.slug} href={href(locale, `/services/${service.slug}`)} className="index-row">
+                <span className="display text-3xl">{service.name[locale]}</span>
+                <span className="price text-3xl">{service.price}</span>
+              </Link>
             ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href={href(locale, concern ? `/book?service=${matches[0]?.slug ?? ""}` : "/book")} className="btn">
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <BookButton service={matches[0]?.slug} className="btn">
               {t.nav.book}
-            </Link>
-            <button type="button" className="text-[12px] uppercase tracking-[0.18em] text-mist" onClick={() => setStep(0)}>
+            </BookButton>
+            <button type="button" className="link-quiet" onClick={() => setStep(0)}>
               {t.find.back}
             </button>
           </div>
@@ -114,13 +113,7 @@ function Choice({
   selected: boolean;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-[1.4rem] border px-5 py-5 text-left text-xl font-light uppercase tracking-[0.08em] ${
-        selected ? "border-terra bg-terra/10" : "border-line bg-ink hover:border-snake/40"
-      }`}
-    >
+    <button type="button" onClick={onClick} className={`choice ${selected ? "is-on" : ""}`}>
       {children}
     </button>
   );

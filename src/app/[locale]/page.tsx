@@ -1,11 +1,9 @@
-import { Reviews } from "@/components/reviews";
-import { SignatureReel } from "@/components/signature-reel";
-import { Kicker } from "@/components/shell";
-import { clinic, concerns, homeFaq, team, tx } from "@/lib/content";
+import { BookButton } from "@/components/book-modal";
+import { clinic, concerns, getService, homeFaq, team, tx } from "@/lib/content";
 import { getCopy, metaCopy } from "@/lib/copy";
-import { brands, signatures } from "@/lib/showcase";
 import { href, isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -23,240 +21,328 @@ export async function generateMetadata({
   };
 }
 
+const plates = [
+  {
+    slug: "dermal-fillers",
+    lead: true,
+    src: "/photos/svc-dermal-fillers.webp",
+    focus: "object-[center_28%]",
+    alt: tx("Profile portrait of a face.", "Портрет лица в профиль.", "Retrato de un rostro de perfil."),
+  },
+  {
+    slug: "neurotoxins",
+    src: "/photos/svc-neurotoxins.webp",
+    focus: "object-center",
+    alt: tx(
+      "Close view of a forehead during an injection.",
+      "Крупный план лба во время инъекции.",
+      "Primer plano de la frente durante una inyección.",
+    ),
+  },
+  {
+    slug: "aerolase",
+    src: "/photos/svc-aerolase-laser.webp",
+    focus: "object-center",
+    alt: tx(
+      "A laser handpiece held near a cheek.",
+      "Лазерная насадка у щеки.",
+      "Una pieza de láser junto a una mejilla.",
+    ),
+  },
+  {
+    slug: "skin-boosters",
+    src: "/photos/svc-skin-boosters.webp",
+    focus: "object-[32%_38%]",
+    alt: tx("A drop of serum on skin.", "Капля сыворотки на коже.", "Una gota de sérum sobre la piel."),
+  },
+  {
+    slug: "lip-filler",
+    src: "/photos/svc-lip-filler.webp",
+    focus: "object-[22%_42%]",
+    alt: tx("Close portrait of lips.", "Крупный план губ.", "Retrato cercano de los labios."),
+  },
+] as const;
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw;
   const t = getCopy(locale);
-  const h1Lines = {
-    en: ["Natural results,", "guided by", "medical expertise"],
-    ru: ["Естественный результат", "под врачебным", "контролем"],
-    es: ["Resultados naturales,", "con criterio", "médico"],
-  }[locale];
-  const concernPhoto: Record<string, string> = {
-    lines: "/photos/svc-neurotoxins.webp",
-    volume: "/photos/svc-dermal-fillers.webp",
-    lips: "/photos/svc-lip-filler.webp",
-    skin: "/photos/svc-skin-boosters.webp",
-    pigment: "/photos/svc-aerolase-laser.webp",
-    acne: "/photos/svc-facials-peels.webp",
-    body: "/photos/lounge.webp",
-    wellness: "/photos/lounge.webp",
-  };
-  const lead = tx(
-    "A medical spa in Miami for Botox, fillers, skin and laser. The plan starts with a consultation. Sometimes the honest answer is “not now”.",
-    "Медицинский спа в Майами: ботокс, филлеры, кожа и лазер. Всё начинается с консультации. Иногда честный ответ — «не сейчас».",
-    "Un medical spa en Miami para bótox, rellenos, piel y láser. Todo empieza con una consulta. A veces la respuesta honesta es «ahora no».",
-  )[locale];
+  const consult = getService("consultation");
+  const shown = new Set<string>(plates.map((plate) => plate.slug));
+  const rest = ["consultation", "facial-balancing", "collagen", "body", "iv-therapy"]
+    .map((slug) => getService(slug))
+    .filter((item) => item && !shown.has(item.slug));
 
   return (
     <main>
-      <section className="hero-stage">
-        <div className="hero-copy">
-          <p className="hero-fade text-[11px] uppercase tracking-[0.28em] text-terra" style={{ animationDelay: "0.05s" }}>
-            {tx("North Miami · Aesthetic & Wellness", "Норт-Майами · эстетика и здоровье", "North Miami · estética y bienestar")[locale]}
-          </p>
-          <h1 className="display mt-6 text-5xl leading-[1.02] md:text-7xl">
-            {h1Lines.map((line, index) => (
-              <span key={line} className="hero-line">
-                <span style={{ animationDelay: `${0.12 + index * 0.14}s` }}>{line}</span>
-              </span>
-            ))}
+      <section className="wrap stage">
+        <div className="stage-copy">
+          <p className="eyebrow">{tx("North Miami", "Норт-Майами", "North Miami")[locale]}</p>
+          <h1 className="display mt-5">
+            {tx("Beauty is personal.", "Красота — личное.", "La belleza es personal.")[locale]}
+            <em className="mt-2 block">
+              {tx("Your care should be too.", "И уход — тоже.", "El cuidado, también.")[locale]}
+            </em>
           </h1>
-          <p className="hero-fade mt-6 max-w-md text-base leading-7 text-mist" style={{ animationDelay: "0.62s" }}>
-            {lead}
+          <p className="lede mt-7 max-w-md">
+            {tx(
+              "A medical spa in North Miami for Botox, fillers, skin and laser. The plan starts with a consultation.",
+              "Медицинский спа в Норт-Майами: ботокс, филлеры, кожа и лазер. Всё начинается с консультации.",
+              "Un medical spa en North Miami para bótox, rellenos, piel y láser. Todo empieza con una consulta.",
+            )[locale]}
           </p>
-          <div className="hero-fade mt-8 flex flex-wrap items-center gap-5" style={{ animationDelay: "0.78s" }}>
-            <Link href={href(locale, "/book")} className="btn">
-              {t.nav.book}
-            </Link>
-            <Link href={href(locale, "/services")} className="text-[12px] uppercase tracking-[0.18em] text-snake">
-              {tx("See the menu", "Смотреть меню", "Ver la carta")[locale]}
-            </Link>
-          </div>
-          <dl className="hero-fade mt-12 grid max-w-lg grid-cols-2 gap-6 border-t border-line pt-6" style={{ animationDelay: "0.92s" }}>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.18em] text-mist">{tx("Consultation", "Консультация", "Consulta")[locale]}</dt>
-              <dd className="display mt-2 text-3xl text-terra">$250</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.18em] text-mist">{tx("By appointment", "По записи", "Con cita")[locale]}</dt>
-              <dd className="mt-2 text-sm leading-6">{clinic.hours[locale]}</dd>
-            </div>
-          </dl>
-        </div>
-        <img src="/photos/model-full.webp" alt="" className="hero-photo" />
-      </section>
-
-      <section className="marquee border-y border-line" aria-label={brands.join(", ")}>
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="marquee-set" aria-hidden={copy === 1}>
-              {brands.map((brand) => (
-                <li key={`${copy}-${brand}`}>{brand}</li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-b border-line">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-8">
-          <h2 className="display text-3xl leading-none md:text-4xl">
-            {tx("Treatments and prices", "Процедуры и цены", "Tratamientos y precios")[locale]}
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            <Link href={href(locale, "/services")} className="btn">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <BookButton className="btn">{t.nav.book}</BookButton>
+            <Link href={href(locale, "/services")} className="btn-text">
               {t.nav.services}
             </Link>
-            <Link href={href(locale, "/pricing")} className="btn btn-ghost">
-              {t.nav.pricing}
-            </Link>
           </div>
+          <p className="mt-8 max-w-sm text-sm leading-6 text-warm">
+            {clinic.address}
+            <span className="mx-2">/</span>
+            {clinic.hours[locale]}
+          </p>
         </div>
+        <figure className="stage-photo">
+          <div className="shot stage-frame">
+            <Image
+              src="/photos/svc-lip-filler.webp"
+              alt={tx(
+                "Close portrait of lips and the lower face.",
+                "Крупный план губ и нижней части лица.",
+                "Retrato cercano de los labios y el tercio inferior.",
+              )[locale]}
+              fill
+              priority
+              sizes="(min-width: 900px) 48vw, 100vw"
+              className="object-cover object-[22%_42%]"
+            />
+            <span className="stage-tag">{tx("By appointment", "По записи", "Con cita")[locale]}</span>
+            {consult ? (
+              <Link href={href(locale, "/services/consultation")} className="stage-fact">
+                <span>
+                  <span className="eyebrow">{consult.name[locale]}</span>
+                  <small>{consult.unit[locale]}</small>
+                </span>
+                <span className="price">{consult.price}</span>
+              </Link>
+            ) : null}
+          </div>
+        </figure>
       </section>
 
-      <section className="reveal mx-auto grid max-w-[1440px] gap-10 px-5 py-16 md:grid-cols-[0.7fr_1.3fr] md:px-8 md:py-24">
-        <div>
-          <Kicker index="01">{tx("Concerns", "Задачи", "Objetivos")[locale]}</Kicker>
-          <h2 className="display mt-4 text-4xl leading-[1.02] md:text-6xl">
-            {tx("What would you like to address?", "С чего начать?", "¿Qué quieres tratar?")[locale]}
-          </h2>
-          <p className="mt-5 max-w-xs text-sm leading-6 text-mist">
+      <section className="honest">
+        <div className="wrap py-16 md:py-24">
+          <p className="eyebrow">{tx("The approach", "Подход", "El enfoque")[locale]}</p>
+          <p className="display honest-line mt-6 italic">
             {tx(
-              "Choose a goal. A provider matches the treatment after a medical assessment.",
-              "Выберите задачу. Процедуру подберёт врач после оценки.",
-              "Elige un objetivo. El tratamiento se define tras la evaluación.",
+              "Sometimes the honest answer is not now.",
+              "Иногда честный ответ — не сейчас.",
+              "A veces la respuesta honesta es: ahora no.",
+            )[locale]}
+          </p>
+          <p className="lede mt-8 max-w-xl">
+            {tx(
+              "A provider can recommend a different treatment, or none yet. The cost is named before anything begins.",
+              "Врач может предложить другую процедуру или паузу. Стоимость называют до начала.",
+              "Un proveedor puede recomendar otro tratamiento, o ninguno todavía. El costo se dice antes de empezar.",
             )[locale]}
           </p>
         </div>
-        <div className="border-b border-line">
-          {concerns.map((concern, index) => (
-            <Link key={concern.id} href={href(locale, `/services?concern=${concern.id}`)} className="menu-row">
-              <span className="display text-xl text-terra">{String(index + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="display block text-3xl leading-none md:text-4xl">{concern.label[locale]}</span>
-                <span className="mt-2 block text-sm text-mist">{concern.note[locale]}</span>
-              </span>
-              <span className="menu-end">
-                <span className="menu-go">{t.home.concernGo}</span>
-                <img src={concernPhoto[concern.id]} alt="" className="menu-peek" />
-              </span>
-            </Link>
-          ))}
-        </div>
       </section>
 
-      <SignatureReel
-        kicker={tx("02  ·  Signature", "02  ·  Основное", "02  ·  Principal")[locale]}
-        title={tx("The short list", "Короткий список", "La lista corta")[locale]}
-        items={signatures.map((item) => ({
-          href: item.slug === "services" ? href(locale, "/services") : href(locale, `/services/${item.slug}`),
-          image: item.image,
-          name: item.name[locale],
-          summary: item.summary[locale],
-          fromLabel: t.home.from,
-          from: item.from,
-        }))}
-      />
-
-      <section className="reveal warm-room mx-5 my-16 px-6 py-12 md:mx-8 md:px-12 md:py-16">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-terra">
-          {tx("The house standard", "Как мы работаем", "Cómo trabajamos")[locale]}
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <section className="wrap py-14 md:py-20">
+        <div className="tenets">
           {t.home.approach.map(([title, body], index) => (
-            <article key={title} className="copy-plate">
-              <p className="display text-3xl text-terra">0{index + 1}</p>
-              <h2 className="display mt-4 text-3xl leading-tight">{title}</h2>
-              <p className="mt-3 text-sm leading-6 text-mist">{body}</p>
+            <article key={title}>
+              <span className="display text-2xl italic text-accent">0{index + 1}</span>
+              <strong className="mt-4">{title}</strong>
+              <p className="mt-3 text-sm leading-6">{body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="reveal mx-auto max-w-[1440px] px-5 py-8 md:px-8 md:py-16">
-        <Kicker index="03">{t.nav.first}</Kicker>
-        <h2 className="display mt-4 max-w-3xl text-4xl leading-[1.02] md:text-6xl">
-          {tx("Your first visit, step by step", "Первый визит, шаг за шагом", "La primera visita, paso a paso")[locale]}
-        </h2>
-        <ol className="mt-12 grid gap-4 md:grid-cols-4">
-          {t.first.steps.map(([index, title, body]) => (
-            <li key={index} className="copy-plate">
-              <span className="display text-3xl text-terra">{index}</span>
-              <h3 className="mt-4 text-xl">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-mist">{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="reveal py-16">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-          <Kicker index="04">{tx("Reviews", "Отзывы", "Reseñas")[locale]}</Kicker>
+      <section className="pb-16 md:pb-24">
+        <div className="wrap">
+          <p className="eyebrow">{t.nav.services}</p>
+          <h2 className="display mt-4 max-w-3xl text-[clamp(2.6rem,5vw,4.6rem)]">
+            {tx("Choose a concern. See the price.", "Выберите задачу. Цена — рядом.", "Elige un objetivo. El precio, al lado.")[locale]}
+          </h2>
         </div>
-        <Reviews locale={locale} />
+        <nav className="rail-scroll mt-8" aria-label={t.home.concerns}>
+          <div className="rail">
+            {concerns.map((concern, index) => (
+              <Link key={concern.id} href={href(locale, `/services?concern=${concern.id}`)}>
+                <span className="n">0{index + 1}</span>
+                <span>
+                  <strong>{concern.label[locale]}</strong>
+                  <small>{concern.note[locale]}</small>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+        <div className="wrap">
+        <div className="plates mt-8">
+          {plates.map((plate) => {
+            const service = getService(plate.slug);
+            if (!service) return null;
+            return (
+              <Link
+                key={plate.slug}
+                href={href(locale, `/services/${plate.slug}`)}
+                className={"lead" in plate ? "plate plate-lead" : "plate"}
+              >
+                <Image
+                  src={plate.src}
+                  alt={plate.alt[locale]}
+                  fill
+                  sizes="(min-width: 900px) 34vw, 100vw"
+                  className={`object-cover ${plate.focus}`}
+                />
+                <span className="plate-shade" />
+                <span className="plate-meta">
+                  <span className="display">{service.name[locale]}</span>
+                  <span className="price">{service.price}</span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+        <div className="mt-2">
+          {rest.map((service) =>
+            service ? (
+              <Link key={service.slug} href={href(locale, `/services/${service.slug}`)} className="index-row">
+                <span className="index-name display text-3xl md:text-4xl">{service.name[locale]}</span>
+                <span className="price text-3xl">{service.price}</span>
+              </Link>
+            ) : null,
+          )}
+        </div>
+        <Link href={href(locale, "/pricing")} className="btn-text mt-8">
+          {t.nav.pricing}
+        </Link>
+        </div>
       </section>
 
-      <section className="reveal relative min-h-[70vh]">
-        <img src="/photos/lounge.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="relative flex min-h-[70vh] items-end bg-gradient-to-t from-[#0d0d0d]/85 via-[#0d0d0d]/20 to-transparent">
-          <div className="max-w-xl p-8 text-[#d8d9d7] md:p-14">
-            <Kicker>{t.nav.team}</Kicker>
-            <h2 className="display mt-4 text-4xl md:text-6xl">{tx("Medical team", "Врачебная команда", "Equipo médico")[locale]}</h2>
-            <p className="mt-4 text-sm leading-6 text-[#d8d9d7]/80">{t.team.lead}</p>
-            <ul className="mt-6 space-y-2 text-sm">
-              {team.map((person) => (
-                <li key={person.id}>
-                  {person.role[locale]}
-                  <span className="text-[#d8d9d7]/70"> · {person.languages}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href={href(locale, "/team")} className="mt-6 inline-block text-[12px] uppercase tracking-[0.18em]">
+      <section className="border-t border-line">
+        <div className="wrap team-layout py-16 md:py-24">
+          <div className="team-intro">
+            <p className="eyebrow">{t.nav.team}</p>
+            <h2 className="display mt-4 text-[clamp(2.6rem,5vw,4.6rem)]">
+              {tx("The people you will meet.", "Люди, с которыми вы встретитесь.", "Las personas que vas a encontrar.")[locale]}
+            </h2>
+            <p className="lede mt-6 max-w-md">{t.team.lead}</p>
+            <Link href={href(locale, "/team")} className="btn-text mt-8">
               {t.nav.team}
             </Link>
+          </div>
+          <div className="role-stair">
+            {team.map((person, index) => (
+              <article key={person.id} className={index === 0 ? "role is-ink" : "role"}>
+                <p className="display text-3xl italic text-accent">0{index + 1}</p>
+                <p className="eyebrow mt-4">{person.role[locale]}</p>
+                <h3 className="display mt-2">{person.name[locale]}</h3>
+                <p className="mt-3 text-sm leading-6">{person.text[locale]}</p>
+                <p className="meta mt-3">
+                  {t.team.languages} · {person.languages}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="reveal mx-auto grid max-w-[1440px] gap-12 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">
-        <div>
-          <Kicker index="05">{tx("Visit", "Визит", "Visita")[locale]}</Kicker>
-          <h2 className="display mt-4 text-4xl md:text-5xl">{tx("12550 Biscayne", "12550 Biscayne", "12550 Biscayne")[locale]}</h2>
-          <p className="mt-4 text-lg">{clinic.address}</p>
-          <p className="mt-2 text-sm text-mist">{clinic.hours[locale]}</p>
-          <p className="mt-4">
-            <a href={clinic.phoneHref}>{clinic.phone}</a>
-          </p>
-          <a href={clinic.maps} className="mt-4 inline-block text-[12px] uppercase tracking-[0.16em] text-terra">
-            {t.home.map}
-          </a>
-        </div>
-        <div className="border-t border-line">
-          {homeFaq.map((item) => (
-            <details key={item.q.en} className="border-b border-line py-4">
-              <summary className="cursor-pointer text-lg">{item.q[locale]}</summary>
-              <p className="mt-2 text-sm leading-6 text-mist">{item.a[locale]}</p>
-            </details>
-          ))}
+      <section className="visit-stair">
+        <div className="wrap py-16 md:py-24">
+          <div className="max-w-xl">
+            <p className="eyebrow">{t.nav.first}</p>
+            <h2 className="display mt-4 text-[clamp(2.6rem,5vw,4.6rem)]">{t.home.visitTitle}</h2>
+            <p className="lede mt-5">{t.home.visitNote}</p>
+          </div>
+          <ol className="steps steps-stair mt-12">
+            {t.first.steps.map(([index, title, body]) => (
+              <li key={index}>
+                <span>{index}</span>
+                <h3 className="mt-3 text-lg">{title}</h3>
+                <p className="mt-2 text-sm leading-6">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href={href(locale, "/first-visit")} className="btn-text mt-10">
+            {t.home.visitLink}
+          </Link>
         </div>
       </section>
 
-      <section className="reveal band-terra px-6 py-20 md:px-16">
-        <h2 className="display max-w-3xl text-5xl leading-[0.98] md:text-7xl">
-          {tx("Not sure where to start?", "Не знаете, с чего начать?", "¿No sabes por dónde empezar?")[locale]}
-        </h2>
-        <p className="mt-5 max-w-lg text-base leading-7">
-          {tx(
-            "Book a consultation. We listen, assess, and recommend only what makes sense.",
-            "Запишитесь на консультацию. Мы выслушаем, оценим и предложим только то, что вам подходит.",
-            "Reserva una consulta. Escuchamos, evaluamos y recomendamos solo lo que tiene sentido.",
-          )[locale]}
-        </p>
-        <Link href={href(locale, "/book")} className="btn btn-on-terra mt-8">
-          {t.nav.book}
-        </Link>
+      <section className="house-band">
+        <figure className="shot house-main">
+          <Image
+            src="/reception.jpg"
+            alt={tx(
+              "Reception desk and the clinic wordmark.",
+              "Стойка ресепшен и название клиники.",
+              "Recepción y el nombre de la clínica.",
+            )[locale]}
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <figcaption className="house-cap">{t.home.houseCaption}</figcaption>
+        </figure>
+        <figure className="house-side-wrap">
+          <div className="shot house-side">
+            <Image
+              src="/photos/lounge.webp"
+              alt={tx(
+                "Seating and shelving in the clinic interior.",
+                "Посадка и полки в интерьере клиники.",
+                "Asientos y estanterías del interior.",
+              )[locale]}
+              fill
+              sizes="(min-width: 900px) 28vw, 70vw"
+              className="object-cover object-[center_60%]"
+            />
+          </div>
+          <figcaption className="house-cap">{tx("Interior", "Интерьер", "Interior")[locale]}</figcaption>
+        </figure>
+      </section>
+
+      <section className="close">
+        <div className="wrap py-16 md:py-24">
+          <div className="close-lead">
+            <div>
+              <p className="eyebrow">{t.nav.contact}</p>
+              <h2 className="display mt-4 text-[clamp(2.8rem,5vw,5rem)]">{t.home.ctaTitle}</h2>
+              <p className="mt-6 max-w-sm text-sm leading-6 text-sand">{t.home.ctaBody}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <BookButton className="btn">{t.nav.book}</BookButton>
+                <a href={clinic.maps} className="btn-text">
+                  {t.home.map}
+                </a>
+              </div>
+            </div>
+            <div>
+              <p className="text-xl leading-8">{clinic.address}</p>
+              <p className="mt-3 text-sm text-sand">{clinic.hours[locale]}</p>
+              <p className="mt-1 text-sm text-sand">{clinic.timezone[locale]}</p>
+              <p className="display mt-6 text-4xl md:text-6xl">
+                <a href={clinic.phoneHref}>{clinic.phone}</a>
+              </p>
+            </div>
+          </div>
+          <div className="faq close-faq">
+            <p className="eyebrow close-faq-label">{t.home.faq}</p>
+            {homeFaq.map((item) => (
+              <details key={item.q.en}>
+                <summary>{item.q[locale]}</summary>
+                <p className="mt-3 text-sm leading-6">{item.a[locale]}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

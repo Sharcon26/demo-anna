@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
-import Script from "next/script";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin", "cyrillic"],
-  weight: ["200", "300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
   style: ["normal", "italic"],
 });
 
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · MED YOU SPA",
   },
   description:
-    "A medical spa in North Miami. Choose by concern, see the price, then book a consultation.",
+    "A medical spa in North Miami. Choose a concern, see the price, then request a consultation.",
 };
 
 export default async function RootLayout({
@@ -34,13 +33,8 @@ export default async function RootLayout({
   const locale = (await headers()).get("x-locale") ?? "en";
 
   return (
-    <html lang={locale} data-theme="dark" className={`${montserrat.variable} ${playfair.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen bg-latex text-snake antialiased">
-        <Script id="mys-theme" strategy="beforeInteractive">
-          {`try{if(localStorage.getItem('mys-theme')==='light')delete document.documentElement.dataset.theme}catch(e){}`}
-        </Script>
-        {children}
-      </body>
+    <html lang={locale} className={`${manrope.variable} ${cormorant.variable}`}>
+      <body className="min-h-screen bg-ivory text-espresso antialiased">{children}</body>
     </html>
   );
 }

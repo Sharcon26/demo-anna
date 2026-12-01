@@ -1,9 +1,9 @@
+import { BookButton } from "@/components/book-modal";
 import { PriceBoard } from "@/components/price-board";
-import { Kicker } from "@/components/shell";
+import { PageIntro } from "@/components/shell";
 import { getCopy } from "@/lib/copy";
-import { href, isLocale, pageMeta } from "@/lib/locale";
+import { isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -23,14 +23,17 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const t = getCopy(raw);
 
   return (
-    <main className="mx-auto max-w-[1100px] px-5 py-16 md:px-8 md:py-24">
-      <Kicker index="03">{t.pricing.kicker}</Kicker>
-      <h1 className="mt-4 max-w-3xl text-5xl font-extralight tracking-tight md:text-7xl">{t.pricing.title}</h1>
-      <p className="mt-6 max-w-2xl text-base leading-7 text-mist">{t.pricing.lead}</p>
-      <PriceBoard locale={raw} />
-      <Link href={href(raw, "/book")} className="btn mt-14">
-        {t.nav.book}
-      </Link>
+    <main>
+      <div className="wrap py-14 md:py-20">
+        <PageIntro kicker={t.pricing.kicker} title={t.pricing.title} />
+        <PriceBoard locale={raw} />
+      </div>
+      <section className="close">
+        <div className="wrap flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+          <p className="display max-w-xl text-4xl md:text-5xl">{t.pricing.lead}</p>
+          <BookButton className="btn">{t.nav.book}</BookButton>
+        </div>
+      </section>
     </main>
   );
 }

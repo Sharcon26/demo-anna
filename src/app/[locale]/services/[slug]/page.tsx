@@ -1,10 +1,54 @@
-import { Kicker } from "@/components/shell";
-import { getService, services } from "@/lib/content";
+import { BookButton } from "@/components/book-modal";
+import { getService, services, tx, type L10n } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
-import { href, isLocale, locales, pageMeta } from "@/lib/locale";
+import { href, isLocale, locales, pageMeta, type Locale } from "@/lib/locale";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+const images: Record<string, { src: string; alt: L10n }> = {
+  neurotoxins: {
+    src: "/photos/svc-neurotoxins.webp",
+    alt: tx(
+      "Close view of a forehead during an injection.",
+      "Крупный план лба во время инъекции.",
+      "Primer plano de la frente durante una inyección.",
+    ),
+  },
+  "dermal-fillers": {
+    src: "/photos/svc-dermal-fillers.webp",
+    alt: tx(
+      "Profile portrait of a face.",
+      "Портрет лица в профиль.",
+      "Retrato de un rostro de perfil.",
+    ),
+  },
+  "lip-filler": {
+    src: "/photos/svc-lip-filler.webp",
+    alt: tx(
+      "Close portrait of lips.",
+      "Крупный план губ.",
+      "Retrato cercano de los labios.",
+    ),
+  },
+  aerolase: {
+    src: "/photos/svc-aerolase-laser.webp",
+    alt: tx(
+      "A laser handpiece held near a cheek.",
+      "Лазерная насадка у щеки.",
+      "Una pieza de láser junto a una mejilla.",
+    ),
+  },
+  "skin-boosters": {
+    src: "/photos/svc-skin-boosters.webp",
+    alt: tx(
+      "A drop of serum on skin.",
+      "Капля сыворотки на коже.",
+      "Una gota de sérum sobre la piel.",
+    ),
+  },
+};
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => services.map((service) => ({ locale, slug: service.slug })));
@@ -28,67 +72,107 @@ export default async function ServicePage({
 }) {
   const { locale: raw, slug } = await params;
   if (!isLocale(raw)) notFound();
+  const locale = raw as Locale;
   const service = getService(slug);
   if (!service) notFound();
-  const t = getCopy(raw);
+  const t = getCopy(locale);
+  const image = images[service.slug];
   const related = services
     .filter((item) => item.slug !== service.slug && item.concerns.some((id) => service.concerns.includes(id)))
     .slice(0, 3);
 
   return (
-    <main className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.3fr_0.7fr]">
-      <article>
-        <Link href={href(raw, "/services")} className="text-[11px] uppercase tracking-[0.2em] text-mist">
-          ← {t.service.back}
+    <main className="pb-16 md:pb-24">
+      <div className="wrap pt-10">
+        <Link href={href(locale, "/services")} className="link-quiet">
+          {t.service.back}
         </Link>
-        <h1 className="mt-6 max-w-4xl text-5xl font-extralight tracking-tight md:text-7xl">{service.name[raw]}</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-mist">{service.body[raw]}</p>
-        <h2 className="mt-14 text-[11px] uppercase tracking-[0.22em] text-terra">{t.service.chosen}</h2>
-        <ul className="mt-4 max-w-xl space-y-3 text-sm leading-6">
-          {service.chosen[raw].map((item) => (
-            <li key={item} className="border-t border-line pt-3">
-              {item}
-            </li>
-          ))}
-        </ul>
-        <h2 className="mt-14 text-[11px] uppercase tracking-[0.22em] text-terra">{t.service.questions}</h2>
-        <div className="mt-4 divide-y divide-line border-y border-line">
-          {service.faqs[raw].map((item) => (
-            <details key={item.q} className="py-5">
-              <summary className="cursor-pointer list-none text-xl font-light">{item.q}</summary>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-mist">{item.a}</p>
-            </details>
-          ))}
+      </div>
+      <div className="wrap service-stage">
+        <div className="pb-2">
+          <h1 className="display mt-6 text-[clamp(3rem,6vw,5.8rem)]">{service.name[locale]}</h1>
+          <p className="lede mt-6 max-w-md">{service.summary[locale]}</p>
+          {!image ? (
+            <div className="price-stamp mt-8 w-fit">
+              <span className="eyebrow">{t.service.price}</span>
+              <span className="price">{service.price}</span>
+              <small className="mt-2 block text-xs tracking-[0.08em] uppercase">{service.unit[locale]}</small>
+            </div>
+          ) : null}
         </div>
-      </article>
-      <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="metal-stroke p-7">
-          <Kicker>{t.service.price}</Kicker>
-          <p className="mt-4 text-5xl font-extralight tabular-nums">{service.price}</p>
-          <p className="mt-2 text-[12px] uppercase tracking-[0.16em] text-mist">{service.unit[raw]}</p>
-          <p className="mt-6 text-sm leading-6 text-mist">{t.service.note}</p>
-          <Link
-            href={href(raw, `/book?service=${service.slug}`)}
-            className="btn mt-8"
-          >
-            {t.service.book}
-          </Link>
-        </div>
-        {related.length ? (
-          <div className="mt-8">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-mist">{t.service.related}</p>
-            <ul className="mt-3 space-y-3">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <Link href={href(raw, `/services/${item.slug}`)} className="text-lg font-light">
-                    {item.name[raw]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {image ? (
+          <figure className="shot service-frame">
+            <Image
+              src={image.src}
+              alt={image.alt[locale]}
+              fill
+              priority
+              sizes="(min-width: 900px) 46vw, 100vw"
+              className={`object-cover ${
+                service.slug === "lip-filler"
+                  ? "object-[22%_42%]"
+                  : service.slug === "dermal-fillers"
+                    ? "object-[center_28%]"
+                    : service.slug === "skin-boosters"
+                      ? "object-[32%_38%]"
+                      : "object-center"
+              }`}
+            />
+            <div className="price-stamp">
+              <span className="eyebrow">{t.service.price}</span>
+              <span className="price">{service.price}</span>
+              <small className="mt-2 block text-xs tracking-[0.08em] uppercase">{service.unit[locale]}</small>
+            </div>
+          </figure>
         ) : null}
-      </aside>
+      </div>
+
+      <div className="wrap service-grid mt-14">
+        <article>
+          <p className="prose">{service.body[locale]}</p>
+          <h2 className="eyebrow mt-14">{t.service.chosen}</h2>
+          <ul className="mt-4 max-w-xl">
+            {service.chosen[locale].map((item) => (
+              <li key={item} className="border-t border-line py-3 text-sm leading-6">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <h2 className="eyebrow mt-14">{t.service.questions}</h2>
+          <div className="faq mt-4 max-w-xl">
+            {service.faqs[locale].map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p className="mt-3 text-sm leading-6">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </article>
+        <aside className="sheet h-fit lg:sticky lg:top-28">
+          <p className="text-sm leading-6">{t.service.note}</p>
+          <BookButton service={service.slug} className="btn mt-6">
+            {t.service.book}
+          </BookButton>
+          <p className="mt-4">
+            <Link href={href(locale, "/pricing")} className="btn-text">
+              {t.nav.pricing}
+            </Link>
+          </p>
+          {related.length ? (
+            <div className="mt-10 border-t border-line pt-6">
+              <p className="eyebrow">{t.service.related}</p>
+              <div className="mt-2">
+                {related.map((item) => (
+                  <Link key={item.slug} href={href(locale, `/services/${item.slug}`)} className="index-row">
+                    <span className="display text-2xl">{item.name[locale]}</span>
+                    <span className="price text-2xl">{item.price}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </aside>
+      </div>
     </main>
   );
 }
