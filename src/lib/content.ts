@@ -509,6 +509,136 @@ export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
 }
 
+export type ServiceDetail = {
+  promise: L10n;
+  visit: Record<Locale, string[]>;
+  aftercare: L10n;
+};
+
+const defaultServiceDetail: ServiceDetail = {
+  promise: tx(
+    "The plan is built around your features and goals — not a fixed menu of looks.",
+    "План собираем под ваши черты и задачи — не по готовому шаблону «как у всех».",
+    "El plan se arma a partir de tus rasgos y objetivos, no de un menú fijo de looks.",
+  ),
+  visit: {
+    en: [
+      "Consultation first: history, goals and a look at the area.",
+      "A clear plan and full cost before anything begins.",
+      "Treatment only if you want it the same day.",
+    ],
+    ru: [
+      "Сначала консультация: анамнез, задачи и осмотр зоны.",
+      "Понятный план и полная стоимость — до любой манипуляции.",
+      "Процедура в тот же день — только если вы этого хотите.",
+    ],
+    es: [
+      "Primero la consulta: historial, objetivos y evaluación de la zona.",
+      "Un plan claro y el costo completo antes de empezar.",
+      "Tratamiento el mismo día solo si tú lo quieres.",
+    ],
+  },
+  aftercare: tx(
+    "You’ll leave with aftercare notes for the first hours and days. Follow-up stays with the clinic if something needs a check.",
+    "После процедуры даём памятку на первые часы и дни. Если нужен контроль — остаётесь на связи с клиникой.",
+    "Te vas con indicaciones para las primeras horas y días. El seguimiento queda con la clínica si hace falta una revisión.",
+  ),
+};
+
+const serviceDetails: Record<string, ServiceDetail> = {
+  neurotoxins: {
+    promise: tx(
+      "Neurotoxin here is about refinement, not reinvention — softening lines while keeping expression that still looks like you.",
+      "Нейротоксин у нас — про уточнение, а не «другое лицо»: смягчаем морщины и сохраняем мимику, похожую на вас.",
+      "La neurotoxina aquí es refinamiento, no reinventarte: suavizar líneas y conservar una expresión que siga pareciéndose a ti.",
+    ),
+    visit: {
+      en: [
+        "We map forehead, frown and crow’s feet — and any other areas you asked about.",
+        "Dose is planned zone by zone. Brands such as Botox, Letybo or Xeomin are not unit-for-unit equivalents.",
+        "Injections are brief. You’ll get simple rules for the first few hours: no lying flat, no rubbing, no hard workouts.",
+      ],
+      ru: [
+        "Разбираем лоб, межбровье и «гусиные лапки» — и другие зоны, о которых вы спросили.",
+        "Дозу планируем по зонам. Botox, Letybo или Xeomin нельзя пересчитывать единица в единицу.",
+        "Сами инъекции занимают немного времени. Даём простые правила на первые часы: не ложиться, не тереть, без интенсивной нагрузки.",
+      ],
+      es: [
+        "Revisamos frente, entrecejo y patas de gallo — y otras zonas que hayas pedido.",
+        "La dosis se planifica zona por zona. Marcas como Botox, Letybo o Xeomin no equivalen unidad por unidad.",
+        "Las inyecciones son breves. Te damos reglas simples para las primeras horas: no acostarte, no frotar, sin ejercicio intenso.",
+      ],
+    },
+    aftercare: tx(
+      "Most people return to the day with little downtime. Softening usually builds over several days; we judge the result after it settles, often around two weeks.",
+      "У большинства почти нет «выпадения» из дня. Эффект нарастает несколько дней; итог смотрим после стабилизации, чаще около двух недель.",
+      "La mayoría vuelve a su día con poca pausa. El suavizado suele verse en varios días; el resultado se valora cuando asienta, a menudo alrededor de dos semanas.",
+    ),
+  },
+  "dermal-fillers": {
+    promise: tx(
+      "Fillers are used with restraint — volume and contour where it supports your face, not a one-size template.",
+      "Филлеры ставим сдержанно: объём и контур там, где это поддерживает лицо, а не по одному шаблону.",
+      "Los rellenos se usan con mesura: volumen y contorno donde apoyan tu rostro, no con una plantilla única.",
+    ),
+    visit: {
+      en: [
+        "Assessment of proportions, skin and the areas you want to change.",
+        "Product, amount and placement are named before treatment starts.",
+        "Plans are often staged so the change stays gradual.",
+      ],
+      ru: [
+        "Осмотр пропорций, кожи и зон, которые хотите изменить.",
+        "Препарат, объём и точки введения называем до начала.",
+        "Часто работаем этапами, чтобы изменение оставалось постепенным.",
+      ],
+      es: [
+        "Evaluación de proporciones, piel y las zonas que quieres cambiar.",
+        "Producto, cantidad y colocación se nombran antes de empezar.",
+        "A menudo el plan es por etapas para que el cambio sea gradual.",
+      ],
+    },
+    aftercare: tx(
+      "Expect some swelling or tenderness at first. We’ll tell you what is normal for the area and when to check back in.",
+      "Вначале возможны отёк и чувствительность. Объясним, что нормально для зоны и когда имеет смысл контроль.",
+      "Al inicio puede haber hinchazón o sensibilidad. Te diremos qué es normal en esa zona y cuándo conviene revisar.",
+    ),
+  },
+  "lip-filler": {
+    promise: tx(
+      "Lips are planned for your face — definition, hydration or volume, without chasing a trend shape that doesn’t suit you.",
+      "Губы планируем под ваше лицо: контур, увлажнение или объём — без формы «как в тренде», если она вам не идёт.",
+      "Los labios se planifican para tu rostro: definición, hidratación o volumen, sin una forma de moda que no te sienta.",
+    ),
+    visit: {
+      en: [
+        "We look at lip border, volume and how the mouth moves when you speak and smile.",
+        "You choose a look from the listed options — or we recommend a quieter start.",
+        "A lip flip, if discussed, is neurotoxin only and adds no filler volume.",
+      ],
+      ru: [
+        "Смотрим кайму, объём и то, как рот двигается в речи и улыбке.",
+        "Выбираете формат из прайса — или начинаем с более спокойного варианта.",
+        "Lip flip, если обсуждаем, — только нейротоксин, без объёма филлера.",
+      ],
+      es: [
+        "Miramos el borde, el volumen y cómo se mueve la boca al hablar y sonreír.",
+        "Eliges un look de la lista — o empezamos con un cambio más discreto.",
+        "Un lip flip, si se habla, es solo neurotoxina y no añade volumen de relleno.",
+      ],
+    },
+    aftercare: tx(
+      "Swelling is common for a few days. The final shape is judged after it settles, usually within one to two weeks.",
+      "Отёк в первые дни — обычное дело. Итоговую форму смотрим после, обычно в течение одной–двух недель.",
+      "La hinchazón es habitual unos días. La forma final se valora cuando baja, normalmente en una o dos semanas.",
+    ),
+  },
+};
+
+export function getServiceDetail(slug: string): ServiceDetail {
+  return serviceDetails[slug] ?? defaultServiceDetail;
+}
+
 export type TreatmentGroup = {
   id: "injectables" | "skin" | "laser" | "wellness";
   title: L10n;

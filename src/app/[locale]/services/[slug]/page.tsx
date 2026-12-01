@@ -1,6 +1,7 @@
 import { BookButton } from "@/components/book-modal";
 import {
   getService,
+  getServiceDetail,
   getServiceOptions,
   groupServices,
   services,
@@ -86,6 +87,7 @@ export default async function ServicePage({
   const t = getCopy(locale);
   const image = images[service.slug];
   const options = getServiceOptions(service.slug);
+  const detail = getServiceDetail(service.slug);
   const group = treatmentGroups.find((item) => item.slugs.includes(service.slug));
   const siblings = group ? groupServices(group.id).filter((item) => item.slug !== service.slug) : [];
   const related = (siblings.length
@@ -96,15 +98,24 @@ export default async function ServicePage({
   ).slice(0, 3);
 
   return (
-    <main className="pb-16 md:pb-24">
-      <div className="wrap pt-10">
-        <Link href={href(locale, "/services")} className="link-quiet" data-reveal="" data-reveal-eager="">
-          {t.service.back}
-        </Link>
+    <main>
+      <div className="wrap pt-8 md:pt-10">
+        <nav className="service-crumbs" aria-label={t.service.crumbs} data-reveal="" data-reveal-eager="">
+          <Link href={href(locale, "/services")}>{t.nav.services}</Link>
+          {group ? (
+            <>
+              <span aria-hidden="true">/</span>
+              <Link href={href(locale, `/services?group=${group.id}#${group.id}`)}>{group.title[locale]}</Link>
+            </>
+          ) : null}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{service.name[locale]}</span>
+        </nav>
       </div>
+
       <div className="wrap service-stage">
         <div className="pb-2">
-          <h1 className="display mt-6 text-[clamp(3rem,6vw,5.8rem)]" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
+          <h1 className="display mt-5 text-[clamp(3rem,6vw,5.8rem)]" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
             {service.name[locale]}
           </h1>
           <p className="lede mt-6 max-w-md" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
@@ -146,66 +157,80 @@ export default async function ServicePage({
       </div>
 
       <div className="wrap service-grid mt-14">
-        <article data-reveal="">
-          <h2 className="eyebrow">{tx("What it's for", "Для чего подходит", "Para qué sirve")[locale]}</h2>
-          <p className="lede mt-4">{service.summary[locale]}</p>
-          <h2 className="eyebrow mt-14">{tx("How we plan it", "Как мы составляем план", "Cómo lo planificamos")[locale]}</h2>
-          <p className="prose mt-4">{service.body[locale]}</p>
+        <article className="service-article" data-reveal="">
+          <section>
+            <h2 className="eyebrow">{t.service.approach}</h2>
+            <p className="lede mt-4">{detail.promise[locale]}</p>
+            <p className="prose mt-5">{service.body[locale]}</p>
+          </section>
+
           {options.length ? (
-            <>
-              <h2 className="eyebrow mt-14">{t.services.options}</h2>
-              <ul className="svc-options is-detail mt-4 max-w-xl">
+            <section>
+              <h2 className="eyebrow">{t.services.options}</h2>
+              <ul className="svc-options is-detail mt-4">
                 {options.map((item) => (
                   <li key={item.id}>
-                    <div>
+                    <div className="svc-option-copy">
                       <p className="svc-option-name">{item.name[locale]}</p>
                       <p className="svc-option-detail">{item.detail[locale]}</p>
                     </div>
-                    <span className="svc-option-price">{item.price}</span>
+                    <p className="svc-option-price">{item.price}</p>
                   </li>
                 ))}
               </ul>
-            </>
+            </section>
           ) : null}
-          <h2 className="eyebrow mt-14">{t.service.chosen}</h2>
-          <ul className="mt-4 max-w-xl">
-            {service.chosen[locale].map((item) => (
-              <li key={item} className="border-t border-line py-3 text-sm leading-6">
-                {item}
-              </li>
-            ))}
-          </ul>
-          <h2 className="eyebrow mt-14">{tx("Who's involved", "Кто ведёт приём", "Quién participa")[locale]}</h2>
-          <p className="mt-4 max-w-xl text-sm leading-6">
-            {tx(
-              "A provider confirms the plan after consultation. Staff names and licenses are confirmed at the visit — they aren't listed on this site.",
-              "План подтверждает врач после консультации. Имена специалистов и номера лицензий называют на приёме — на сайте их нет.",
-              "Un profesional confirma el plan después de la consulta. Los nombres y las licencias se confirman en la visita; no aparecen en este sitio.",
-            )[locale]}
-          </p>
-          <h2 className="eyebrow mt-14">{tx("Before you start", "Перед процедурой", "Antes de empezar")[locale]}</h2>
-          <p className="mt-4 max-w-xl text-sm leading-6">{t.service.note}</p>
-          <h2 className="eyebrow mt-14">{t.service.questions}</h2>
-          <div className="faq mt-4 max-w-xl">
-            {service.faqs[locale].map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p className="mt-3 text-sm leading-6">{item.a}</p>
-              </details>
-            ))}
-          </div>
+
+          <section>
+            <h2 className="eyebrow">{t.service.chosen}</h2>
+            <ul className="service-points mt-4">
+              {service.chosen[locale].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="eyebrow">{t.service.visit}</h2>
+            <ol className="service-visit mt-5">
+              {detail.visit[locale].map((step, index) => (
+                <li key={step}>
+                  <span>0{index + 1}</span>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section>
+            <h2 className="eyebrow">{t.service.aftercare}</h2>
+            <p className="mt-4 max-w-xl text-[1.05rem] leading-7 text-warm">{detail.aftercare[locale]}</p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-warm">{t.service.note}</p>
+          </section>
+
+          <section>
+            <h2 className="eyebrow">{t.service.questions}</h2>
+            <div className="faq mt-4 max-w-xl">
+              {service.faqs[locale].map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p className="mt-3 text-sm leading-6">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         </article>
-        <aside className="sheet h-fit lg:sticky lg:top-28" data-reveal="" data-reveal-delay="1">
-          <BookButton service={service.slug} className="btn">
+
+        <aside className="service-aside sheet h-fit lg:sticky lg:top-28" data-reveal="" data-reveal-delay="1">
+          <p className="eyebrow">{t.service.price}</p>
+          <p className="price mt-2 text-5xl">{service.price}</p>
+          <p className="mt-2 text-xs tracking-[0.08em] uppercase text-warm">{service.unit[locale]}</p>
+          <BookButton service={service.slug} className="btn mt-6 w-full">
             {t.service.book}
           </BookButton>
-          <p className="mt-4">
-            <Link href={href(locale, "/services")} className="link-quiet">
-              {t.nav.services}
-            </Link>
-          </p>
+          <p className="mt-4 text-sm leading-6 text-warm">{t.service.note}</p>
           {related.length ? (
-            <div className="mt-10 border-t border-line pt-6">
+            <div className="mt-8 border-t border-line pt-6">
               <p className="eyebrow">{t.service.related}</p>
               <div className="mt-2">
                 {related.map((item) => (
@@ -219,6 +244,24 @@ export default async function ServicePage({
           ) : null}
         </aside>
       </div>
+
+      <section className="service-close">
+        <div className="wrap service-close-grid">
+          <div data-reveal="">
+            <p className="eyebrow">{t.services.closeKicker}</p>
+            <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3.6rem)]">{t.service.closeTitle}</h2>
+            <p className="mt-4 max-w-lg text-[1.05rem] leading-7">{t.service.closeBody}</p>
+          </div>
+          <div className="service-close-actions" data-reveal="" data-reveal-delay="1">
+            <BookButton service={service.slug} className="btn">
+              {t.service.book}
+            </BookButton>
+            <Link href={href(locale, "/first-visit")} className="btn-text">
+              {t.nav.first}
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

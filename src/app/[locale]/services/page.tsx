@@ -37,11 +37,16 @@ export default async function ServicesPage({
   return (
     <main>
       <ScrollToId id={knownGroup} />
-      <div className="wrap flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-end md:py-20">
+      <div className="wrap services-hero py-14 md:py-20">
         <PageIntro kicker={t.services.kicker} title={t.services.hero} lede={t.services.lead} />
-        <Link href={href(raw, "/find")} className="link-quiet">
-          {t.footer.find}
-        </Link>
+        <aside className="svc-find" data-reveal="">
+          <p className="eyebrow">{t.services.findKicker}</p>
+          <p className="svc-find-title">{t.services.findTitle}</p>
+          <p className="svc-find-body">{t.services.findBody}</p>
+          <Link href={href(raw, "/find")} className="btn">
+            {t.services.findCta}
+          </Link>
+        </aside>
       </div>
 
       <div className="wrap pb-8">

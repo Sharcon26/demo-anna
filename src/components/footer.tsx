@@ -1,8 +1,9 @@
 import { BookButton } from "@/components/book-modal";
 import { LocaleSwitch } from "@/components/locale-switch";
-import { clinic, services } from "@/lib/content";
+import { clinic } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
+import { Instagram } from "lucide-react";
 import Link from "next/link";
 
 export function Footer({ locale }: { locale: Locale }) {
@@ -12,7 +13,6 @@ export function Footer({ locale }: { locale: Locale }) {
     [t.nav.first, "/first-visit"],
     [t.nav.team, "/team"],
     [t.nav.contact, "/contact"],
-    [t.footer.find, "/find"],
   ] as const;
   const legal = [
     [t.footer.privacy, "/policies/privacy"],
@@ -23,31 +23,36 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="site-footer">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
           <p className="logo">MED YOU SPA</p>
-          <p className="mt-4 max-w-xs text-sm leading-6 text-warm">{t.footer.blurb}</p>
-          <p className="mt-6 text-sm leading-6">{clinic.address}</p>
-          <p className="mt-2 text-sm">{clinic.hours[locale]}</p>
-          <p className="mt-4 text-sm">
-            <Link href={href(locale, "/contact")} className="link-quiet">
-              {t.footer.contactLink}
-            </Link>
-          </p>
+          <address className="footer-address">
+            <a href={clinic.maps} target="_blank" rel="noreferrer">
+              <span>{clinic.street}</span>
+              <span>{clinic.cityLine}</span>
+            </a>
+          </address>
+          <p className="footer-hours">{clinic.hours[locale]}</p>
+          <div className="footer-meta">
+            <a href={clinic.phoneHref} className="footer-phone">
+              {clinic.phone}
+            </a>
+            <a
+              href={clinic.instagram}
+              className="footer-social"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
+              <Instagram aria-hidden="true" size={18} strokeWidth={1.75} />
+              <span>Instagram</span>
+            </a>
+          </div>
         </div>
-        <div className="md:col-span-3">
-          <p className="eyebrow">{t.nav.services}</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {services.map((service) => (
-              <li key={service.slug}>
-                <Link href={href(locale, `/services/${service.slug}`)}>{service.name[locale]}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="md:col-span-2">
+
+        <div className="footer-nav">
           <p className="eyebrow">{t.footer.explore}</p>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul>
             {explore.map(([label, path]) => (
               <li key={path}>
                 <Link href={href(locale, path)}>{label}</Link>
@@ -55,25 +60,23 @@ export function Footer({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
-        <div className="md:col-span-3">
+
+        <div className="footer-nav">
           <p className="eyebrow">{t.footer.legal}</p>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul>
             {legal.map(([label, path]) => (
               <li key={path}>
                 <Link href={href(locale, path)}>{label}</Link>
               </li>
             ))}
           </ul>
-          <div className="mt-6">
+          <div className="footer-locale">
             <LocaleSwitch label={t.nav.language} />
           </div>
-          <a href={clinic.instagram} className="mt-6 inline-block text-sm">
-            Instagram
-          </a>
         </div>
       </div>
-      <div className="border-t border-line">
-        <div className="wrap flex flex-col gap-3 py-6 text-xs leading-5 text-warm">
+      <div className="footer-bottom border-t border-line">
+        <div className="wrap footer-bottom-inner">
           <p>{t.footer.disclaimer}</p>
           <p>
             © 2026 {clinic.legal}. {t.footer.rights}

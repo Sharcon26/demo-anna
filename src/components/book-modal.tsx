@@ -1,9 +1,11 @@
 "use client";
 
 import { BookForm } from "@/components/book-form";
-import { clinic } from "@/lib/content";
+import { clinic, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/locale";
+import { X } from "lucide-react";
+import Image from "next/image";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 type BookApi = {
@@ -27,6 +29,10 @@ export function BookProvider({ locale, children }: { locale: Locale; children: R
     setTicket((current) => ({ id: (current?.id ?? 0) + 1, service: service ?? "" }));
   }
 
+  function close() {
+    dialog.current?.close();
+  }
+
   useEffect(() => {
     const node = dialog.current;
     if (!ticket || !node || node.open) return;
@@ -44,23 +50,50 @@ export function BookProvider({ locale, children }: { locale: Locale; children: R
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
-        <div className="book-panel">
-          <button type="button" className="book-close" onClick={() => dialog.current?.close()}>
-            {t.nav.close}
-          </button>
-          <p className="eyebrow">{t.book.kicker}</p>
-          <h2 id="book-title" className="display mt-3 text-4xl md:text-5xl">
-            {t.book.title}
-          </h2>
-          <p className="mt-3 max-w-md text-sm leading-6">{t.book.lead}</p>
-          <p className="mt-4 text-sm">
-            {t.book.call}{" "}
-            <a href={clinic.phoneHref} className="font-semibold">
-              {clinic.phone}
-            </a>
-          </p>
-          <div className="mt-6">
-            {ticket ? <BookForm key={ticket.id} locale={locale} service={ticket.service || undefined} /> : null}
+        <div className="book-shell">
+          <figure className="book-media">
+            <Image
+              src="/photos/book-portrait.jpg"
+              alt={tx(
+                "Portrait of a woman with natural skin and a calm expression.",
+                "Портрет женщины с естественной кожей и спокойным взглядом.",
+                "Retrato de una mujer con piel natural y expresión calmada.",
+              )[locale]}
+              fill
+              sizes="(min-width: 900px) 22vw, 100vw"
+              className="object-cover object-[50%_18%]"
+              priority={false}
+            />
+            <figcaption className="book-media-cap">
+              <span>{clinic.name}</span>
+              <span>{clinic.line}</span>
+            </figcaption>
+          </figure>
+
+          <div className="book-panel">
+            <button type="button" className="book-close" onClick={close} aria-label={t.nav.close}>
+              <X size={18} strokeWidth={1.75} aria-hidden="true" />
+            </button>
+
+            <p className="book-badge">{t.book.badge}</p>
+            <h2 id="book-title" className="display book-title">
+              {t.book.title}
+            </h2>
+            <p className="book-lead">{t.book.lead}</p>
+
+            <div className="book-form-wrap">
+              {ticket ? (
+                <BookForm key={ticket.id} locale={locale} service={ticket.service || undefined} variant="modal" />
+              ) : null}
+            </div>
+
+            <p className="book-call">
+              {t.book.call}{" "}
+              <a href={clinic.phoneHref}>{clinic.phone}</a>
+            </p>
+            <button type="button" className="book-dismiss" onClick={close}>
+              {t.book.dismiss}
+            </button>
           </div>
         </div>
       </dialog>

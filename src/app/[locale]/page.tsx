@@ -54,11 +54,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="lede mt-7 max-w-md" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
               {t.home.lead}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal="" data-reveal-eager="" data-reveal-delay="3">
+            <div className="stage-actions mt-8" data-reveal="" data-reveal-eager="" data-reveal-delay="3">
               <Link href={href(locale, "/services")} className="btn">
                 {t.home.explore}
               </Link>
-              <Link href={href(locale, "/first-visit")} className="link-quiet">
+              <Link href={href(locale, "/first-visit")} className="btn-text">
                 {t.nav.first}
               </Link>
             </div>
@@ -301,10 +301,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2 className="display mt-4 text-[clamp(2.4rem,4.5vw,3.8rem)]">{t.home.placeTitle}</h2>
             <p className="lede mt-5 max-w-md">{t.home.placeBody}</p>
             <div className="home-place-actions mt-8">
-              <Link href={href(locale, "/contact")} className="btn-text">
+              <Link href={href(locale, "/contact")} className="btn">
                 {t.home.placeCta}
               </Link>
-              <a href={clinic.phoneHref} className="link-quiet">
+              <a href={clinic.phoneHref} className="place-phone">
                 {clinic.phone}
               </a>
             </div>

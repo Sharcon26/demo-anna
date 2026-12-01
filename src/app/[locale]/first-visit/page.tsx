@@ -26,10 +26,34 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
 
   return (
     <main className="pb-16 md:pb-24">
+      <section className="visit-hero">
+        <div className="wrap visit-hero-grid">
+          <div className="visit-hero-copy">
+            <PageIntro kicker={t.first.kicker} title={t.first.title} />
+            <div className="visit-hero-actions" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
+              <BookButton className="btn">{t.nav.book}</BookButton>
+            </div>
+          </div>
+          <figure className="shot visit-hero-frame" data-reveal="media" data-reveal-from="right" data-reveal-eager="">
+            <Image
+              src="/photos/visit-hero.jpg"
+              alt={tx(
+                "Spa still life with serum, towel and tulips.",
+                "Натюрморт спа: сыворотка, полотенце и тюльпаны.",
+                "Naturaleza muerta de spa: sérum, toalla y tulipanes.",
+              )[raw]}
+              fill
+              priority
+              sizes="(min-width: 900px) 46vw, 100vw"
+              className="object-cover object-[50%_42%]"
+            />
+          </figure>
+        </div>
+      </section>
+
       <section className="visit-stair">
         <div className="wrap py-14 md:py-20">
-          <PageIntro kicker={t.first.kicker} title={t.first.title} />
-          <ol className="steps steps-stair mt-12">
+          <ol className="steps steps-stair">
             {t.first.steps.map(([index, title, body]) => (
               <li key={index}>
                 <span>{index}</span>
@@ -40,6 +64,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
           </ol>
         </div>
       </section>
+
       <figure className="shot page-still">
         <Image
           src="/photos/lounge.webp"
@@ -49,6 +74,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
           className="object-cover"
         />
       </figure>
+
       <section className="wrap visit-notes py-14 md:py-20">
         <article className="note-card is-ink">
           <p className="eyebrow">{t.first.fee}</p>
@@ -74,6 +100,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
           </Link>
         </article>
       </section>
+
       <section className="wrap pb-14 md:pb-20">
         <p className="eyebrow" data-reveal="">
           {t.home.faq}

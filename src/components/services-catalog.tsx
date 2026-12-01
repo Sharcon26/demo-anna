@@ -6,7 +6,7 @@ import { href, type Locale } from "@/lib/locale";
 import Image from "next/image";
 import Link from "next/link";
 
-function ServiceRow({
+function ServiceCard({
   locale,
   slug,
   name,
@@ -14,8 +14,7 @@ function ServiceRow({
   price,
   unit,
   learn,
-  book,
-  feature = false,
+  delay,
 }: {
   locale: Locale;
   slug: string;
@@ -24,42 +23,40 @@ function ServiceRow({
   price: string;
   unit: string;
   learn: string;
-  book: string;
-  feature?: boolean;
+  delay?: string;
 }) {
   const options = getServiceOptions(slug);
 
   return (
-    <article className={`svc-row${feature ? " is-feature-row" : ""}`}>
-      <div className="svc-row-copy">
-        <h3 className="display">{name}</h3>
-        <p>{summary}</p>
-        <div className="svc-row-actions">
-          <Link href={href(locale, `/services/${slug}`)} className="link-quiet">
-            {learn}
-          </Link>
-          <BookButton service={slug} className="link-quiet">
-            {book}
-          </BookButton>
+    <article className="svc-card" data-reveal="" data-reveal-delay={delay}>
+      <div className="svc-card-top">
+        <div className="svc-card-copy">
+          <h3 className="display">{name}</h3>
+          <p>{summary}</p>
+        </div>
+        <div className="svc-card-price">
+          <span className="price">{price}</span>
+          <small>{unit}</small>
         </div>
       </div>
-      <div className="svc-row-price">
-        <span className="price">{price}</span>
-        <small>{unit}</small>
-      </div>
+
       {options.length ? (
-        <ul className="svc-options">
+        <ul className="svc-card-options">
           {options.map((option) => (
             <li key={option.id}>
               <div>
                 <p className="svc-option-name">{option.name[locale]}</p>
                 <p className="svc-option-detail">{option.detail[locale]}</p>
               </div>
-              <span className="svc-option-price">{option.price}</span>
+              <p className="svc-option-price">{option.price}</p>
             </li>
           ))}
         </ul>
       ) : null}
+
+      <Link href={href(locale, `/services/${slug}`)} className="svc-card-link">
+        {learn}
+      </Link>
     </article>
   );
 }
@@ -134,21 +131,19 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                 </p>
               ) : null}
 
-              <div className="svc-rows">
+              <div className={`svc-cards${rows.length === 1 ? " is-single" : ""}`}>
                 {rows.map((service, rowIndex) => (
-                  <div key={service.slug} data-reveal="" data-reveal-delay={String(Math.min(rowIndex + 1, 4))}>
-                    <ServiceRow
-                      locale={locale}
-                      slug={service.slug}
-                      name={service.name[locale]}
-                      summary={service.summary[locale]}
-                      price={service.price}
-                      unit={service.unit[locale]}
-                      learn={t.services.learn}
-                      book={t.nav.book}
-                      feature={item.id === "skin" || item.id === "laser"}
-                    />
-                  </div>
+                  <ServiceCard
+                    key={service.slug}
+                    locale={locale}
+                    slug={service.slug}
+                    name={service.name[locale]}
+                    summary={service.summary[locale]}
+                    price={service.price}
+                    unit={service.unit[locale]}
+                    learn={t.services.learn}
+                    delay={String(Math.min(rowIndex + 1, 4))}
+                  />
                 ))}
               </div>
             </section>
@@ -163,11 +158,11 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                 <h2 className="display mt-4 text-[clamp(2.6rem,5vw,4.4rem)]">{consult.name[locale]}</h2>
                 <p className="lede mt-5 max-w-lg">{consult.summary[locale]}</p>
                 <p className="mt-4 max-w-lg text-sm leading-6">{consult.body[locale]}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <BookButton service={consult.slug} className="btn">
                     {t.nav.book}
                   </BookButton>
-                  <Link href={href(locale, `/services/${consult.slug}`)} className="link-quiet">
+                  <Link href={href(locale, `/services/${consult.slug}`)} className="btn-text">
                     {t.services.learn}
                   </Link>
                 </div>
