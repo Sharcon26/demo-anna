@@ -3,25 +3,88 @@
 import { localeFromPath, switchLocale, type Locale } from "@/lib/locale";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 
-const locales: Locale[] = ["en", "ru", "es"];
+const options: { locale: Locale; label: string; short: string }[] = [
+  { locale: "en", label: "English", short: "EN" },
+  { locale: "ru", label: "Русский", short: "RU" },
+  { locale: "es", label: "Español", short: "ES" },
+];
 
 export function LocaleSwitch({ label }: { label: string }) {
   const pathname = usePathname();
   const current = localeFromPath(pathname);
+  const active = options.find((item) => item.locale === current) ?? options[0];
+  const [open, setOpen] = useState(false);
+  const [seenPath, setSeenPath] = useState(pathname);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    if (open) setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onPointer = (event: MouseEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <nav className="locale-switch" aria-label={label}>
-      {locales.map((locale) => (
-        <Link
-          key={locale}
-          href={switchLocale(pathname, locale)}
-          hrefLang={locale === "es" ? "es-US" : locale === "en" ? "en-US" : "ru"}
-          aria-current={current === locale ? "page" : undefined}
-        >
-          {locale.toUpperCase()}
-        </Link>
-      ))}
-    </nav>
+    <div className={`locale-switch${open ? " is-open" : ""}`} ref={root}>
+      <button
+        ref={button}
+        type="button"
+        className="locale-trigger"
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span>{active.short}</span>
+        <svg className="locale-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
+        </svg>
+      </button>
+      {open ? (
+        <ul id={menuId} className="locale-menu" role="menu" aria-label={label}>
+          {options.map((item) => {
+            const selected = item.locale === current;
+            return (
+              <li key={item.locale} role="none">
+                <Link
+                  role="menuitem"
+                  href={switchLocale(pathname, item.locale)}
+                  hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
+                  aria-current={selected ? "true" : undefined}
+                  className={selected ? "is-current" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
   );
 }

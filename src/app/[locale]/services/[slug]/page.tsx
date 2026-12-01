@@ -1,5 +1,13 @@
 import { BookButton } from "@/components/book-modal";
-import { getService, services, tx, type L10n } from "@/lib/content";
+import {
+  getService,
+  getServiceOptions,
+  groupServices,
+  services,
+  treatmentGroups,
+  tx,
+  type L10n,
+} from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, isLocale, locales, pageMeta, type Locale } from "@/lib/locale";
 import type { Metadata } from "next";
@@ -77,23 +85,33 @@ export default async function ServicePage({
   if (!service) notFound();
   const t = getCopy(locale);
   const image = images[service.slug];
-  const related = services
-    .filter((item) => item.slug !== service.slug && item.concerns.some((id) => service.concerns.includes(id)))
-    .slice(0, 3);
+  const options = getServiceOptions(service.slug);
+  const group = treatmentGroups.find((item) => item.slugs.includes(service.slug));
+  const siblings = group ? groupServices(group.id).filter((item) => item.slug !== service.slug) : [];
+  const related = (siblings.length
+    ? siblings
+    : services.filter(
+        (item) => item.slug !== service.slug && item.concerns.some((id) => service.concerns.includes(id)),
+      )
+  ).slice(0, 3);
 
   return (
     <main className="pb-16 md:pb-24">
       <div className="wrap pt-10">
-        <Link href={href(locale, "/services")} className="link-quiet">
+        <Link href={href(locale, "/services")} className="link-quiet" data-reveal="" data-reveal-eager="">
           {t.service.back}
         </Link>
       </div>
       <div className="wrap service-stage">
         <div className="pb-2">
-          <h1 className="display mt-6 text-[clamp(3rem,6vw,5.8rem)]">{service.name[locale]}</h1>
-          <p className="lede mt-6 max-w-md">{service.summary[locale]}</p>
+          <h1 className="display mt-6 text-[clamp(3rem,6vw,5.8rem)]" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
+            {service.name[locale]}
+          </h1>
+          <p className="lede mt-6 max-w-md" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
+            {service.summary[locale]}
+          </p>
           {!image ? (
-            <div className="price-stamp mt-8 w-fit">
+            <div className="price-stamp mt-8 w-fit" data-reveal="" data-reveal-eager="" data-reveal-delay="3">
               <span className="eyebrow">{t.service.price}</span>
               <span className="price">{service.price}</span>
               <small className="mt-2 block text-xs tracking-[0.08em] uppercase">{service.unit[locale]}</small>
@@ -101,7 +119,7 @@ export default async function ServicePage({
           ) : null}
         </div>
         {image ? (
-          <figure className="shot service-frame">
+          <figure className="shot service-frame" data-reveal="media" data-reveal-from="right" data-reveal-eager="" data-parallax="">
             <Image
               src={image.src}
               alt={image.alt[locale]}
@@ -128,8 +146,27 @@ export default async function ServicePage({
       </div>
 
       <div className="wrap service-grid mt-14">
-        <article>
-          <p className="prose">{service.body[locale]}</p>
+        <article data-reveal="">
+          <h2 className="eyebrow">{tx("What it addresses", "С чем работает", "Qué trata")[locale]}</h2>
+          <p className="lede mt-4">{service.summary[locale]}</p>
+          <h2 className="eyebrow mt-14">{tx("How it is planned", "Как это планируют", "Cómo se planifica")[locale]}</h2>
+          <p className="prose mt-4">{service.body[locale]}</p>
+          {options.length ? (
+            <>
+              <h2 className="eyebrow mt-14">{t.services.options}</h2>
+              <ul className="svc-options is-detail mt-4 max-w-xl">
+                {options.map((item) => (
+                  <li key={item.id}>
+                    <div>
+                      <p className="svc-option-name">{item.name[locale]}</p>
+                      <p className="svc-option-detail">{item.detail[locale]}</p>
+                    </div>
+                    <span className="svc-option-price">{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           <h2 className="eyebrow mt-14">{t.service.chosen}</h2>
           <ul className="mt-4 max-w-xl">
             {service.chosen[locale].map((item) => (
@@ -138,6 +175,16 @@ export default async function ServicePage({
               </li>
             ))}
           </ul>
+          <h2 className="eyebrow mt-14">{tx("Who plans it", "Кто планирует", "Quién lo planifica")[locale]}</h2>
+          <p className="mt-4 max-w-xl text-sm leading-6">
+            {tx(
+              "A provider signs off after a consultation. Names are confirmed at the visit, not published here.",
+              "Врач утверждает план после консультации. Имена называют на визите, здесь их нет.",
+              "Un proveedor confirma el plan después de la consulta. Los nombres se dicen en la visita, no aquí.",
+            )[locale]}
+          </p>
+          <h2 className="eyebrow mt-14">{tx("Before treatment", "До процедуры", "Antes del tratamiento")[locale]}</h2>
+          <p className="mt-4 max-w-xl text-sm leading-6">{t.service.note}</p>
           <h2 className="eyebrow mt-14">{t.service.questions}</h2>
           <div className="faq mt-4 max-w-xl">
             {service.faqs[locale].map((item) => (
@@ -148,14 +195,13 @@ export default async function ServicePage({
             ))}
           </div>
         </article>
-        <aside className="sheet h-fit lg:sticky lg:top-28">
-          <p className="text-sm leading-6">{t.service.note}</p>
-          <BookButton service={service.slug} className="btn mt-6">
+        <aside className="sheet h-fit lg:sticky lg:top-28" data-reveal="" data-reveal-delay="1">
+          <BookButton service={service.slug} className="btn">
             {t.service.book}
           </BookButton>
           <p className="mt-4">
-            <Link href={href(locale, "/pricing")} className="btn-text">
-              {t.nav.pricing}
+            <Link href={href(locale, "/services")} className="link-quiet">
+              {t.nav.services}
             </Link>
           </p>
           {related.length ? (

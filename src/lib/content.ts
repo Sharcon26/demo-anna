@@ -226,7 +226,7 @@ export const services: Service[] = [
     slug: "lip-filler",
     concerns: ["lips"],
     price: "$550",
-    unit: tx("natural look", "natural look", "natural look"),
+    unit: tx("from", "от", "desde"),
     name: tx("Lip filler", "Филлер губ", "Relleno de labios"),
     summary: tx(
       "Definition, hydration and a shape that belongs to your face.",
@@ -266,7 +266,7 @@ export const services: Service[] = [
     concerns: ["volume", "lines"],
     price: "$3,000",
     unit: tx("protocol, from", "протокол, от", "protocolo, desde"),
-    name: tx("Facial balancing", "Баланс лица", "Armonía facial"),
+    name: tx("Facial balancing", "Баланс лица", "Equilibrio facial"),
     summary: tx(
       "One plan for the whole face, not one area at a time.",
       "Один план на всё лицо, а не зона за зоной.",
@@ -286,17 +286,17 @@ export const services: Service[] = [
       [
         ["Is this a liquid facelift?", "That is an informal name for a non-surgical full-face plan. It can refresh the face. It is not a substitute for surgery."],
         ["Is it one visit?", "Not always. Many plans are spread over two or more visits so the face can settle."],
-        ["What does it cost?", "Facial harmony protocols are listed from $3,000. Full-face work can go higher. The figure is confirmed in writing at consultation."],
+        ["What does it cost?", "Facial balancing protocols are listed from $3,000. Full-face work can go higher. The figure is confirmed in writing at consultation."],
       ],
       [
         ["Это жидкий лифтинг?", "Так иногда называют безоперационный план на всё лицо. Он может освежить. Это не замена хирургии."],
         ["Это один визит?", "Не всегда. Многие планы растягивают на два визита и больше, чтобы лицо «село»."],
-        ["Сколько это стоит?", "Протоколы гармонии лица — от $3 000. Полная работа может стоить больше. Цифру подтверждают письменно на консультации."],
+        ["Сколько это стоит?", "Протоколы баланса лица — от $3 000. Полная работа может стоить больше. Цифру подтверждают письменно на консультации."],
       ],
       [
         ["¿Es un lifting líquido?", "Es un nombre informal para un plan de rostro completo sin cirugía. Puede refrescar. No sustituye una operación."],
         ["¿Es una sola visita?", "No siempre. Muchos planes se reparten en dos o más visitas para que el rostro se asiente."],
-        ["¿Cuánto cuesta?", "Los protocolos de armonía empiezan en $3,000. Un rostro completo puede subir. La cifra se confirma por escrito en la consulta."],
+        ["¿Cuánto cuesta?", "Los protocolos de equilibrio facial empiezan en $3,000. Un rostro completo puede subir. La cifra se confirma por escrito en la consulta."],
       ],
     ),
   },
@@ -486,12 +486,223 @@ export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
 }
 
+export type TreatmentGroup = {
+  id: "injectables" | "skin" | "laser" | "wellness";
+  title: L10n;
+  text: L10n;
+  image: string;
+  focus: string;
+  alt: L10n;
+  slugs: string[];
+};
+
+export const treatmentGroups: TreatmentGroup[] = [
+  {
+    id: "injectables",
+    title: tx("Injectables", "Инъекции", "Inyectables"),
+    text: tx(
+      "The densest chapter of the menu: dose, product and area are set only after assessment.",
+      "Самый плотный раздел меню: дозу, препарат и зону назначают только после осмотра.",
+      "El capítulo más denso del menú: dosis, producto y zona se definen solo después de la evaluación.",
+    ),
+    image: "/photos/svc-dermal-fillers.webp",
+    focus: "object-[center_28%]",
+    alt: tx("Profile portrait of a face.", "Портрет лица в профиль.", "Retrato de un rostro de perfil."),
+    slugs: ["neurotoxins", "dermal-fillers", "lip-filler", "facial-balancing", "collagen"],
+  },
+  {
+    id: "skin",
+    title: tx("Skin", "Кожа", "Piel"),
+    text: tx(
+      "When the goal is quality and glow — not a new contour.",
+      "Когда задача — качество и свет, а не новый контур.",
+      "Cuando el objetivo es calidad y luz, no un contorno nuevo.",
+    ),
+    image: "/photos/svc-skin-boosters.webp",
+    focus: "object-[32%_38%]",
+    alt: tx("A drop of serum on skin.", "Капля сыворотки на коже.", "Una gota de sérum sobre la piel."),
+    slugs: ["skin-boosters"],
+  },
+  {
+    id: "laser",
+    title: tx("Laser & skin technology", "Лазер и технологии кожи", "Láser y tecnología de la piel"),
+    text: tx(
+      "One platform, used only when the skin assessment says it fits.",
+      "Одна платформа — только если осмотр кожи подтверждает, что она подходит.",
+      "Una plataforma, solo cuando la evaluación de la piel confirma que encaja.",
+    ),
+    image: "/photos/svc-aerolase-laser.webp",
+    focus: "object-center",
+    alt: tx(
+      "A laser handpiece held near a cheek.",
+      "Лазерная насадка у щеки.",
+      "Una pieza de láser junto a una mejilla.",
+    ),
+    slugs: ["aerolase"],
+  },
+  {
+    id: "wellness",
+    title: tx("Wellness & body", "Восстановление и тело", "Bienestar y cuerpo"),
+    text: tx(
+      "Localized contour work and recovery support — never sold as weight loss.",
+      "Локальный контур и поддержка восстановления — не как программа похудения.",
+      "Contorno localizado y apoyo a la recuperación — nunca como pérdida de peso.",
+    ),
+    image: "/photos/lounge.webp",
+    focus: "object-[center_60%]",
+    alt: tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica."),
+    slugs: ["body", "iv-therapy"],
+  },
+];
+
+export function groupServices(id: string) {
+  const group = treatmentGroups.find((item) => item.id === id);
+  if (!group) return [];
+  return group.slugs.map((slug) => getService(slug)).filter((item) => item !== undefined);
+}
+
+/** Nested catalog options. Sourced from former priceGroups + matching treatment FAQs. */
+export type ServicePriceOption = {
+  id: string;
+  name: L10n;
+  detail: L10n;
+  price: string;
+};
+
+export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
+  neurotoxins: [
+    {
+      id: "tox-vip",
+      name: tx("VIP master injector", "VIP master injector", "VIP master injector"),
+      detail: tx("Per unit, when booked with a VIP master injector.", "За единицу, если запись к VIP master injector.", "Por unidad, con un VIP master injector."),
+      price: "$16",
+    },
+    {
+      id: "tox-frown-forehead",
+      name: tx("Frown lines and forehead", "Межбровье и лоб", "Entrecejo y frente"),
+      detail: tx("A defined area package.", "Пакет на конкретную зону.", "Paquete de una zona definida."),
+      price: "$600",
+    },
+    {
+      id: "tox-crows",
+      name: tx("Crow’s feet", "«Гусиные лапки»", "Patas de gallo"),
+      detail: tx("Eye area.", "Зона глаз.", "Zona de los ojos."),
+      price: "$300",
+    },
+    {
+      id: "tox-lip-flip",
+      name: tx("Lip flip", "Lip flip", "Lip flip"),
+      detail: tx("Neurotoxin only. No added volume.", "Только нейротоксин. Без объёма.", "Solo neurotoxina. Sin volumen."),
+      price: "$100",
+    },
+    {
+      id: "tox-full-face",
+      name: tx("Full face tox", "Full face tox", "Full face tox"),
+      detail: tx("Face, platysma and trapezius.", "Лицо, платизма и трапеция.", "Rostro, platisma y trapecio."),
+      price: "$2,000",
+    },
+  ],
+  "dermal-fillers": [
+    {
+      id: "filler-area",
+      name: tx("Jawline, cheeks or chin", "Челюсть, скулы или подбородок", "Mandíbula, mejillas o mentón"),
+      detail: tx("Augmentation of one area.", "Коррекция одной зоны.", "Aumento de una zona."),
+      price: "$1,500",
+    },
+  ],
+  "lip-filler": [
+    {
+      id: "lips-natural",
+      name: tx("Natural Look", "Natural Look", "Natural Look"),
+      detail: tx("Definition and hydration.", "Контур и увлажнение.", "Definición e hidratación."),
+      price: "$550",
+    },
+    {
+      id: "lips-kiss",
+      name: tx("Lips to Kiss", "Lips to Kiss", "Lips to Kiss"),
+      detail: tx("A fuller planned shape.", "Более полный запланированный объём.", "Una forma más llena, planificada."),
+      price: "$750",
+    },
+    {
+      id: "lips-russian",
+      name: tx("Russian Lips", "Russian Lips", "Russian Lips"),
+      detail: tx("Only if the lip shape is a candidate.", "Только если форма губ подходит.", "Solo si la forma del labio es candidata."),
+      price: "$1,200",
+    },
+  ],
+  "skin-boosters": [
+    {
+      id: "boosters",
+      name: tx("Skin boosters", "Скинбустеры", "Skin boosters"),
+      detail: tx("Listed from, depending on the area.", "В прайсе от, в зависимости от зоны.", "En lista desde, según la zona."),
+      price: "$400",
+    },
+    {
+      id: "prp",
+      name: tx("PRP & vitamin combinations", "PRP и витаминные сочетания", "PRP y combinaciones de vitaminas"),
+      detail: tx("Listed from.", "В прайсе от.", "En lista desde."),
+      price: "$400",
+    },
+  ],
+  "iv-therapy": [
+    {
+      id: "iv-hydration",
+      name: tx("Essential hydration", "Базовая гидратация", "Hidratación esencial"),
+      detail: tx("Fluid and electrolytes.", "Раствор и электролиты.", "Líquido y electrolitos."),
+      price: "$195",
+    },
+    {
+      id: "iv-vitamin",
+      name: tx("Vitamin vitality", "Vitamin vitality", "Vitamin vitality"),
+      detail: tx("B-complex, vitamin C and zinc.", "Группа B, витамин C и цинк.", "Complejo B, vitamina C y zinc."),
+      price: "$250",
+    },
+    {
+      id: "iv-myers",
+      name: tx("Myers’ cocktail", "Myers’ cocktail", "Myers’ cocktail"),
+      detail: tx("Magnesium, calcium, B vitamins and vitamin C.", "Магний, кальций, витамины группы B и витамин C.", "Magnesio, calcio, vitaminas B y vitamina C."),
+      price: "$395",
+    },
+    {
+      id: "iv-longevity",
+      name: tx("Signature longevity", "Signature longevity", "Signature longevity"),
+      detail: tx("A premium multinutrient blend.", "Расширенный состав.", "Una mezcla premium."),
+      price: "$495",
+    },
+    {
+      id: "iv-nad",
+      name: tx("NAD+ 100 mg", "NAD+ 100 мг", "NAD+ 100 mg"),
+      detail: tx("Add-on. Benefits remain under investigation.", "Добавка. Польза ещё изучается.", "Complemento. Los beneficios siguen en estudio."),
+      price: "$225",
+    },
+  ],
+  body: [
+    {
+      id: "body-fat",
+      name: tx("Fat-dissolving, small area", "Липолитик, небольшая зона", "Lipolítico, zona pequeña"),
+      detail: tx("Chin, abdomen or a similar pocket. Not weight loss.", "Подбородок, живот или похожая зона. Не похудение.", "Mentón, abdomen o una zona similar. No es pérdida de peso."),
+      price: "$250–$1,000",
+    },
+    {
+      id: "body-neck",
+      name: tx("Neck and décolleté", "Шея и декольте", "Cuello y escote"),
+      detail: tx("Skin quality, lines and tone.", "Качество кожи, линии и тонус.", "Calidad, líneas y tono."),
+      price: "$350–$800",
+    },
+  ],
+};
+
+export function getServiceOptions(slug: string) {
+  return servicePriceOptions[slug] ?? [];
+}
+
 export type PriceGroup = {
   id: string;
   title: L10n;
   items: { name: L10n; detail: L10n; price: string }[];
 };
 
+/** Legacy board shape. Catalog and detail pages read `servicePriceOptions` + `services[]`. */
 export const priceGroups: PriceGroup[] = [
   {
     id: "consult",
@@ -510,29 +721,10 @@ export const priceGroups: PriceGroup[] = [
     items: [
       {
         name: tx("Per unit", "За единицу", "Por unidad"),
-        detail: tx("Regular injector, or $16 with a VIP master injector.", "Обычный инжектор, или $16 у VIP master injector.", "Inyector regular, o $16 con un VIP master injector."),
+        detail: tx("Regular injector. VIP master injector is listed separately.", "Обычный инжектор. VIP master injector указан отдельно.", "Inyector regular. El VIP master injector aparece aparte."),
         price: "$10",
       },
-      {
-        name: tx("Frown lines and forehead", "Межбровье и лоб", "Entrecejo y frente"),
-        detail: tx("A defined area, not a guess.", "Конкретная зона, не «на глаз».", "Una zona definida, no una estimación."),
-        price: "$600",
-      },
-      {
-        name: tx("Crow’s feet", "«Гусиные лапки»", "Patas de gallo"),
-        detail: tx("Eye area.", "Зона глаз.", "Zona de los ojos."),
-        price: "$300",
-      },
-      {
-        name: tx("Lip flip", "Lip flip", "Lip flip"),
-        detail: tx("Neurotoxin only. No added volume.", "Только нейротоксин. Без объёма.", "Solo neurotoxina. Sin volumen."),
-        price: "$100",
-      },
-      {
-        name: tx("Full face tox", "Full face tox", "Full face tox"),
-        detail: tx("Face, platysma and trapezius.", "Лицо, платизма и трапеция.", "Rostro, platisma y trapecio."),
-        price: "$2,000",
-      },
+      ...servicePriceOptions.neurotoxins,
     ],
   },
   {
@@ -544,26 +736,11 @@ export const priceGroups: PriceGroup[] = [
         detail: tx("Cheeks, chin, temples and other areas. Per syringe.", "Скулы, подбородок, виски и другие зоны. За шприц.", "Mejillas, mentón, sienes y otras zonas. Por jeringa."),
         price: "$750",
       },
-      {
-        name: tx("Lips · Natural Look", "Губы · Natural Look", "Labios · Natural Look"),
-        detail: tx("Definition and hydration.", "Контур и увлажнение.", "Definición e hidratación."),
-        price: "$550",
-      },
-      {
-        name: tx("Lips · Lips to Kiss", "Губы · Lips to Kiss", "Labios · Lips to Kiss"),
-        detail: tx("A fuller planned shape.", "Более полный запланированный объём.", "Una forma más llena, planificada."),
-        price: "$750",
-      },
-      {
-        name: tx("Lips · Russian Lips", "Губы · Russian Lips", "Labios · Russian Lips"),
-        detail: tx("Only if the lip shape is a candidate.", "Только если форма губ подходит.", "Solo si la forma del labio es candidata."),
-        price: "$1,200",
-      },
-      {
-        name: tx("Jawline, cheeks or chin", "Челюсть, скулы или подбородок", "Mandíbula, mejillas o mentón"),
-        detail: tx("Augmentation of one area.", "Коррекция одной зоны.", "Aumento de una zona."),
-        price: "$1,500",
-      },
+      ...servicePriceOptions["lip-filler"].map((item) => ({
+        ...item,
+        name: tx(`Lips · ${item.name.en}`, `Губы · ${item.name.ru}`, `Labios · ${item.name.es}`),
+      })),
+      ...servicePriceOptions["dermal-fillers"],
     ],
   },
   {
@@ -581,7 +758,7 @@ export const priceGroups: PriceGroup[] = [
         price: "$1,000–$5,000",
       },
       {
-        name: tx("Facial harmony", "Гармония лица", "Armonía facial"),
+        name: tx("Facial balancing", "Баланс лица", "Equilibrio facial"),
         detail: tx("Neurotoxin, fillers and lips.", "Нейротоксин, филлеры и губы.", "Neurotoxina, rellenos y labios."),
         price: "$3,000–$10,000",
       },
@@ -590,48 +767,13 @@ export const priceGroups: PriceGroup[] = [
   {
     id: "iv",
     title: tx("IV", "IV", "IV"),
-    items: [
-      {
-        name: tx("Essential hydration", "Базовая гидратация", "Hidratación esencial"),
-        detail: tx("Fluid and electrolytes.", "Раствор и электролиты.", "Líquido y electrolitos."),
-        price: "$195",
-      },
-      {
-        name: tx("Vitamin vitality", "Vitamin vitality", "Vitamin vitality"),
-        detail: tx("B-complex, vitamin C and zinc.", "Группа B, витамин C и цинк.", "Complejo B, vitamina C y zinc."),
-        price: "$250",
-      },
-      {
-        name: tx("Myers’ cocktail", "Myers’ cocktail", "Myers’ cocktail"),
-        detail: tx("Magnesium, calcium, B vitamins and vitamin C.", "Магний, кальций, витамины группы B и витамин C.", "Magnesio, calcio, vitaminas B y vitamina C."),
-        price: "$395",
-      },
-      {
-        name: tx("Signature longevity", "Signature longevity", "Signature longevity"),
-        detail: tx("A premium multinutrient blend.", "Расширенный состав.", "Una mezcla premium."),
-        price: "$495",
-      },
-      {
-        name: tx("NAD+ 100 mg", "NAD+ 100 мг", "NAD+ 100 mg"),
-        detail: tx("Add-on. Benefits remain under investigation.", "Добавка. Польза ещё изучается.", "Complemento. Los beneficios siguen en estudio."),
-        price: "$225",
-      },
-    ],
+    items: [...servicePriceOptions["iv-therapy"]],
   },
   {
     id: "body",
     title: tx("Body", "Тело", "Cuerpo"),
     items: [
-      {
-        name: tx("Fat-dissolving, small area", "Липолитик, небольшая зона", "Lipolítico, zona pequeña"),
-        detail: tx("Chin, abdomen or a similar pocket. Not weight loss.", "Подбородок, живот или похожая зона. Не похудение.", "Mentón, abdomen o una zona similar. No es pérdida de peso."),
-        price: "$250–$1,000",
-      },
-      {
-        name: tx("Neck and décolleté", "Шея и декольте", "Cuello y escote"),
-        detail: tx("Skin quality, lines and tone.", "Качество кожи, линии и тонус.", "Calidad, líneas y tono."),
-        price: "$350–$800",
-      },
+      ...servicePriceOptions.body,
       {
         name: tx("Non-surgical BBL · 200 ml", "Безоперационный BBL · 200 мл", "BBL no quirúrgico · 200 ml"),
         detail: tx("Volume is confirmed in person. 300 ml is $3,600.", "Объём подтверждают на приёме. 300 мл — $3 600.", "El volumen se confirma en persona. 300 ml, $3,600."),

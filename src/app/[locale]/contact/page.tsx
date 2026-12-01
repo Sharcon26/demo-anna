@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getCopy(locale);
-  return pageMeta(locale, "/contact", t.contact.title, clinic.address);
+  return pageMeta(locale, "/contact", t.contact.title, t.contact.lead);
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -44,48 +44,75 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="wrap split items-start py-14 md:py-20">
         <div>
-          <PageIntro kicker={t.contact.kicker} title={t.contact.title} />
-          <p className="display mt-10 text-4xl md:text-6xl">
-            <a href={clinic.phoneHref}>{clinic.phone}</a>
-          </p>
-          <dl className="mt-10 space-y-7">
+          <PageIntro kicker={t.contact.kicker} title={t.contact.title} lede={t.contact.lead} />
+          <dl className="contact-facts mt-10" data-reveal="" data-reveal-delay="1">
             <div>
               <dt className="eyebrow">{t.contact.address}</dt>
-              <dd className="mt-2 text-xl">{clinic.address}</dd>
+              <dd className="mt-2 text-xl leading-8">{clinic.address}</dd>
             </div>
             <div>
-              <dt className="eyebrow">{t.contact.hours}</dt>
-              <dd className="mt-2">{clinic.hours[raw]}</dd>
-              <dd className="text-sm">{clinic.timezone[raw]}</dd>
+              <dt className="eyebrow">{t.contact.days}</dt>
+              <dd className="mt-2 text-lg leading-7">{t.contact.daysValue}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">{t.contact.open}</dt>
+              <dd className="mt-2 text-lg leading-7">{t.contact.openValue}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">{t.contact.visits}</dt>
+              <dd className="mt-2 text-lg leading-7">{t.contact.visitsValue}</dd>
+              <dd className="mt-1 text-sm text-warm">{clinic.timezone[raw]}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">{t.contact.phone}</dt>
+              <dd className="display mt-2 text-4xl md:text-5xl">
+                <a href={clinic.phoneHref}>{clinic.phone}</a>
+              </dd>
             </div>
             <div>
               <dt className="eyebrow">{t.contact.email}</dt>
-              <dd className="mt-2">
+              <dd className="mt-2 text-lg">
                 <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
               </dd>
             </div>
           </dl>
-          <p className="mt-8 max-w-md text-sm leading-6">{t.contact.parking}</p>
-          <a href={clinic.maps} className="btn-text mt-6">
+          <p className="mt-8 max-w-md text-sm leading-6" data-reveal="" data-reveal-delay="2">
+            {t.contact.parking}
+          </p>
+          <a href={clinic.maps} className="btn-text mt-6" data-reveal="" data-reveal-delay="3">
             {t.contact.map}
           </a>
         </div>
-        <BookForm locale={raw} />
+        <div data-reveal="" data-reveal-delay="1">
+          <BookForm locale={raw} />
+        </div>
       </div>
-      <figure className="shot house-main">
-        <Image
-          src="/reception.jpg"
-          alt={tx(
-            "Reception desk and the clinic wordmark.",
-            "Стойка ресепшен и название клиники.",
-            "Recepción y el nombre de la clínica.",
-          )[raw]}
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-        <figcaption className="house-cap">{t.home.houseCaption}</figcaption>
-      </figure>
+      <div className="contact-stills">
+        <figure className="shot" data-reveal="media" data-reveal-from="left" data-parallax="">
+          <Image
+            src="/reception.jpg"
+            alt={tx(
+              "Reception desk and the clinic wordmark.",
+              "Стойка ресепшен и название клиники.",
+              "Recepción y el nombre de la clínica.",
+            )[raw]}
+            fill
+            sizes="(min-width: 900px) 60vw, 100vw"
+            className="object-cover"
+          />
+          <figcaption className="house-cap">{t.home.houseCaption}</figcaption>
+        </figure>
+        <figure className="shot" data-reveal="media" data-reveal-from="right">
+          <Image
+            src="/photos/lounge.webp"
+            alt={tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica.")[raw]}
+            fill
+            sizes="(min-width: 900px) 40vw, 100vw"
+            className="object-cover object-[center_60%]"
+          />
+          <figcaption className="house-cap">{tx("Interior", "Интерьер", "Interior")[raw]}</figcaption>
+        </figure>
+      </div>
     </main>
   );
 }

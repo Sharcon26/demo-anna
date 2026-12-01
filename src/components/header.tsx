@@ -23,7 +23,6 @@ export function Header({ locale }: { locale: Locale }) {
 
   const links = [
     [t.nav.services, "/services"],
-    [t.nav.pricing, "/pricing"],
     [t.nav.first, "/first-visit"],
     [t.nav.team, "/team"],
     [t.nav.contact, "/contact"],
@@ -86,13 +85,21 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="nav-sheet lg:hidden">
           <nav className="wrap" aria-label="Primary">
             {links.map(([label, path]) => (
-              <Link key={path} href={href(locale, path)} className="display" onClick={() => setOpen(false)}>
+              <Link
+                key={path}
+                href={href(locale, path)}
+                className="display"
+                onClick={() => setOpen(false)}
+              >
                 {label}
               </Link>
             ))}
+            <div className="nav-sheet-lang">
+              <p className="eyebrow">{t.nav.language}</p>
+              <LocaleSwitch label={t.nav.language} />
+            </div>
           </nav>
           <div className="wrap mt-8 flex flex-col items-start gap-6">
-            <LocaleSwitch label={t.nav.language} />
             <BookButton className="btn" onOpen={() => setOpen(false)}>
               {t.nav.book}
             </BookButton>

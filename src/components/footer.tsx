@@ -9,7 +9,6 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
   const explore = [
     [t.nav.services, "/services"],
-    [t.nav.pricing, "/pricing"],
     [t.nav.first, "/first-visit"],
     [t.nav.team, "/team"],
     [t.nav.contact, "/contact"],
@@ -31,10 +30,9 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className="mt-6 text-sm leading-6">{clinic.address}</p>
           <p className="mt-2 text-sm">{clinic.hours[locale]}</p>
           <p className="mt-4 text-sm">
-            <a href={clinic.phoneHref}>{clinic.phone}</a>
-          </p>
-          <p className="mt-1 text-sm">
-            <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+            <Link href={href(locale, "/contact")} className="link-quiet">
+              {t.footer.contactLink}
+            </Link>
           </p>
         </div>
         <div className="md:col-span-3">
