@@ -1,6 +1,7 @@
 "use client";
 
 import { BookForm } from "@/components/book-form";
+import { Logo } from "@/components/logo";
 import { clinic, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/locale";
@@ -65,7 +66,7 @@ export function BookProvider({ locale, children }: { locale: Locale; children: R
               priority={false}
             />
             <figcaption className="book-media-cap">
-              <span>{clinic.name}</span>
+              <Logo locale={locale} variant="on-dark" />
               <span>{clinic.line}</span>
             </figcaption>
           </figure>

@@ -39,7 +39,7 @@ export default async function ServicesPage({
       <ScrollToId id={knownGroup} />
       <div className="wrap services-hero py-14 md:py-20">
         <PageIntro kicker={t.services.kicker} title={t.services.hero} lede={t.services.lead} />
-        <aside className="svc-find" data-reveal="">
+        <aside className="svc-find" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
           <p className="eyebrow">{t.services.findKicker}</p>
           <p className="svc-find-title">{t.services.findTitle}</p>
           <p className="svc-find-body">{t.services.findBody}</p>

@@ -1,5 +1,7 @@
 import { BookButton } from "@/components/book-modal";
+import { ClinicAddress } from "@/components/clinic-address";
 import { LocaleSwitch } from "@/components/locale-switch";
+import { Logo } from "@/components/logo";
 import { clinic } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
@@ -25,12 +27,9 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <p className="logo">MED YOU SPA</p>
+          <Logo locale={locale} variant="footer" />
           <address className="footer-address">
-            <a href={clinic.maps} target="_blank" rel="noreferrer">
-              <span>{clinic.street}</span>
-              <span>{clinic.cityLine}</span>
-            </a>
+            <ClinicAddress />
           </address>
           <p className="footer-hours">{clinic.hours[locale]}</p>
           <div className="footer-meta">

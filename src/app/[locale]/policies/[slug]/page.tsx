@@ -66,18 +66,18 @@ export default async function PolicyPage({
               </Link>
             ))}
           </nav>
-          <figure className="shot team-still mt-8">
-          <Image
-            src="/reception.jpg"
-            alt={tx(
-              "Reception desk and the clinic wordmark.",
-              "Стойка ресепшен и название клиники.",
-              "Recepción y el nombre de la clínica.",
-            )[raw]}
-            fill
-            sizes="(min-width: 900px) 16rem, 100vw"
-            className="object-cover"
-          />
+          <figure className="shot team-still mt-8" data-reveal="media" data-reveal-from="up">
+            <Image
+              src="/reception.jpg"
+              alt={tx(
+                "Reception desk and the clinic wordmark.",
+                "Стойка ресепшен и название клиники.",
+                "Recepción y el nombre de la clínica.",
+              )[raw]}
+              fill
+              sizes="(min-width: 900px) 16rem, 100vw"
+              className="object-cover"
+            />
           </figure>
         </div>
         <article>

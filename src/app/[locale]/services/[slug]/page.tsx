@@ -57,6 +57,46 @@ const images: Record<string, { src: string; alt: L10n }> = {
       "Una gota de sérum sobre la piel.",
     ),
   },
+  "facial-balancing": {
+    src: "/photos/svc-dermal-fillers.webp",
+    alt: tx(
+      "Profile portrait used for facial balancing assessment.",
+      "Портрет в профиль — для оценки баланса лица.",
+      "Retrato de perfil para evaluar el equilibrio facial.",
+    ),
+  },
+  collagen: {
+    src: "/photos/svc-skin-boosters.webp",
+    alt: tx(
+      "Close view of skin texture.",
+      "Крупный план текстуры кожи.",
+      "Primer plano de la textura de la piel.",
+    ),
+  },
+  body: {
+    src: "/photos/svc-facials-peels.webp",
+    alt: tx(
+      "Soft clinical still life with towels and care products.",
+      "Спокойный клинический натюрморт с полотенцами и средствами ухода.",
+      "Naturaleza muerta clínica con toallas y productos de cuidado.",
+    ),
+  },
+  "iv-therapy": {
+    src: "/photos/lounge.webp",
+    alt: tx(
+      "Quiet clinic lounge for recovery support visits.",
+      "Тихий лаунж клиники для визитов поддержки и восстановления.",
+      "Salón tranquilo de la clínica para visitas de recuperación.",
+    ),
+  },
+  consultation: {
+    src: "/reception.jpg",
+    alt: tx(
+      "Reception desk where consultations begin.",
+      "Стойка ресепшен, с которой начинается консультация.",
+      "Recepción donde comienza la consulta.",
+    ),
+  },
 };
 
 export function generateStaticParams() {
@@ -140,11 +180,15 @@ export default async function ServicePage({
               className={`object-cover ${
                 service.slug === "lip-filler"
                   ? "object-[22%_42%]"
-                  : service.slug === "dermal-fillers"
+                  : service.slug === "dermal-fillers" || service.slug === "facial-balancing"
                     ? "object-[center_28%]"
-                    : service.slug === "skin-boosters"
+                    : service.slug === "skin-boosters" || service.slug === "collagen"
                       ? "object-[32%_38%]"
-                      : "object-center"
+                      : service.slug === "consultation"
+                        ? "object-[center_40%]"
+                        : service.slug === "iv-therapy"
+                          ? "object-[center_60%]"
+                          : "object-center"
               }`}
             />
             <div className="price-stamp">

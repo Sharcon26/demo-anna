@@ -254,7 +254,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="team-band">
-        <figure className="shot team-bleed" data-reveal="media" data-reveal-from="left" data-parallax="">
+        <figure className="shot team-bleed" data-reveal="media" data-reveal-from="up">
           <Image
             src="/photos/lounge.webp"
             alt={tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica.")[locale]}
@@ -279,11 +279,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="wrap visit-home py-10 md:py-14">
+      <section className="wrap visit-home py-12 md:py-16">
         <div className="visit-copy" data-reveal="">
           <p className="eyebrow">{t.nav.first}</p>
           <h2 className="display mt-4 text-[clamp(2.4rem,4.4vw,3.6rem)]">{t.home.visitHomeTitle}</h2>
           <p className="lede mt-4 max-w-md">{t.home.visitNote}</p>
+          <Link href={href(locale, "/first-visit")} className="feature-cta mt-8">
+            {t.home.visitLink}
+          </Link>
         </div>
         <div className="visit-steps" data-reveal="" data-reveal-delay="1">
           <ol className="visit-points">
@@ -294,9 +297,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </li>
             ))}
           </ol>
-          <Link href={href(locale, "/first-visit")} className="feature-cta mt-6">
-            {t.home.visitLink}
-          </Link>
         </div>
       </section>
 

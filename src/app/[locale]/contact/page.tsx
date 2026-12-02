@@ -1,8 +1,10 @@
 import { BookForm } from "@/components/book-form";
-import { clinic } from "@/lib/content";
+import { ClinicAddress } from "@/components/clinic-address";
+import { clinic, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -43,10 +45,16 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
       <section className="contact-main">
         <div className="wrap contact-wrap">
-          <header>
-            <h1 className="display contact-title" data-reveal="" data-reveal-eager="">
+          <header className="contact-head">
+            <p className="eyebrow" data-reveal="" data-reveal-eager="">
+              {t.contact.kicker}
+            </p>
+            <h1 className="display contact-title mt-4" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
               {t.contact.title}
             </h1>
+            <p className="lede mt-5 max-w-xl" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
+              {t.contact.lead}
+            </p>
           </header>
 
           <div className="contact-layout">
@@ -54,12 +62,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               <div className="contact-block">
                 <p className="eyebrow">{t.contact.address}</p>
                 <p className="contact-address">
-                  <span>{clinic.street}</span>
-                  <span>{clinic.cityLine}</span>
+                  <ClinicAddress />
                 </p>
-                <a href={clinic.maps} className="link-quiet contact-inline-link" target="_blank" rel="noreferrer">
-                  {t.contact.directions}
-                </a>
               </div>
 
               <div className="contact-block">
@@ -91,14 +95,30 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
             </div>
 
-            <div className="contact-map" data-reveal="" data-reveal-delay="1">
-              <iframe
-                title={t.contact.mapTitle}
-                src={clinic.mapEmbed}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+            <div className="contact-visual" data-reveal="" data-reveal-delay="1">
+              <figure className="shot contact-still" data-reveal="media" data-reveal-from="right">
+                <Image
+                  src="/reception.jpg"
+                  alt={tx(
+                    "Reception desk and the clinic wordmark.",
+                    "Стойка ресепшен и название клиники.",
+                    "Recepción y el nombre de la clínica.",
+                  )[raw]}
+                  fill
+                  sizes="(min-width: 900px) 42vw, 100vw"
+                  className="object-cover"
+                />
+                <figcaption className="house-cap">{t.contact.photoCaption}</figcaption>
+              </figure>
+              <div className="contact-map">
+                <iframe
+                  title={t.contact.mapTitle}
+                  src={clinic.mapEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
             </div>
           </div>
 

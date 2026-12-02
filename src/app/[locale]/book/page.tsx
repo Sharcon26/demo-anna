@@ -1,4 +1,5 @@
 import { BookForm } from "@/components/book-form";
+import { ClinicAddress } from "@/components/clinic-address";
 import { PageIntro } from "@/components/shell";
 import { clinic, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
@@ -31,30 +32,40 @@ export default async function BookPage({
   const t = getCopy(raw);
 
   return (
-    <main className="wrap py-14 md:py-20">
-      <div className="split">
-        <div>
+    <main className="pb-16 md:pb-24">
+      <section className="wrap book-stage py-14 md:py-20">
+        <div className="book-stage-copy">
           <PageIntro kicker={t.book.kicker} title={t.book.title} lede={t.book.lead} />
-          <div className="price-stamp mt-10 w-fit">
-            <span className="eyebrow">{t.book.call}</span>
-            <a href={clinic.phoneHref} className="price mt-2 block text-5xl">
+          <div className="book-callout mt-10" data-reveal="" data-reveal-eager="" data-reveal-delay="3">
+            <p className="eyebrow">{t.book.call}</p>
+            <a href={clinic.phoneHref} className="book-phone">
               {clinic.phone}
             </a>
-            <small className="mt-3 block text-xs tracking-[0.08em] uppercase">{clinic.timezone[raw]}</small>
+            <p className="contact-note mt-3">{clinic.timezone[raw]}</p>
+            <p className="mt-5 text-sm leading-6 text-warm">
+              <ClinicAddress className="book-address-link" />
+            </p>
+            <p className="mt-2 text-sm text-warm">{clinic.hours[raw]}</p>
           </div>
-          <p className="mt-6 text-sm">{clinic.address}</p>
-          <p className="mt-1 text-sm">{clinic.hours[raw]}</p>
         </div>
-        <BookForm locale={raw} service={service} />
-      </div>
-      <figure className="shot page-still mt-16">
+        <div className="book-stage-form" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
+          <BookForm locale={raw} service={service} />
+        </div>
+      </section>
+
+      <figure className="shot page-still" data-reveal="media" data-reveal-from="up" data-parallax="">
         <Image
-          src="/photos/svc-skin-boosters.webp"
-          alt={tx("A drop of serum on skin.", "Капля сыворотки на коже.", "Una gota de sérum sobre la piel.")[raw]}
+          src="/reception.jpg"
+          alt={tx(
+            "Reception desk and the clinic wordmark.",
+            "Стойка ресепшен и название клиники.",
+            "Recepción y el nombre de la clínica.",
+          )[raw]}
           fill
           sizes="100vw"
-          className="object-cover object-[32%_38%]"
+          className="object-cover object-[center_45%]"
         />
+        <figcaption className="house-cap">{t.book.badge}</figcaption>
       </figure>
     </main>
   );

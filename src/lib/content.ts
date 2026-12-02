@@ -1003,9 +1003,9 @@ export const homeFaq = [
   {
     q: tx("Where are you, and when?", "Где вы находитесь и когда принимаете?", "¿Dónde están y cuál es el horario?"),
     a: tx(
-      "12550 Biscayne Blvd, North Miami. Monday, Tuesday, Thursday and Saturday from 10 AM, by appointment. Miami time.",
-      "12550 Biscayne Blvd, North Miami. Понедельник, вторник, четверг и суббота — с 10:00, только по записи. Время Майами.",
-      "12550 Biscayne Blvd, North Miami. Lunes, martes, jueves y sábado desde las 10 a. m., solo con cita. Hora de Miami.",
+      "Monday, Tuesday, Thursday and Saturday from 10 AM, by appointment. Miami time.",
+      "Понедельник, вторник, четверг и суббота — с 10:00, только по записи. Время Майами.",
+      "Lunes, martes, jueves y sábado desde las 10 a. m., solo con cita. Hora de Miami.",
     ),
   },
 ];

@@ -1,4 +1,5 @@
 import { BookButton } from "@/components/book-modal";
+import { ClinicAddress } from "@/components/clinic-address";
 import { PageIntro } from "@/components/shell";
 import { homeFaq, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
@@ -65,24 +66,27 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      <figure className="shot page-still">
+      <figure className="shot page-still" data-reveal="media" data-reveal-from="up" data-parallax="">
         <Image
           src="/photos/lounge.webp"
           alt={tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica.")[raw]}
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[center_55%]"
         />
+        <figcaption className="house-cap">
+          {tx("Quiet rooms for careful conversation", "Тихие кабинеты для спокойного разговора", "Salas tranquilas para hablar con calma")[raw]}
+        </figcaption>
       </figure>
 
       <section className="wrap visit-notes py-14 md:py-20">
-        <article className="note-card is-ink">
+        <article className="note-card is-ink" data-reveal="">
           <p className="eyebrow">{t.first.fee}</p>
           <p className="price mt-4 text-6xl">$250</p>
           <p className="mt-4 text-sm leading-6">{t.first.feeNote}</p>
           <BookButton className="btn mt-8">{t.nav.book}</BookButton>
         </article>
-        <article className="note-card">
+        <article className="note-card" data-reveal="" data-reveal-delay="1">
           <h2 className="eyebrow">{t.first.prepare}</h2>
           <ul className="mt-6">
             {t.first.prepareItems.map((item) => (
@@ -92,7 +96,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
             ))}
           </ul>
         </article>
-        <article className="note-card">
+        <article className="note-card" data-reveal="" data-reveal-delay="2">
           <h2 className="eyebrow">{t.first.cancel}</h2>
           <p className="mt-6 text-sm leading-6">{t.first.cancelBody}</p>
           <Link href={href(raw, "/policies/booking")} className="btn-text mt-6">
@@ -106,12 +110,25 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
           {t.home.faq}
         </p>
         <div className="faq mt-4 max-w-2xl" data-reveal="" data-reveal-delay="1">
-          {homeFaq.map((item) => (
-            <details key={item.q.en}>
-              <summary>{item.q[raw]}</summary>
-              <p className="mt-3 text-sm leading-6">{item.a[raw]}</p>
-            </details>
-          ))}
+          {homeFaq.map((item) => {
+            const location = item.q.en === "Where are you, and when?";
+            return (
+              <details key={item.q.en}>
+                <summary>{item.q[raw]}</summary>
+                <p className="mt-3 text-sm leading-6">
+                  {location ? (
+                    <>
+                      <ClinicAddress stacked={false} className="faq-address-link" />
+                      {". "}
+                      {item.a[raw]}
+                    </>
+                  ) : (
+                    item.a[raw]
+                  )}
+                </p>
+              </details>
+            );
+          })}
         </div>
       </section>
     </main>

@@ -32,16 +32,29 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
         </div>
       </div>
 
-      <figure className="shot team-bleed" data-reveal="media" data-reveal-from="up" data-parallax="">
-        <Image
-          src="/photos/lounge.webp"
-          alt={tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica.")[raw]}
-          fill
-          sizes="100vw"
-          className="object-cover object-[center_60%]"
-        />
-        <figcaption className="house-cap">{tx("Interior", "Интерьер", "Interior")[raw]}</figcaption>
-      </figure>
+      <div className="wrap">
+        <figure
+          className="team-portrait relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] md:mx-0 md:max-w-[32rem]"
+          data-reveal=""
+        >
+          <Image
+            src="/photos/book-portrait.jpg"
+            alt={tx(
+              "Soft portrait light in the clinic.",
+              "Мягкий портретный свет в клинике.",
+              "Luz de retrato suave en la clínica.",
+            )[raw]}
+            width={512}
+            height={640}
+            sizes="(min-width: 900px) 32rem, 92vw"
+            className="h-auto w-full"
+            priority
+          />
+          <figcaption className="house-cap">
+            {tx("Care stays with the clinic", "Наблюдение остаётся за клиникой", "El cuidado se queda en la clínica")[raw]}
+          </figcaption>
+        </figure>
+      </div>
 
       <div className="wrap mt-14 md:mt-20">
         <p className="eyebrow" data-reveal="">
@@ -57,7 +70,8 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
             >
               <span className="display text-2xl italic text-accent">0{index + 1}</span>
               <div>
-                <h2 className="display text-3xl md:text-4xl">{person.role[raw]}</h2>
+                <p className="meta">{person.name[raw]}</p>
+                <h2 className="display mt-2 text-3xl md:text-4xl">{person.role[raw]}</h2>
                 <p className="mt-3 max-w-xl text-sm leading-6">{person.text[raw]}</p>
                 <p className="meta mt-3">
                   {t.team.languages} · {person.languages}
