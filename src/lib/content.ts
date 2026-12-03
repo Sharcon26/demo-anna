@@ -701,9 +701,13 @@ export const treatmentGroups: TreatmentGroup[] = [
       "Локальная коррекция контура и поддержка капельницами. Это не программа снижения веса.",
       "Contorno en zonas localizadas y apoyo con IV. No es un programa para bajar de peso.",
     ),
-    image: "/photos/lounge.webp",
-    focus: "object-[center_60%]",
-    alt: tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica."),
+    image: "/photos/wellness-calm.webp",
+    focus: "object-[center_35%]",
+    alt: tx(
+      "A face in the shade of large pale leaves.",
+      "Лицо в тени больших светлых листьев.",
+      "Un rostro a la sombra de grandes hojas claras.",
+    ),
     slugs: ["body", "iv-therapy"],
   },
 ];

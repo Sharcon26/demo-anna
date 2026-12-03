@@ -16,9 +16,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-const images: Record<string, { src: string; alt: L10n }> = {
+const images: Record<string, { src: string; alt: L10n; focus: string }> = {
   neurotoxins: {
     src: "/photos/svc-neurotoxins.webp",
+    focus: "object-center",
     alt: tx(
       "Close view of a forehead during an injection.",
       "Крупный план лба во время инъекции.",
@@ -27,6 +28,7 @@ const images: Record<string, { src: string; alt: L10n }> = {
   },
   "dermal-fillers": {
     src: "/photos/svc-dermal-fillers.webp",
+    focus: "object-[center_28%]",
     alt: tx(
       "Profile portrait of a face.",
       "Портрет лица в профиль.",
@@ -35,6 +37,7 @@ const images: Record<string, { src: string; alt: L10n }> = {
   },
   "lip-filler": {
     src: "/photos/svc-lip-filler.webp",
+    focus: "object-[22%_42%]",
     alt: tx(
       "Close portrait of lips.",
       "Крупный план губ.",
@@ -43,6 +46,7 @@ const images: Record<string, { src: string; alt: L10n }> = {
   },
   aerolase: {
     src: "/photos/svc-aerolase-laser.webp",
+    focus: "object-center",
     alt: tx(
       "A laser handpiece held near a cheek.",
       "Лазерная насадка у щеки.",
@@ -51,6 +55,7 @@ const images: Record<string, { src: string; alt: L10n }> = {
   },
   "skin-boosters": {
     src: "/photos/svc-skin-boosters.webp",
+    focus: "object-[32%_38%]",
     alt: tx(
       "A drop of serum on skin.",
       "Капля сыворотки на коже.",
@@ -58,39 +63,44 @@ const images: Record<string, { src: string; alt: L10n }> = {
     ),
   },
   "facial-balancing": {
-    src: "/photos/svc-dermal-fillers.webp",
+    src: "/photos/svc-facial-balancing.webp",
+    focus: "object-[center_40%]",
     alt: tx(
-      "Profile portrait used for facial balancing assessment.",
-      "Портрет в профиль для оценки баланса лица.",
-      "Retrato de perfil para evaluar el equilibrio facial.",
+      "Lips and jawline with a dotted circle marking an area for assessment.",
+      "Губы и линия челюсти, пунктирный круг отмечает зону для оценки.",
+      "Labios y mandíbula con un círculo punteado que marca una zona a evaluar.",
     ),
   },
   collagen: {
-    src: "/photos/svc-skin-boosters.webp",
+    src: "/photos/svc-collagen.webp",
+    focus: "object-[center_35%]",
     alt: tx(
-      "Close view of skin texture.",
-      "Крупный план текстуры кожи.",
-      "Primer plano de la textura de la piel.",
+      "A face in warm light, eyes closed, skin texture visible.",
+      "Лицо в тёплом свете, глаза закрыты, видна текстура кожи.",
+      "Un rostro con luz cálida, ojos cerrados, se ve la textura de la piel.",
     ),
   },
   body: {
-    src: "/photos/svc-facials-peels.webp",
+    src: "/photos/svc-body.webp",
+    focus: "object-[center_30%]",
     alt: tx(
-      "Soft clinical still life with towels and care products.",
-      "Спокойный клинический натюрморт с полотенцами и средствами ухода.",
-      "Naturaleza muerta clínica con toallas y productos de cuidado.",
+      "A profile with the neck and bare shoulder in soft light.",
+      "Профиль: шея и открытое плечо в мягком свете.",
+      "Un perfil con el cuello y el hombro descubierto con luz suave.",
     ),
   },
   "iv-therapy": {
-    src: "/photos/lounge.webp",
+    src: "/photos/svc-iv-therapy.webp",
+    focus: "object-[45%_center]",
     alt: tx(
-      "Quiet clinic lounge for recovery support visits.",
-      "Тихий лаунж клиники для визитов поддержки и восстановления.",
-      "Salón tranquilo de la clínica para visitas de recuperación.",
+      "An IV line in soft daylight.",
+      "Капельница в мягком дневном свете.",
+      "Una vía de suero con luz natural suave.",
     ),
   },
   consultation: {
     src: "/reception.jpg",
+    focus: "object-[center_40%]",
     alt: tx(
       "Reception desk where consultations begin.",
       "Стойка ресепшен, с которой начинается консультация.",
@@ -177,19 +187,7 @@ export default async function ServicePage({
               fill
               priority
               sizes="(min-width: 900px) 46vw, 100vw"
-              className={`object-cover ${
-                service.slug === "lip-filler"
-                  ? "object-[22%_42%]"
-                  : service.slug === "dermal-fillers" || service.slug === "facial-balancing"
-                    ? "object-[center_28%]"
-                    : service.slug === "skin-boosters" || service.slug === "collagen"
-                      ? "object-[32%_38%]"
-                      : service.slug === "consultation"
-                        ? "object-[center_40%]"
-                        : service.slug === "iv-therapy"
-                          ? "object-[center_60%]"
-                          : "object-center"
-              }`}
+              className={`object-cover ${image.focus}`}
             />
             <div className="price-stamp">
               <span className="eyebrow">{t.service.price}</span>

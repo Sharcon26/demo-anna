@@ -47,6 +47,7 @@ export const copy = {
       h1c: "on treatment.",
       lead: "MED YOU SPA is a medical spa in North Miami for Botox, fillers, skin care and laser.",
       prices: "See prices",
+      pricesTitle: "Prices you can see before you book.",
       concernsKicker: "By concern",
       concerns: "What would you like to address?",
       concernsNote: "Start with a concern. The consultation decides the plan.",
@@ -87,6 +88,9 @@ export const copy = {
       placeBody:
         "On Biscayne Boulevard: a quiet reception and the rooms where consultations happen. Address, hours and directions are on the Contact page.",
       placeCta: "Visit our clinic",
+      startTitle: "Not sure where to start?",
+      startTerms: ["What you want to change", "Where you are now", "What matters most"],
+      startResult: "a short list for your consultation",
     },
     services: {
       kicker: "Services",
@@ -299,6 +303,7 @@ export const copy = {
       h1c: "о процедуре.",
       lead: "MED YOU SPA, медицинский спа в Норт-Майами: ботокс, филлеры, уход за кожей и лазер.",
       prices: "Смотреть цены",
+      pricesTitle: "Цены видны ещё до записи.",
       concernsKicker: "По запросу",
       concerns: "Что вас беспокоит?",
       concernsNote: "Начните с запроса, а план подберём на консультации.",
@@ -339,6 +344,9 @@ export const copy = {
       placeBody:
         "На Biscayne Boulevard: тихий ресепшен и кабинеты, где проходит консультация. Адрес, часы работы и маршрут есть на странице «Контакты».",
       placeCta: "Как нас найти",
+      startTitle: "Не знаете, с чего начать?",
+      startTerms: ["Что хотите изменить", "Где вы сейчас", "Что важнее всего"],
+      startResult: "короткий список к консультации",
     },
     services: {
       kicker: "Услуги",
@@ -552,6 +560,7 @@ export const copy = {
       h1c: "cualquier tratamiento.",
       lead: "MED YOU SPA es un medical spa en North Miami especializado en bótox, rellenos, cuidado de la piel y láser.",
       prices: "Ver precios",
+      pricesTitle: "Precios a la vista antes de reservar.",
       concernsKicker: "Por motivo",
       concerns: "¿Qué te gustaría mejorar?",
       concernsNote: "Empieza por lo que te preocupa. El plan se arma en la consulta.",
@@ -592,6 +601,9 @@ export const copy = {
       placeBody:
         "En Biscayne Boulevard: una recepción tranquila y las salas donde se hacen las consultas. La dirección, el horario y cómo llegar están en Contacto.",
       placeCta: "Cómo encontrarnos",
+      startTitle: "¿No sabes por dónde empezar?",
+      startTerms: ["Qué quieres cambiar", "En qué punto estás", "Qué es lo más importante"],
+      startResult: "una lista breve para la consulta",
     },
     services: {
       kicker: "Servicios",

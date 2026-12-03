@@ -52,7 +52,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      <section className="visit-stair">
+      <section className="visit-stair tex-sage-arcs">
         <div className="wrap py-14 md:py-20">
           <ol className="steps steps-stair">
             {t.first.steps.map(([index, title, body]) => (
@@ -79,30 +79,30 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
         </figcaption>
       </figure>
 
-      <section className="wrap visit-notes py-14 md:py-20">
-        <article className="note-card is-ink" data-reveal="">
-          <p className="eyebrow">{t.first.fee}</p>
-          <p className="price mt-4 text-6xl">$250</p>
-          <p className="mt-4 text-sm leading-6">{t.first.feeNote}</p>
-          <BookButton className="btn mt-8">{t.nav.book}</BookButton>
-        </article>
-        <article className="note-card" data-reveal="" data-reveal-delay="1">
-          <h2 className="eyebrow">{t.first.prepare}</h2>
-          <ul className="mt-6">
-            {t.first.prepareItems.map((item) => (
-              <li key={item} className="border-t border-line py-3 text-sm leading-6">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </article>
-        <article className="note-card" data-reveal="" data-reveal-delay="2">
-          <h2 className="eyebrow">{t.first.cancel}</h2>
-          <p className="mt-6 text-sm leading-6">{t.first.cancelBody}</p>
-          <Link href={href(raw, "/policies/booking")} className="btn-text mt-6">
-            {t.first.policy}
-          </Link>
-        </article>
+      <section className="visit-notes-band">
+        <div className="wrap visit-notes">
+          <article className="visit-note" data-reveal="">
+            <h2 className="visit-note-label">{t.first.fee}</h2>
+            <p className="price">$250</p>
+            <p className="visit-note-text">{t.first.feeNote}</p>
+            <BookButton className="btn">{t.nav.book}</BookButton>
+          </article>
+          <article className="visit-note" data-reveal="" data-reveal-delay="1">
+            <h2 className="display">{t.first.prepare}</h2>
+            <ul className="visit-bring">
+              {t.first.prepareItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+          <article className="visit-note" data-reveal="" data-reveal-delay="2">
+            <h2 className="display">{t.first.cancel}</h2>
+            <p className="visit-note-text">{t.first.cancelBody}</p>
+            <Link href={href(raw, "/policies/booking")} className="feature-cta">
+              {t.first.policy}
+            </Link>
+          </article>
+        </div>
       </section>
 
       <section className="wrap pb-14 md:pb-20">

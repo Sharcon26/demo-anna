@@ -1,4 +1,4 @@
-import { tx, type L10n } from "@/lib/content";
+import { getService, tx, type L10n } from "@/lib/content";
 
 export const brands = ["Botox", "Letybo", "Xeomin", "Juvéderm", "Radiesse", "Revanesse", "SKINVIVE", "VAMP"];
 
@@ -74,6 +74,39 @@ export const signatures: {
       "Клинический уход для более чистой кожи, ровной текстуры и тона.",
       "Cuidado clínico para mayor claridad, mejor textura y tono más parejo.",
     ),
+  },
+];
+
+// `lead` is read before the price ("from $100"), `unit` under it ("per visit").
+export type PriceTile = { slug: string; label: L10n; price: string; lead?: L10n; unit?: L10n };
+
+// The home price panel never types a price twice: it reads the service list and the signature
+// cards, and a missing slug throws here so the build fails instead of showing a stale number.
+function servicePrice(slug: string) {
+  const service = getService(slug);
+  if (!service) throw new Error(`priceTiles: no service "${slug}"`);
+  return { price: service.price, unit: service.unit };
+}
+
+function signaturePrice(slug: string) {
+  const signature = signatures.find((item) => item.slug === slug);
+  if (!signature) throw new Error(`priceTiles: no signature "${slug}"`);
+  return { price: signature.from };
+}
+
+const from = tx("from", "от", "desde");
+
+export const priceTiles: PriceTile[] = [
+  { slug: "consultation", label: tx("Consultation", "Консультация", "Consulta"), ...servicePrice("consultation") },
+  { slug: "neurotoxins", label: tx("Botox", "Ботокс", "Bótox"), lead: from, ...signaturePrice("neurotoxins") },
+  { slug: "dermal-fillers", label: tx("Fillers", "Филлеры", "Rellenos"), lead: from, ...signaturePrice("dermal-fillers") },
+  // The service unit reads "from, per area": its "from" moves before the price, the rest stays under it.
+  {
+    slug: "aerolase",
+    label: tx("Laser", "Лазер", "Láser"),
+    lead: from,
+    ...servicePrice("aerolase"),
+    unit: tx("per area", "за зону", "por zona"),
   },
 ];
 

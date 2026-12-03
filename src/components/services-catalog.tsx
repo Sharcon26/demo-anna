@@ -151,7 +151,7 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
         })}
 
         {consult ? (
-          <section id="consultation" className="svc-consult scroll-mt-28">
+          <section id="consultation" className="svc-consult tex-dark-rings scroll-mt-28">
             <div className="svc-consult-grid">
               <div data-reveal="">
                 <p className="eyebrow">{tx("Consultation", "Консультация", "Consulta")[locale]}</p>

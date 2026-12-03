@@ -698,7 +698,7 @@ summary::-webkit-details-marker {
 }
 
 .honest .visit-points span {
-  color: var(--sage);
+  color: var(--sand);
 }
 
 .plates {
@@ -1030,47 +1030,90 @@ summary::-webkit-details-marker {
   width: min(16rem, calc(100% - 1.6rem));
 }
 
+.visit-notes-band {
+  background: var(--linen);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
 .visit-notes {
   display: grid;
-  gap: 1rem;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
-.note-card {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  padding: 1.3rem 1.2rem 1.45rem;
+.visit-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
 }
 
-.note-card.is-ink {
-  border-color: color-mix(in srgb, var(--espresso) 28%, var(--line));
-  background: color-mix(in srgb, var(--linen) 72%, var(--paper));
+.visit-note + .visit-note {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2.5rem;
+}
+
+.visit-note-label {
   color: var(--espresso);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.note-card.is-ink .eyebrow,
-.note-card.is-ink p {
+.visit-note .price {
+  margin-top: 0.5rem;
   color: var(--espresso);
+  font-size: clamp(4rem, 8vw, 6rem);
 }
 
-.note-card.is-ink .price {
+.visit-note .display {
+  max-width: 13ch;
+  font-size: clamp(2.1rem, 3.3vw, 3rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.visit-note-text {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  color: var(--warm);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.visit-note .btn {
+  margin-top: 2rem;
+}
+
+.visit-note .feature-cta {
+  margin-top: 1.75rem;
+  padding-top: 0;
+}
+
+.visit-bring {
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 1.75rem;
+}
+
+.visit-bring li {
+  padding-block: 1rem;
   color: var(--espresso);
+  font-size: 1.05rem;
+  line-height: 1.45;
 }
 
-.note-card.is-ink .btn {
-  background: var(--espresso);
-  color: var(--ivory);
+.visit-bring li:first-child {
+  padding-top: 0;
 }
 
-.note-card.is-ink .btn:hover {
-  background: color-mix(in srgb, var(--espresso) 88%, var(--accent));
+.visit-bring li:last-child {
+  padding-bottom: 0;
 }
 
-.note-card:nth-child(2) {
-  margin-left: 0;
-}
-
-.note-card:nth-child(3) {
-  margin-left: 0;
+.visit-bring li + li {
+  border-top: 1px solid var(--line);
 }
 
 .policy-layout {
@@ -2184,19 +2227,31 @@ input[type="checkbox"] {
   }
 
   .visit-notes {
-    grid-template-columns: 0.85fr 1fr 0.9fr;
-    align-items: start;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
   }
 
-  .note-card:nth-child(2) {
-    margin-top: 1.75rem;
-    margin-left: 0;
+  .visit-note {
+    padding-inline: clamp(1.75rem, 3.4vw, 3.5rem);
   }
 
-  .note-card:nth-child(3) {
-    margin-top: 3.5rem;
-    margin-left: 0;
+  .visit-note:first-child {
+    padding-left: 0;
+  }
+
+  .visit-note:last-child {
+    padding-right: 0;
+  }
+
+  .visit-note + .visit-note {
+    margin-top: 0;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding-top: 0;
+  }
+
+  /* Headings of columns 2 and 3 start level with the $250 figure, as in the mockup. */
+  .visit-note .display {
+    margin-top: 2.8rem;
   }
 
   .policy-layout {
@@ -2763,6 +2818,191 @@ input[type="checkbox"] {
   color: var(--sand);
 }
 
+/* Start band: the designer's photo under a dark film, the quiz as a formula, a way into /find.
+   Espresso under the photo keeps the ivory text readable while the image is still loading. */
+.start-band {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(26rem, 60vw, 34rem);
+  overflow: hidden;
+  background: var(--espresso);
+  color: var(--ivory);
+  text-align: center;
+}
+
+.start-band-film {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 27, 24, 0.66);
+}
+
+.start-band-copy {
+  position: relative;
+  padding-block: 3.5rem;
+}
+
+.start-band .display {
+  color: var(--ivory);
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* Balance would leave the one-letter preposition hanging ("Не знаете, с / чего начать?"). */
+.start-band .display:lang(ru) {
+  text-wrap: wrap;
+}
+
+.start-formula {
+  margin-top: 1.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.65vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.start-term {
+  white-space: nowrap;
+}
+
+/* Never under 24px, so the sand signs count as large text on the film (3:1). */
+.start-sign {
+  color: var(--sand);
+  font-size: max(1.5rem, 100%);
+  line-height: 1;
+}
+
+.start-band-action {
+  margin-top: 2.25rem;
+}
+
+/* Ivory button on the dark bands: the consultation band of /services and the start band here. */
+.svc-consult .btn,
+.start-band .btn {
+  background: var(--ivory);
+  color: var(--espresso);
+}
+
+.svc-consult .btn:hover,
+.start-band .btn:hover {
+  background: var(--sand);
+}
+
+.start-band :focus-visible {
+  outline-color: var(--ivory);
+}
+
+@media (max-width: 767px) {
+  .start-term {
+    display: block;
+    white-space: normal;
+  }
+}
+
+/* Price panel: the designer's sage smoke around a thin veiled frame, four listed prices read from the data.
+   Everything over the veil stays espresso: warm grey falls under 4.5:1 where the darkest smoke line runs. */
+.price-panel {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.price-panel-frame {
+  border: 1px solid rgba(30, 27, 24, 0.35);
+  background: rgba(247, 245, 240, 0.55);
+  /* Narrow sides on phones keep "desde $550" on one line in a 2×2 tile. */
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(0.75rem, 4vw - 0.25rem, 3.5rem);
+  color: var(--espresso);
+}
+
+.price-panel .display {
+  max-width: 17ch;
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.price-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.price-tile {
+  min-width: 0;
+  background: var(--ivory);
+  padding: 1rem 0.7rem 1.1rem;
+}
+
+/* The vw cap only bites below ~345px, where RU "Консультация" would run into the tile padding. */
+.price-tile-label {
+  font-size: min(0.95rem, 4.4vw);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.price-tile .price {
+  margin-top: 1.1rem;
+  color: var(--espresso);
+  font-size: clamp(1.75rem, 8.9vw, 3rem);
+}
+
+.price-tile-lead {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.price-tile-unit {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.price-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.price-panel-note {
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Four in a row from 1024px: below that a quarter tile cannot hold "desde $550" on one line. */
+@media (min-width: 1024px) {
+  .price-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .price-tile {
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  .price-tile-label {
+    font-size: 1.05rem;
+  }
+
+  .price-tile .price {
+    margin-top: 1.6rem;
+    font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  }
+
+  .price-tile-lead {
+    font-size: 0.9rem;
+  }
+}
+
 .team-home,
 .rate-preview,
 .consult-rate-grid,
@@ -3163,15 +3403,6 @@ input[type="checkbox"] {
 .svc-consult .link-quiet,
 .svc-consult .price {
   color: var(--ivory);
-}
-
-.svc-consult .btn {
-  background: var(--ivory);
-  color: var(--espresso);
-}
-
-.svc-consult .btn:hover {
-  background: var(--sand);
 }
 
 .svc-consult .btn-text {
@@ -3854,5 +4085,40 @@ input[type="checkbox"] {
 @media (max-width: 1023px) {
   .treat-panel {
     display: none;
+  }
+}
+
+/* Textures from the designer. Keep this block last: it overrides the flat section backgrounds. */
+.tex-dark-arcs {
+  background: #392d2a url("/textures/dark-arcs.webp") center / cover no-repeat;
+}
+
+.tex-dark-rings {
+  background: #463931 url("/textures/dark-rings.webp") center / cover no-repeat;
+}
+
+.tex-sage-smoke {
+  background: var(--sage) url("/textures/sage-smoke.webp") center / cover no-repeat;
+}
+
+.tex-sage-arcs {
+  background: var(--sage) url("/textures/sage-arcs.webp") center / cover no-repeat;
+}
+
+.tex-dark-arcs :focus-visible,
+.tex-dark-rings :focus-visible {
+  outline-color: var(--ivory);
+}
+
+.visit-stair.tex-sage-arcs .steps-stair li {
+  background: var(--paper);
+  padding: 1.15rem 1.1rem 1.35rem;
+}
+
+/* Wide team band: enlarge the rings picture and anchor it right so the bottom-left ring stays out from under the text. */
+@media (min-width: 768px) {
+  .team-band.tex-dark-rings {
+    background-size: 135% auto;
+    background-position: 100% 0;
   }
 }

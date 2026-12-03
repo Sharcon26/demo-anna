@@ -1,10 +1,12 @@
 import { clinic, getService, treatmentGroups, tx } from "@/lib/content";
 import { getCopy, metaCopy } from "@/lib/copy";
 import { href, isLocale, pageMeta } from "@/lib/locale";
+import { priceTiles } from "@/lib/showcase";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 
 export async function generateMetadata({
   params,
@@ -92,7 +94,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="honest">
+      <section className="honest tex-dark-arcs">
         <div className="wrap honest-grid py-16 md:py-24">
           <div>
             <p className="eyebrow" data-reveal="">
@@ -251,7 +253,71 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="team-band">
+      <section className="start-band" aria-labelledby="start-band-title">
+        <Image
+          src="/photos/start-band.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_38%]"
+        />
+        <div className="start-band-film" />
+        <div className="wrap start-band-copy">
+          <h2 id="start-band-title" className="display" data-reveal="">
+            {t.home.startTitle}
+          </h2>
+          <p className="start-formula" data-reveal="" data-reveal-delay="1">
+            {t.home.startTerms.map((term, index) => (
+              <Fragment key={term}>
+                {index > 0 ? " " : null}
+                <span className="start-term">
+                  {index > 0 ? <span className="start-sign">+</span> : null}
+                  {index > 0 ? " " : null}
+                  {term}
+                </span>
+              </Fragment>
+            ))}{" "}
+            <span className="start-term">
+              <span className="start-sign">=</span> {t.home.startResult}
+            </span>
+          </p>
+          <div className="start-band-action" data-reveal="" data-reveal-delay="2">
+            <Link href={href(locale, "/find")} className="btn">
+              {t.services.findCta}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="price-panel tex-sage-smoke" aria-labelledby="price-panel-title">
+        <div className="wrap">
+          <div className="price-panel-frame">
+            <h2 id="price-panel-title" className="display" data-reveal="">
+              {t.home.pricesTitle}
+            </h2>
+            <ul className="price-tiles" data-reveal="" data-reveal-delay="1">
+              {priceTiles.map((tile) => (
+                <li key={tile.slug} className="price-tile">
+                  <p className="price-tile-label">{tile.label[locale]}</p>
+                  <p className="price">
+                    {tile.lead ? <span className="price-tile-lead">{tile.lead[locale]} </span> : null}
+                    {tile.price}
+                  </p>
+                  {tile.unit ? <p className="price-tile-unit">{tile.unit[locale]}</p> : null}
+                </li>
+              ))}
+            </ul>
+            <div className="price-panel-foot" data-reveal="" data-reveal-delay="2">
+              <p className="price-panel-note">{t.service.note}</p>
+              <Link href={href(locale, "/services")} className="btn">
+                {t.home.prices}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="team-band tex-dark-rings">
         <figure className="shot team-bleed" data-reveal="media" data-reveal-from="up">
           <Image
             src="/photos/lounge.webp"
