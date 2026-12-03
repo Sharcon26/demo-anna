@@ -45,7 +45,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="wrap stage-inner">
           <div className="stage-copy">
             <p className="place-kicker" data-reveal="" data-reveal-eager="">
-              <span className="place-kicker-mark" aria-hidden="true" />
               <span className="place-kicker-city">
                 <span>{t.home.kickerPlace}</span>
                 <span className="place-kicker-accent">{t.home.kickerCity}</span>
@@ -54,8 +53,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span className="place-kicker-region">{t.home.kickerRegion}</span>
             </p>
             <h1 className="display mt-5" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
-              {t.home.h1a} {t.home.h1b}
-              <em className="mt-2 block">{t.home.h1c}</em>
+              {t.home.h1a} {t.home.h1b} {t.home.h1c}
             </h1>
             <p className="lede mt-7 max-w-md" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
               {t.home.lead}
@@ -95,32 +93,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="honest">
-        <div className="wrap py-16 md:py-24">
-          <p className="eyebrow" data-reveal="">
-            {t.home.approachTitle}
-          </p>
-          <p className="display honest-line mt-6 italic" data-reveal="" data-reveal-delay="1">
-            {t.home.honestLine}
-          </p>
-          <p className="lede mt-8 max-w-xl" data-reveal="" data-reveal-delay="2">
-            {t.home.honestBody}
-          </p>
+        <div className="wrap honest-grid py-16 md:py-24">
+          <div>
+            <p className="eyebrow" data-reveal="">
+              {t.nav.first}
+            </p>
+            <h2 className="display honest-line mt-5" data-reveal="" data-reveal-delay="1">
+              {t.home.honestLine}
+            </h2>
+            <p className="lede mt-6 max-w-md" data-reveal="" data-reveal-delay="2">
+              {t.home.honestBody}
+            </p>
+            <Link href={href(locale, "/first-visit")} className="feature-cta mt-6" data-reveal="" data-reveal-delay="3">
+              {t.home.visitLink}
+            </Link>
+          </div>
+          <ol className="visit-points" data-reveal="" data-reveal-delay="2">
+            {t.home.visitSteps.map((step, index) => (
+              <li key={step}>
+                <span>0{index + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="wrap py-14 md:py-20">
-        <div className="tenets">
-          {t.home.approach.map(([title, body], index) => (
-            <article key={title} data-reveal="" data-reveal-delay={String(Math.min(index + 1, 4))}>
-              <span className="display text-2xl italic text-accent">0{index + 1}</span>
-              <strong className="mt-4">{title}</strong>
-              <p className="mt-3 text-sm leading-6">{body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="pb-10 md:pb-20">
+      <section className="pt-14 pb-10 md:pt-20 md:pb-20">
         <div className="wrap">
           <p className="eyebrow" data-reveal="">
             {t.nav.services}
@@ -247,7 +246,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 sizes="(min-width: 900px) 40vw, 100vw"
                 className={`object-cover ${wellness.focus}`}
               />
-              <span className="family-title display">{wellness.title[locale]}</span>
             </Link>
           </article>
         </div>
@@ -276,27 +274,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Link href={href(locale, "/team")} className="feature-cta mt-8" data-reveal="" data-reveal-delay="3">
             {tx("Meet the team", "Познакомиться с командой", "Conoce al equipo")[locale]}
           </Link>
-        </div>
-      </section>
-
-      <section className="wrap visit-home py-12 md:py-16">
-        <div className="visit-copy" data-reveal="">
-          <p className="eyebrow">{t.nav.first}</p>
-          <h2 className="display mt-4 text-[clamp(2.4rem,4.4vw,3.6rem)]">{t.home.visitHomeTitle}</h2>
-          <p className="lede mt-4 max-w-md">{t.home.visitNote}</p>
-          <Link href={href(locale, "/first-visit")} className="feature-cta mt-8">
-            {t.home.visitLink}
-          </Link>
-        </div>
-        <div className="visit-steps" data-reveal="" data-reveal-delay="1">
-          <ol className="visit-points">
-            {t.home.visitSteps.map((step, index) => (
-              <li key={step}>
-                <span>0{index + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

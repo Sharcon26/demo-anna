@@ -112,7 +112,7 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                   />
                 </figure>
                 <div className="svc-cat-intro" data-reveal={item.id === "laser" || item.id === "wellness" ? "left" : "right"}>
-                  <p className="display text-2xl italic text-accent">0{index + 1}</p>
+                  <p className="display text-2xl text-accent">0{index + 1}</p>
                   <h2 className="display mt-3 text-[clamp(2.4rem,4.5vw,4.2rem)]">{item.title[locale]}</h2>
                   <p className="mt-4 max-w-md text-sm leading-6">{item.text[locale]}</p>
                   {item.id === "skin" || item.id === "laser" ? (
@@ -173,7 +173,7 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                 <p className="mt-6 text-sm leading-6">
                   {tx(
                     "Assessment, plan and full cost before any treatment.",
-                    "Осмотр, план и полная стоимость — до любой процедуры.",
+                    "Осмотр, план и полная стоимость до любой процедуры.",
                     "Evaluación, plan y costo completo antes de cualquier tratamiento.",
                   )[locale]}
                 </p>

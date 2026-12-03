@@ -13,7 +13,6 @@ const piazzolla = Piazzolla({
   variable: "--font-cormorant",
   subsets: ["latin", "cyrillic"],
   weight: ["500", "600"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {

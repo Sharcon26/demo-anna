@@ -1,10 +1,15 @@
 "use client";
 
-import { FieldSelect } from "@/components/field-select";
-import { clinic, services } from "@/lib/content";
+import { clinic } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/locale";
 import { useState } from "react";
+
+const languages: { value: Locale; label: string }[] = [
+  { value: "en", label: "English" },
+  { value: "ru", label: "Русский" },
+  { value: "es", label: "Español" },
+];
 
 export function BookForm({
   locale,
@@ -22,7 +27,7 @@ export function BookForm({
   if (sent) {
     return (
       <div className={modal ? "book-success" : "sheet"}>
-        <h2 className={`display ${modal ? "book-success-title" : "text-4xl italic"}`}>{t.book.successTitle}</h2>
+        <h2 className={`display ${modal ? "book-success-title" : "text-4xl"}`}>{t.book.successTitle}</h2>
         <p className={modal ? "book-success-body" : "mt-4 max-w-md text-sm leading-6 text-warm"}>{t.book.successBody}</p>
         <a href={clinic.phoneHref} className={modal ? "book-success-phone" : "mt-6 inline-block text-2xl"}>
           {clinic.phone}
@@ -83,36 +88,19 @@ export function BookForm({
         </label>
       </div>
 
-      <div className={modal ? "book-form-row" : "grid gap-5 md:grid-cols-2"}>
-        <label className={modal ? "book-label" : "grid gap-2 text-sm text-warm"}>
-          <span>{t.book.language}</span>
-          <FieldSelect
-            name="language"
-            defaultValue={locale}
-            aria-label={t.book.language}
-            options={[
-              { value: "en", label: "English" },
-              { value: "ru", label: "Русский" },
-              { value: "es", label: "Español" },
-            ]}
-          />
-        </label>
-        <label className={modal ? "book-label" : "grid gap-2 text-sm text-warm"}>
-          <span>{t.book.service}</span>
-          <FieldSelect
-            name="service"
-            defaultValue={service ?? ""}
-            aria-label={t.book.service}
-            options={[
-              { value: "", label: t.book.any },
-              ...services.map((item) => ({
-                value: item.slug,
-                label: item.name[locale],
-              })),
-            ]}
-          />
-        </label>
-      </div>
+      <fieldset className={`lang-choice${modal ? " is-modal" : ""}`}>
+        <legend>{t.book.language}</legend>
+        <div className="lang-options">
+          {languages.map((item) => (
+            <label key={item.value}>
+              <input type="radio" name="language" value={item.value} defaultChecked={item.value === locale} />
+              <span lang={item.value}>{item.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {service ? <input type="hidden" name="service" value={service} /> : null}
 
       <label className="hidden" aria-hidden="true">
         Company

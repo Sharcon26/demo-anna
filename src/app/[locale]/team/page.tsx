@@ -68,7 +68,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
               data-reveal=""
               data-reveal-delay={String(Math.min(index + 1, 4))}
             >
-              <span className="display text-2xl italic text-accent">0{index + 1}</span>
+              <span className="display text-2xl text-accent">0{index + 1}</span>
               <div>
                 <p className="meta">{person.name[raw]}</p>
                 <h2 className="display mt-2 text-3xl md:text-4xl">{person.role[raw]}</h2>

@@ -97,11 +97,6 @@ summary::-webkit-details-marker {
   color: var(--espresso);
 }
 
-.display em {
-  font-style: italic;
-  font-weight: 500;
-}
-
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -111,14 +106,6 @@ summary::-webkit-details-marker {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 1.4rem;
-  height: 2px;
-  background: var(--accent);
-  flex: none;
 }
 
 .place-kicker {
@@ -132,13 +119,6 @@ summary::-webkit-details-marker {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.place-kicker-mark {
-  width: 1.4rem;
-  height: 2px;
-  flex: none;
-  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--sage) 70%, var(--sand)));
 }
 
 .place-kicker-city {
@@ -593,10 +573,6 @@ summary::-webkit-details-marker {
   color: var(--ivory);
 }
 
-.stage-fact .eyebrow::before {
-  background: var(--sand);
-}
-
 .stage-fact small {
   display: block;
   margin-top: 0.35rem;
@@ -656,7 +632,6 @@ summary::-webkit-details-marker {
 
 .rail .n {
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: 1.15rem;
   color: var(--accent);
 }
@@ -695,33 +670,35 @@ summary::-webkit-details-marker {
   color: var(--ivory);
 }
 
-.honest .eyebrow::before,
-.close .eyebrow::before {
-  background: var(--sage);
-}
-
 .honest-line {
-  max-width: 16ch;
-  font-size: clamp(3.1rem, 7.4vw, 6.6rem);
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
 }
 
-.tenets {
+.stage-copy h1,
+.honest-line {
+  text-wrap: balance;
+}
+
+.honest-grid {
   display: grid;
-  gap: 1.75rem;
+  gap: 2.5rem;
 }
 
-.tenets article {
-  border-top: 2px solid var(--accent);
-  padding-top: 1rem;
+.honest .feature-cta {
+  color: var(--ivory);
 }
 
-.tenets strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.honest .feature-cta::after {
+  color: var(--sand);
+}
+
+.honest .visit-points li {
+  border-top-color: color-mix(in srgb, var(--ivory) 18%, transparent);
+}
+
+.honest .visit-points span {
+  color: var(--sage);
 }
 
 .plates {
@@ -825,10 +802,6 @@ summary::-webkit-details-marker {
 .role.is-ink .eyebrow,
 .role.is-ink .meta {
   color: var(--ivory);
-}
-
-.role.is-ink .eyebrow::before {
-  background: var(--sage);
 }
 
 .role.is-ink .text-accent {
@@ -991,7 +964,6 @@ summary::-webkit-details-marker {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
-  font-style: italic;
   color: var(--accent);
   line-height: 1;
 }
@@ -1036,10 +1008,6 @@ summary::-webkit-details-marker {
   color: var(--ivory);
 }
 
-.price-stamp .eyebrow::before {
-  background: var(--sand);
-}
-
 .price-stamp .price {
   display: block;
   margin-top: 0.35rem;
@@ -1082,10 +1050,6 @@ summary::-webkit-details-marker {
 .note-card.is-ink .eyebrow,
 .note-card.is-ink p {
   color: var(--espresso);
-}
-
-.note-card.is-ink .eyebrow::before {
-  background: var(--accent);
 }
 
 .note-card.is-ink .price {
@@ -1356,7 +1320,6 @@ summary::-webkit-details-marker {
 
 .steps span {
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: 2rem;
   font-weight: 600;
   color: var(--accent);
@@ -1405,7 +1368,7 @@ summary::-webkit-details-marker {
 }
 
 .faq details[open] summary::after {
-  content: "–";
+  content: "\2212";
 }
 
 .sheet,
@@ -1431,82 +1394,83 @@ summary::-webkit-details-marker {
   outline-offset: 1px;
 }
 
-.field-select {
-  position: relative;
+.lang-choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.field-select-trigger {
+.lang-choice legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--warm);
+  font-size: 0.875rem;
+}
+
+.lang-choice.is-modal legend {
+  margin-bottom: 0.4rem;
+  color: var(--espresso);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lang-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lang-options label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.lang-options label + label {
+  margin-left: -1px;
+}
+
+.lang-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lang-options span {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  appearance: none;
-}
-
-.field-select-trigger span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.field-select-chevron {
-  flex: none;
-  width: 0.75rem;
-  height: 0.75rem;
-  color: var(--warm);
-  transition: transform 160ms ease;
-}
-
-.field-select.is-open .field-select-chevron {
-  transform: rotate(180deg);
-}
-
-.field-select-menu {
-  z-index: 80;
-  margin: 0;
-  padding: 0.35rem 0;
-  overflow: auto;
-  border: 1px solid var(--line);
+  justify-content: center;
+  min-height: 3.1rem;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--sand));
   background: var(--paper);
-  box-shadow: 0 12px 32px rgba(48, 36, 28, 0.1);
-  list-style: none;
-}
-
-.field-select-menu button {
-  display: block;
-  width: 100%;
-  padding: 0.65rem 0.95rem;
-  border: 0;
-  background: transparent;
-  color: var(--warm);
-  font: inherit;
+  color: var(--espresso);
   font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.35;
-  text-align: left;
-  cursor: pointer;
-}
-
-.field-select-menu button:hover,
-.field-select-menu button:focus-visible {
-  color: var(--espresso);
-  background: color-mix(in srgb, var(--ivory) 70%, var(--paper));
-  outline: none;
-}
-
-.field-select-menu button.is-current {
-  color: var(--espresso);
   font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.book-form .field-select-menu {
-  border-color: color-mix(in srgb, var(--line) 70%, var(--sand));
-  background: var(--paper);
+.lang-options label:hover span {
+  background: var(--linen);
+}
+
+.lang-options input:checked + span {
+  z-index: 1;
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.lang-options input:focus-visible + span {
+  z-index: 2;
+  outline: 2px solid var(--espresso);
+  outline-offset: 2px;
 }
 
 .filter-link {
@@ -2049,11 +2013,6 @@ input[type="checkbox"] {
 
   .rail a:nth-child(n + 5) {
     border-top: 1px solid var(--line);
-  }
-
-  .tenets {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
   }
 
   .plates {
@@ -2796,10 +2755,6 @@ input[type="checkbox"] {
   color: var(--ivory);
 }
 
-.team-band .eyebrow::before {
-  background: var(--sage);
-}
-
 .team-band .feature-cta {
   background-image: linear-gradient(currentColor, currentColor);
 }
@@ -2809,21 +2764,12 @@ input[type="checkbox"] {
 }
 
 .team-home,
-.visit-home,
 .rate-preview,
 .consult-rate-grid,
 .lane-head {
   display: grid;
   gap: 1.5rem;
   align-items: start;
-}
-
-.visit-copy {
-  max-width: 28rem;
-}
-
-.visit-steps {
-  max-width: 30rem;
 }
 
 .visit-points li {
@@ -2841,7 +2787,6 @@ input[type="checkbox"] {
 
 .visit-points span {
   color: var(--accent);
-  font-style: italic;
 }
 
 .rate-band {
@@ -3220,10 +3165,6 @@ input[type="checkbox"] {
   color: var(--ivory);
 }
 
-.svc-consult .eyebrow::before {
-  background: var(--sage);
-}
-
 .svc-consult .btn {
   background: var(--ivory);
   color: var(--espresso);
@@ -3349,10 +3290,6 @@ input[type="checkbox"] {
 .consult-rate .price,
 .consult-rate p {
   color: var(--ivory);
-}
-
-.consult-rate .eyebrow::before {
-  background: var(--sage);
 }
 
 .consult-rate .btn-text {
@@ -3670,20 +3607,17 @@ input[type="checkbox"] {
   }
 
   .team-home,
-  .visit-home,
-  .rate-preview,
+    .rate-preview,
   .consult-rate-grid,
   .lane-head {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
   }
 
-  .visit-home {
-    width: min(100%, 56rem);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    column-gap: 2.25rem;
-    row-gap: 1.25rem;
-    align-items: start;
+  .honest-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: 4rem;
+    align-items: end;
   }
 
   .lane-head {

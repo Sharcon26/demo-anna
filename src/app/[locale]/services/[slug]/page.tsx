@@ -61,7 +61,7 @@ const images: Record<string, { src: string; alt: L10n }> = {
     src: "/photos/svc-dermal-fillers.webp",
     alt: tx(
       "Profile portrait used for facial balancing assessment.",
-      "Портрет в профиль — для оценки баланса лица.",
+      "Портрет в профиль для оценки баланса лица.",
       "Retrato de perfil para evaluar el equilibrio facial.",
     ),
   },
