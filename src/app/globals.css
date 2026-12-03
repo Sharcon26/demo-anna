@@ -4101,18 +4101,9 @@ input[type="checkbox"] {
   background: var(--sage) url("/textures/sage-smoke.webp") center / cover no-repeat;
 }
 
-.tex-sage-arcs {
-  background: var(--sage) url("/textures/sage-arcs.webp") center / cover no-repeat;
-}
-
 .tex-dark-arcs :focus-visible,
 .tex-dark-rings :focus-visible {
   outline-color: var(--ivory);
-}
-
-.visit-stair.tex-sage-arcs .steps-stair li {
-  background: var(--paper);
-  padding: 1.15rem 1.1rem 1.35rem;
 }
 
 /* Wide team band: enlarge the rings picture and anchor it right so the bottom-left ring stays out from under the text. */

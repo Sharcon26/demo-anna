@@ -52,7 +52,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      <section className="visit-stair tex-sage-arcs">
+      <section className="visit-stair">
         <div className="wrap py-14 md:py-20">
           <ol className="steps steps-stair">
             {t.first.steps.map(([index, title, body]) => (
