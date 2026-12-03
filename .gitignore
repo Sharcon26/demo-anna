@@ -38,3 +38,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# project documents (specs, plans, briefs): never commit
+/docs/
+
+# playwright mcp snapshots
+/.playwright-mcp/
