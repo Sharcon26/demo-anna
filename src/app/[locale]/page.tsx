@@ -216,10 +216,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ) : null}
           </div>
 
-          <article className="family family-wellness">
+          <article className="family family-injectables family-wellness">
             <Link
               href={href(locale, `/services?group=${wellness.id}`)}
-              className="family-photo wellness-still"
+              className="family-photo"
               data-reveal="media"
               data-reveal-from="left"
               data-parallax=""
@@ -228,13 +228,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 src={wellness.image}
                 alt={wellness.alt[locale]}
                 fill
-                sizes="(min-width: 900px) 40vw, 100vw"
+                sizes="(min-width: 900px) 48vw, 100vw"
                 className={`object-cover ${wellness.focus}`}
               />
               <span className="family-title display">{wellness.title[locale]}</span>
             </Link>
-            <div className="family-copy wellness-lead" data-reveal="right" data-reveal-delay="1">
-              <p className="family-blurb">{wellness.text[locale]}</p>
+            <div className="family-copy" data-reveal="right" data-reveal-delay="1">
+              <div className="family-blurb">{wellness.text[locale]}</div>
               <ul className="family-links">
                 {wellness.slugs.map((slug) => {
                   const service = getService(slug);

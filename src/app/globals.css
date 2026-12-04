@@ -3138,6 +3138,7 @@ input[type="checkbox"] {
 }
 
 .family-blurb {
+  margin: 0;
   max-width: 28rem;
   font-family: var(--font-serif);
   font-size: clamp(1.45rem, 2.4vw, 1.9rem);
@@ -3275,9 +3276,6 @@ input[type="checkbox"] {
   font-size: clamp(1.7rem, 3vw, 2.2rem);
 }
 
-.wellness-still {
-  min-height: 14rem;
-}
 
 .start-band {
   position: relative;
@@ -3745,6 +3743,11 @@ input[type="checkbox"] {
   color: var(--warm);
   font-size: 0.9rem;
   line-height: 1.45;
+}
+
+.svc-cat.is-wellness .svc-cat-intro h2 {
+  margin-top: 0;
+  line-height: 0.92;
 }
 
 .svc-cat-note {
@@ -4389,27 +4392,22 @@ input[type="checkbox"] {
     min-height: 0;
   }
 
-  .family-wellness {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: end;
-    gap: 2rem;
+  .family-wellness .family-photo {
+    min-height: 0;
+    aspect-ratio: 2 / 1;
   }
 
-  .family-wellness .wellness-lead {
-    padding-bottom: 0.2rem;
+  .family-wellness {
+    align-items: start;
+  }
+
+  .family-wellness .family-copy {
+    align-self: start;
   }
 
   .family-wellness .family-blurb {
-    max-width: 22rem;
-  }
-
-  .family-wellness .family-links {
-    margin-top: 1.25rem;
-  }
-
-  .wellness-still {
-    min-height: 28rem;
-    aspect-ratio: 4 / 5;
+    /* Align the first line's capital letters with the top edge of the photo. */
+    margin-block-start: -0.37em;
   }
 
   .team-home,
@@ -4598,11 +4596,11 @@ input[type="checkbox"] {
 
   .svc-cat.is-wellness .svc-cat-head {
     grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
+    align-items: start;
   }
 
   .svc-cat.is-wellness .svc-cat-shot {
-    height: 22rem;
+    height: 20rem;
   }
 
   .svc-cards {
