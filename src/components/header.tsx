@@ -3,8 +3,10 @@
 import { BookButton } from "@/components/book-modal";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { Logo } from "@/components/logo";
+import { clinic } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
+import { Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -67,19 +69,27 @@ export function Header({ locale }: { locale: Locale }) {
             );
           })}
         </nav>
-        <div className="desktop-tools ml-auto flex items-center gap-5">
+        <div className="desktop-tools ml-auto flex items-center gap-6">
           <LocaleSwitch label={t.nav.language} />
-          <BookButton className="btn">{t.nav.book}</BookButton>
+          <a href={clinic.phoneHref} className="header-phone">
+            {clinic.phone}
+          </a>
+          <BookButton className="btn header-book">{t.nav.book}</BookButton>
         </div>
-        <button
-          type="button"
-          className="burger ml-auto lg:hidden"
-          aria-expanded={open}
-          aria-label={open ? t.nav.close : t.nav.menu}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className={open ? "is-open" : undefined} />
-        </button>
+        <div className="header-mobile-actions ml-auto lg:hidden">
+          <a href={clinic.phoneHref} className="header-call" aria-label={t.nav.call}>
+            <Phone aria-hidden="true" size={19} strokeWidth={1.75} />
+          </a>
+          <button
+            type="button"
+            className="burger"
+            aria-expanded={open}
+            aria-label={open ? t.nav.close : t.nav.menu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className={open ? "is-open" : undefined} />
+          </button>
+        </div>
       </div>
       {open ? (
         <div className="nav-sheet lg:hidden">
@@ -97,6 +107,13 @@ export function Header({ locale }: { locale: Locale }) {
               ))}
             </nav>
             <div className="nav-sheet-foot">
+              <a
+                href={clinic.phoneHref}
+                className="nav-sheet-phone"
+                onClick={() => setOpen(false)}
+              >
+                {clinic.phone}
+              </a>
               <div className="nav-sheet-lang">
                 <p className="nav-sheet-lang-label">{t.nav.language}</p>
                 <LocaleSwitch label={t.nav.language} variant="sheet" />

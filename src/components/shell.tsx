@@ -1,5 +1,5 @@
 import { BookProvider } from "@/components/book-modal";
-import { Footer, MobileBar } from "@/components/footer";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MotionRoot } from "@/components/motion-root";
 import type { Locale } from "@/lib/locale";
@@ -8,11 +8,10 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
   return (
     <BookProvider locale={locale}>
       <Header locale={locale} />
-      <div id="content" className="pt-[4.25rem] pb-16 lg:pb-0">
+      <div id="content" className="pt-[var(--header-h)]">
         {children}
       </div>
       <Footer locale={locale} />
-      <MobileBar locale={locale} />
       <MotionRoot />
     </BookProvider>
   );

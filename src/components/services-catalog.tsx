@@ -1,10 +1,12 @@
-import { BookButton } from "@/components/book-modal";
+"use client";
+
 import { ServicesJump } from "@/components/services-jump";
-import { getService, getServiceOptions, groupServices, treatmentGroups, tx } from "@/lib/content";
+import { getServiceOptions, groupServices, treatmentGroups, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
 import Image from "next/image";
 import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 function ServiceCard({
   locale,
@@ -14,7 +16,6 @@ function ServiceCard({
   price,
   unit,
   learn,
-  delay,
 }: {
   locale: Locale;
   slug: string;
@@ -23,12 +24,11 @@ function ServiceCard({
   price: string;
   unit: string;
   learn: string;
-  delay?: string;
 }) {
   const options = getServiceOptions(slug);
 
   return (
-    <article className="svc-card" data-reveal="" data-reveal-delay={delay}>
+    <article className="svc-card">
       <div className="svc-card-top">
         <div className="svc-card-copy">
           <h3 className="display">{name}</h3>
@@ -61,27 +61,54 @@ function ServiceCard({
   );
 }
 
+function scrollToTabs() {
+  const jump = document.querySelector<HTMLElement>(".svc-jump");
+  if (!jump) return;
+  const headerH =
+    document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 76;
+  const top = jump.getBoundingClientRect().top + window.scrollY - headerH - 8;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
 export function ServicesCatalog({ locale, group }: { locale: Locale; group?: string }) {
   const t = getCopy(locale);
-  const consult = getService("consultation");
-  const jumps = [
-    ...treatmentGroups.map((item) => ({ id: item.id, label: item.title[locale] })),
-    {
-      id: "consultation",
-      label: tx("Consultation", "Консультация", "Consulta")[locale],
-    },
-  ];
+  const jumps = useMemo(
+    () => treatmentGroups.map((item) => ({ id: item.id, label: item.title[locale] })),
+    [locale],
+  );
+
+  const initial =
+    group && jumps.some((item) => item.id === group) ? group : (jumps[0]?.id ?? "injectables");
+  const [active, setActive] = useState(initial);
+
+  useEffect(() => {
+    if (group && jumps.some((item) => item.id === group)) {
+      setActive(group);
+    }
+  }, [group, jumps]);
+
+  const select = useCallback((id: string) => {
+    setActive(id);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("group", id);
+    url.hash = "";
+    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+    requestAnimationFrame(scrollToTabs);
+  }, []);
 
   return (
     <div>
       <ServicesJump
         items={jumps}
         label={tx("Service categories", "Разделы услуг", "Categorías de servicios")[locale]}
-        initial={group}
+        active={active}
+        onSelect={select}
       />
 
       <div className="svc-stack">
         {treatmentGroups.map((item, index) => {
+          if (active !== item.id) return null;
           const rows = groupServices(item.id);
           if (!rows.length) return null;
           const layout =
@@ -94,14 +121,15 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                   : "svc-cat is-wellness";
 
           return (
-            <section key={item.id} id={item.id} className={`${layout} scroll-mt-28`}>
+            <section
+              key={item.id}
+              id={item.id}
+              role="tabpanel"
+              aria-labelledby={`tab-${item.id}`}
+              className={layout}
+            >
               <div className="svc-cat-head">
-                <figure
-                  className="shot svc-cat-shot"
-                  data-reveal="media"
-                  data-reveal-from={item.id === "laser" || item.id === "wellness" ? "right" : "left"}
-                  data-parallax=""
-                >
+                <figure className="shot svc-cat-shot">
                   <Image
                     src={item.image}
                     alt={item.alt[locale]}
@@ -111,7 +139,7 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                     priority={index === 0}
                   />
                 </figure>
-                <div className="svc-cat-intro" data-reveal={item.id === "laser" || item.id === "wellness" ? "left" : "right"}>
+                <div className="svc-cat-intro">
                   <p className="display text-2xl italic text-accent">0{index + 1}</p>
                   <h2 className="display mt-3 text-[clamp(2.4rem,4.5vw,4.2rem)]">{item.title[locale]}</h2>
                   <p className="mt-4 max-w-md text-sm leading-6">{item.text[locale]}</p>
@@ -126,13 +154,11 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
               </div>
 
               {item.id === "laser" && rows[0] ? (
-                <p className="svc-cat-note" data-reveal="">
-                  {rows[0].body[locale]}
-                </p>
+                <p className="svc-cat-note">{rows[0].body[locale]}</p>
               ) : null}
 
               <div className={`svc-cards${rows.length === 1 ? " is-single" : ""}`}>
-                {rows.map((service, rowIndex) => (
+                {rows.map((service) => (
                   <ServiceCard
                     key={service.slug}
                     locale={locale}
@@ -142,45 +168,12 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
                     price={service.price}
                     unit={service.unit[locale]}
                     learn={t.services.learn}
-                    delay={String(Math.min(rowIndex + 1, 4))}
                   />
                 ))}
               </div>
             </section>
           );
         })}
-
-        {consult ? (
-          <section id="consultation" className="svc-consult scroll-mt-28">
-            <div className="svc-consult-grid">
-              <div data-reveal="">
-                <p className="eyebrow">{tx("Consultation", "Консультация", "Consulta")[locale]}</p>
-                <h2 className="display mt-4 text-[clamp(2.6rem,5vw,4.4rem)]">{consult.name[locale]}</h2>
-                <p className="lede mt-5 max-w-lg">{consult.summary[locale]}</p>
-                <p className="mt-4 max-w-lg text-sm leading-6">{consult.body[locale]}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <BookButton service={consult.slug} className="btn">
-                    {t.nav.book}
-                  </BookButton>
-                  <Link href={href(locale, `/services/${consult.slug}`)} className="btn-text">
-                    {t.services.learn}
-                  </Link>
-                </div>
-              </div>
-              <div className="svc-consult-rate" data-reveal="" data-reveal-delay="1">
-                <p className="price">{consult.price}</p>
-                <p className="mt-2 text-sm uppercase tracking-[0.12em]">{consult.unit[locale]}</p>
-                <p className="mt-6 text-sm leading-6">
-                  {tx(
-                    "Assessment, plan and full cost before any treatment.",
-                    "Осмотр, план и полная стоимость — до любой процедуры.",
-                    "Evaluación, plan y costo completo antes de cualquier tratamiento.",
-                  )[locale]}
-                </p>
-              </div>
-            </div>
-          </section>
-        ) : null}
       </div>
     </div>
   );

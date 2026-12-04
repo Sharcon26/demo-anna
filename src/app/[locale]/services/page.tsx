@@ -1,5 +1,4 @@
 import { BookButton } from "@/components/book-modal";
-import { ScrollToId } from "@/components/scroll-to-id";
 import { ServicesCatalog } from "@/components/services-catalog";
 import { PageIntro } from "@/components/shell";
 import { getService, treatmentGroups } from "@/lib/content";
@@ -36,7 +35,6 @@ export default async function ServicesPage({
 
   return (
     <main>
-      <ScrollToId id={knownGroup} />
       <div className="wrap services-hero py-14 md:py-20">
         <PageIntro kicker={t.services.kicker} title={t.services.hero} lede={t.services.lead} />
         <aside className="svc-find" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
@@ -53,7 +51,7 @@ export default async function ServicesPage({
         <ServicesCatalog locale={raw} group={knownGroup} />
       </div>
 
-      <section className="svc-close">
+      <section className="svc-close tex-dark-arcs">
         <div className="wrap svc-close-grid">
           <div data-reveal="">
             <p className="eyebrow">{t.services.closeKicker}</p>
@@ -70,7 +68,7 @@ export default async function ServicesPage({
             <BookButton service="consultation" className="btn">
               {t.nav.book}
             </BookButton>
-            <Link href={href(raw, "/first-visit")} className="link-quiet">
+            <Link href={href(raw, "/first-visit")} className="btn-text">
               {t.nav.first}
             </Link>
           </div>

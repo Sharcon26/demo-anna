@@ -1,12 +1,12 @@
 import { BookButton } from "@/components/book-modal";
 import { ClinicAddress } from "@/components/clinic-address";
 import { PageIntro } from "@/components/shell";
+import { VisitSheet } from "@/components/visit-sheet";
 import { homeFaq, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
-import { href, isLocale, pageMeta } from "@/lib/locale";
+import { isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -66,44 +66,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      <figure className="shot page-still" data-reveal="media" data-reveal-from="up" data-parallax="">
-        <Image
-          src="/photos/lounge.webp"
-          alt={tx("The clinic lounge.", "Лаунж клиники.", "El salón de la clínica.")[raw]}
-          fill
-          sizes="100vw"
-          className="object-cover object-[center_55%]"
-        />
-        <figcaption className="house-cap">
-          {tx("Quiet rooms for careful conversation", "Тихие кабинеты для спокойного разговора", "Salas tranquilas para hablar con calma")[raw]}
-        </figcaption>
-      </figure>
-
-      <section className="wrap visit-notes py-14 md:py-20">
-        <article className="note-card is-ink" data-reveal="">
-          <p className="eyebrow">{t.first.fee}</p>
-          <p className="price mt-4 text-6xl">$250</p>
-          <p className="mt-4 text-sm leading-6">{t.first.feeNote}</p>
-          <BookButton className="btn mt-8">{t.nav.book}</BookButton>
-        </article>
-        <article className="note-card" data-reveal="" data-reveal-delay="1">
-          <h2 className="eyebrow">{t.first.prepare}</h2>
-          <ul className="mt-6">
-            {t.first.prepareItems.map((item) => (
-              <li key={item} className="border-t border-line py-3 text-sm leading-6">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </article>
-        <article className="note-card" data-reveal="" data-reveal-delay="2">
-          <h2 className="eyebrow">{t.first.cancel}</h2>
-          <p className="mt-6 text-sm leading-6">{t.first.cancelBody}</p>
-          <Link href={href(raw, "/policies/booking")} className="btn-text mt-6">
-            {t.first.policy}
-          </Link>
-        </article>
-      </section>
+      <VisitSheet locale={raw} />
 
       <section className="wrap pb-14 md:pb-20">
         <p className="eyebrow" data-reveal="">

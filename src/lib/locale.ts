@@ -21,17 +21,40 @@ export function localeFromPath(pathname: string): Locale {
 
 export function pageMeta(locale: Locale, path: string, title: string, description: string) {
   const link = (value: Locale) => href(value, path);
+  const url = link(locale);
+  const ogImage = {
+    url: "/brand/og-default.png",
+    width: 1200,
+    height: 630,
+    alt: "MED YOU SPA",
+  };
+
   return {
     title,
     description,
     alternates: {
-      canonical: link(locale),
+      canonical: url,
       languages: {
         "en-US": link("en"),
         ru: link("ru"),
         "es-US": link("es"),
         "x-default": link("en"),
       },
+    },
+    openGraph: {
+      type: "website" as const,
+      siteName: "MED YOU SPA",
+      title,
+      description,
+      url,
+      locale: locale === "ru" ? "ru_RU" : locale === "es" ? "es_US" : "en_US",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [ogImage.url],
     },
   };
 }

@@ -1,4 +1,3 @@
-import { BookButton } from "@/components/book-modal";
 import { ClinicAddress } from "@/components/clinic-address";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { Logo } from "@/components/logo";
@@ -28,29 +27,31 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Logo locale={locale} variant="footer" />
-          <address className="footer-address">
-            <ClinicAddress />
-          </address>
-          <p className="footer-hours">{clinic.hours[locale]}</p>
-          <div className="footer-meta">
-            <a href={clinic.phoneHref} className="footer-phone">
-              {clinic.phone}
-            </a>
-            <a
-              href={clinic.instagram}
-              className="footer-social"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-            >
-              <Instagram aria-hidden="true" size={18} strokeWidth={1.75} />
-              <span>Instagram</span>
-            </a>
+          <div className="footer-brand-copy">
+            <address className="footer-address">
+              <ClinicAddress stacked={false} />
+            </address>
+            <p className="footer-hours">{clinic.hours[locale]}</p>
+            <div className="footer-meta">
+              <a href={clinic.phoneHref} className="footer-phone">
+                {clinic.phone}
+              </a>
+              <a
+                href={clinic.instagram}
+                className="footer-social"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <Instagram aria-hidden="true" size={15} strokeWidth={1.75} />
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="footer-nav">
-          <p className="eyebrow">{t.footer.explore}</p>
+        <div className="footer-nav footer-nav--explore">
+          <p className="footer-nav-label">{t.footer.explore}</p>
           <ul>
             {explore.map(([label, path]) => (
               <li key={path}>
@@ -60,8 +61,8 @@ export function Footer({ locale }: { locale: Locale }) {
           </ul>
         </div>
 
-        <div className="footer-nav">
-          <p className="eyebrow">{t.footer.legal}</p>
+        <div className="footer-nav footer-nav--legal">
+          <p className="footer-nav-label">{t.footer.legal}</p>
           <ul>
             {legal.map(([label, path]) => (
               <li key={path}>
@@ -69,29 +70,36 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-          <div className="footer-locale">
-            <LocaleSwitch label={t.nav.language} />
-          </div>
         </div>
       </div>
-      <div className="footer-bottom border-t border-line">
+
+      <div className="footer-bottom">
         <div className="wrap footer-bottom-inner">
-          <p>{t.footer.disclaimer}</p>
-          <p>
-            © 2026 {clinic.legal}. {t.footer.rights}
-          </p>
+          <p className="footer-disclaimer">{t.footer.disclaimer}</p>
+          <div className="footer-bottom-row">
+            <div className="footer-bottom-legal">
+              <p className="footer-copy">
+                © 2026 {clinic.legal}. {t.footer.rights}
+              </p>
+              <p className="footer-powered">
+                {t.footer.poweredBy}{" "}
+                <a
+                  href="https://sharconai.com/"
+                  className="footer-powered-brand"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Sharcon
+                </a>
+              </p>
+            </div>
+            <div className="footer-locale">
+              <LocaleSwitch label={t.nav.language} />
+            </div>
+          </div>
         </div>
       </div>
     </footer>
   );
 }
 
-export function MobileBar({ locale }: { locale: Locale }) {
-  const t = getCopy(locale);
-  return (
-    <div className="mobile-bar lg:hidden">
-      <a href={clinic.phoneHref}>{t.nav.call}</a>
-      <BookButton>{t.nav.book}</BookButton>
-    </div>
-  );
-}

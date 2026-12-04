@@ -74,19 +74,19 @@ const images: Record<string, { src: string; alt: L10n }> = {
     ),
   },
   body: {
-    src: "/photos/svc-facials-peels.webp",
+    src: "/photos/svc-body.webp",
     alt: tx(
-      "Soft clinical still life with towels and care products.",
-      "Спокойный клинический натюрморт с полотенцами и средствами ухода.",
-      "Naturaleza muerta clínica con toallas y productos de cuidado.",
+      "A profile with the neck and bare shoulder in soft light.",
+      "Профиль: шея и открытое плечо в мягком свете.",
+      "Un perfil con el cuello y el hombro descubierto con luz suave.",
     ),
   },
   "iv-therapy": {
-    src: "/photos/lounge.webp",
+    src: "/photos/svc-iv-therapy.webp",
     alt: tx(
-      "Quiet clinic lounge for recovery support visits.",
-      "Тихий лаунж клиники для визитов поддержки и восстановления.",
-      "Salón tranquilo de la clínica para visitas de recuperación.",
+      "An IV line in soft daylight.",
+      "Капельница в мягком дневном свете.",
+      "Una vía de suero con luz natural suave.",
     ),
   },
   consultation: {
@@ -145,7 +145,7 @@ export default async function ServicePage({
           {group ? (
             <>
               <span aria-hidden="true">/</span>
-              <Link href={href(locale, `/services?group=${group.id}#${group.id}`)}>{group.title[locale]}</Link>
+              <Link href={href(locale, `/services?group=${group.id}`)}>{group.title[locale]}</Link>
             </>
           ) : null}
           <span aria-hidden="true">/</span>
@@ -186,9 +186,11 @@ export default async function ServicePage({
                       ? "object-[32%_38%]"
                       : service.slug === "consultation"
                         ? "object-[center_40%]"
-                        : service.slug === "iv-therapy"
-                          ? "object-[center_60%]"
-                          : "object-center"
+                        : service.slug === "body"
+                          ? "object-[center_30%]"
+                          : service.slug === "iv-therapy"
+                            ? "object-[45%_center]"
+                            : "object-center"
               }`}
             />
             <div className="price-stamp">
@@ -289,7 +291,7 @@ export default async function ServicePage({
         </aside>
       </div>
 
-      <section className="service-close">
+      <section className="service-close tex-dark-arcs">
         <div className="wrap service-close-grid">
           <div data-reveal="">
             <p className="eyebrow">{t.services.closeKicker}</p>
