@@ -45,8 +45,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span>{t.home.kickerPlace}</span>
                 <span className="place-kicker-accent">{t.home.kickerCity}</span>
               </span>
-              <span className="place-kicker-dot" aria-hidden="true" />
-              <span className="place-kicker-region">{t.home.kickerRegion}</span>
+              {t.home.kickerRegion ? (
+                <>
+                  <span className="place-kicker-dot" aria-hidden="true" />
+                  <span className="place-kicker-region">{t.home.kickerRegion}</span>
+                </>
+              ) : null}
             </p>
             <h1 className="display mt-5" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
               {t.home.h1a} {t.home.h1b} {t.home.h1c}
@@ -319,6 +323,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <span>{clinic.cityLine}</span>
                   </a>
                 </dd>
+              </div>
+              <div>
+                <dt className="sr-only">{t.contact.opens}</dt>
+                <dd>{clinic.opensOn[locale]}</dd>
               </div>
               <div>
                 <dt className="sr-only">{t.contact.hours}</dt>

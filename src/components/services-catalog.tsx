@@ -6,7 +6,7 @@ import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 function ServiceCard({
   locale,
@@ -61,17 +61,9 @@ function ServiceCard({
   );
 }
 
-function scrollToTabs() {
-  const jump = document.querySelector<HTMLElement>(".svc-jump");
-  if (!jump) return;
-  const headerH =
-    document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 76;
-  const top = jump.getBoundingClientRect().top + window.scrollY - headerH - 8;
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-}
-
 export function ServicesCatalog({ locale, group }: { locale: Locale; group?: string }) {
   const t = getCopy(locale);
+  const tabsAnchorRef = useRef<HTMLDivElement>(null);
   const jumps = useMemo(
     () => treatmentGroups.map((item) => ({ id: item.id, label: item.title[locale] })),
     [locale],
@@ -87,18 +79,34 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
     }
   }, [group, jumps]);
 
-  const select = useCallback((id: string) => {
-    setActive(id);
-    if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("group", id);
-    url.hash = "";
-    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
-    requestAnimationFrame(scrollToTabs);
+  const scrollToTabs = useCallback(() => {
+    const anchor = tabsAnchorRef.current;
+    if (!anchor) return;
+    const headerH =
+      document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 76;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - headerH - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }, []);
+
+  const select = useCallback(
+    (id: string) => {
+      setActive(id);
+      if (typeof window === "undefined") return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("group", id);
+      url.hash = "";
+      window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+      // Wait for the new panel to mount/layout; sticky tabs report a false top.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(scrollToTabs);
+      });
+    },
+    [scrollToTabs],
+  );
 
   return (
     <div>
+      <div ref={tabsAnchorRef} className="svc-tabs-anchor" aria-hidden="true" />
       <ServicesJump
         items={jumps}
         label={tx("Service categories", "Разделы услуг", "Categorías de servicios")[locale]}

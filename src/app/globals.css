@@ -3626,6 +3626,11 @@ input[type="checkbox"] {
   transform: none !important;
 }
 
+.svc-tabs-anchor {
+  height: 0;
+  scroll-margin-top: calc(var(--header-h) + 0.5rem);
+}
+
 .svc-jump {
   position: relative;
   z-index: 20;
@@ -3634,7 +3639,6 @@ input[type="checkbox"] {
   margin-inline: calc(50% - 50vw);
   border-bottom: 1px solid var(--line);
   background: var(--ivory);
-  scroll-margin-top: calc(var(--header-h) + 0.5rem);
 }
 
 .svc-jump-track {

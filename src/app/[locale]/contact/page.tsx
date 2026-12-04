@@ -67,6 +67,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
 
               <div className="contact-block">
+                <p className="eyebrow">{t.contact.opens}</p>
+                <p className="contact-address">{clinic.opensOn[raw]}</p>
+              </div>
+
+              <div className="contact-block">
                 <p className="eyebrow">{t.contact.hours}</p>
                 <ul className="contact-hours">
                   {clinic.hoursSchedule.map((row) => (

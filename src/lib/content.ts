@@ -19,6 +19,7 @@ export const clinic = {
   instagram: "https://www.instagram.com/medyouspa/",
   maps: `https://www.google.com/maps/search/?api=1&query=${clinicMapsQuery}`,
   mapEmbed: `https://maps.google.com/maps?q=${clinicMapsQuery}&z=15&hl=en&output=embed`,
+  opensOn: tx("December 6, 2026", "6 декабря 2026", "6 de diciembre de 2026"),
   hours: tx(
     "Mon, Tue, Thu, Sat · from 10 AM, by appointment",
     "Пн, вт, чт, сб · с 10:00, по записи",
