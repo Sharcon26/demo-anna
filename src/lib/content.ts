@@ -113,12 +113,15 @@ const faq = (
   es: es.map(([q, a]) => ({ q, a })),
 });
 
+export const consultationPrice = "$250";
+export const consultationUnit = tx("per visit", "за визит", "por visita");
+
 export const services: Service[] = [
   {
     slug: "consultation",
     concerns: [],
-    price: "$250",
-    unit: tx("per visit", "за визит", "por visita"),
+    price: consultationPrice,
+    unit: consultationUnit,
     name: tx("Aesthetic consultation", "Эстетическая консультация", "Consulta estética"),
     summary: tx(
       "A medical assessment before any treatment plan.",
@@ -980,37 +983,107 @@ export const team = [
   },
 ];
 
-export const homeFaq = [
+export const firstVisitFaq = [
   {
-    q: tx("What treatments do you offer?", "Какие процедуры вы делаете?", "¿Qué tratamientos ofrecen?"),
-    a: tx(
-      "Neurotoxin, lip and facial filler, collagen stimulators, skin boosters and PRP, laser, body treatments and IV therapy. Which one fits is decided at consultation.",
-      "Нейротоксин, филлеры для губ и лица, стимуляторы коллагена, скинбустеры и PRP, лазер, процедуры для тела и капельницы. Что именно подойдёт, решаем на консультации.",
-      "Neurotoxina, relleno de labios y rostro, estimuladores de colágeno, skin boosters y PRP, láser, tratamientos corporales y terapia IV. Qué conviene en tu caso se decide en la consulta.",
-    ),
+    id: "booking",
+    title: tx("Booking and preparation", "Запись и подготовка", "Reserva y preparación"),
+    items: [
+      {
+        id: "choice",
+        q: tx("Do I need to choose a treatment before booking?", "Нужно ли заранее выбирать процедуру?", "¿Tengo que elegir un tratamiento antes de reservar?"),
+        a: tx(
+          "No. Request a consultation and tell us what you’d like to address. Your provider can help you decide whether a treatment is right for you.",
+          "Нет. Оставьте заявку на консультацию и расскажите, что вас беспокоит. Специалист поможет понять, нужна ли процедура и какая может подойти.",
+          "No. Solicita una consulta y cuéntanos qué te gustaría mejorar. El especialista te ayudará a decidir si algún tratamiento es adecuado para ti.",
+        ),
+      },
+      {
+        id: "confirmation",
+        q: tx("When is my visit confirmed?", "Когда подтвердят запись?", "¿Cuándo se confirma mi cita?"),
+        a: tx(
+          "Sending the form is a request, not a confirmed appointment. We’ll call you to agree on a date and time.",
+          "Отправка формы — это заявка, а не подтверждённая запись. Мы перезвоним, чтобы согласовать дату и время.",
+          "Enviar el formulario no confirma la cita. Te llamaremos para acordar una fecha y un horario.",
+        ),
+      },
+      {
+        id: "fee",
+        q: tx("How much does the consultation cost?", "Сколько стоит консультация?", "¿Cuánto cuesta la consulta?"),
+        a: tx(
+          `The consultation costs ${consultationPrice} per visit. When you book, we’ll explain whether that fee can be applied toward treatment.`,
+          `Консультация стоит ${consultationPrice} за визит. При записи объясним, засчитывается ли эта сумма в оплату процедуры.`,
+          `La consulta cuesta ${consultationPrice} por visita. Al agendar, te explicaremos si ese importe se puede aplicar al tratamiento.`,
+        ),
+      },
+      {
+        id: "preparation",
+        q: tx("What should I bring?", "Что взять с собой?", "¿Qué debo llevar?"),
+        a: tx(
+          "Bring a list of medications and supplements and, if you have them, the dates of past aesthetic treatments. Come with clean skin and no makeup if you can.",
+          "Возьмите список лекарств и добавок, а также даты прошлых эстетических процедур, если помните. По возможности приходите с чистой кожей, без макияжа.",
+          "Trae una lista de tus medicamentos y suplementos y, si las tienes, las fechas de tratamientos estéticos anteriores. Si puedes, ven con la piel limpia y sin maquillaje.",
+        ),
+      },
+      {
+        id: "reschedule",
+        q: tx("How do I reschedule or cancel?", "Как перенести или отменить визит?", "¿Cómo cambio o cancelo mi cita?"),
+        a: tx(
+          "Call us to move or cancel your visit, or if you’re running late. We’ll explain the deposit, cancellation and late-arrival rules before you confirm your appointment.",
+          "Позвоните нам, если нужно перенести или отменить визит либо если вы опаздываете. Условия депозита, отмены и опоздания объясним до подтверждения записи.",
+          "Llámanos si necesitas cambiar o cancelar tu cita, o si vas a llegar tarde. Te explicaremos las condiciones de depósito, cancelación y retrasos antes de confirmar la cita.",
+        ),
+      },
+    ],
   },
   {
-    q: tx("Do I need a consultation?", "Нужна ли консультация?", "¿Necesito una consulta?"),
-    a: tx(
-      "Yes. A provider assesses your skin, anatomy and history first. The recommendation may be a different treatment — or none yet.",
-      "Да. Сначала врач оценивает кожу, анатомию и историю здоровья. Рекомендация может оказаться другой процедурой — или решением пока ничего не делать.",
-      "Sí. Primero un profesional evalúa la piel, la anatomía y el historial. La recomendación puede ser otro tratamiento, o decidir que todavía no conviene hacer nada.",
-    ),
-  },
-  {
-    q: tx("Will it look natural?", "Будет ли результат естественным?", "¿Se verá natural?"),
-    a: tx(
-      "That's the aim — a rested look that still looks like you. Results vary and aren't guaranteed.",
-      "Именно к этому мы стремимся: чтобы вы выглядели отдохнувшими, но оставались собой. Результат индивидуален и не гарантирован.",
-      "Eso es lo que buscamos: un aspecto descansado en el que sigas reconociéndote. Los resultados varían y no están garantizados.",
-    ),
-  },
-  {
-    q: tx("Where are you, and when?", "Где вы находитесь и когда принимаете?", "¿Dónde están y cuál es el horario?"),
-    a: tx(
-      "Monday, Tuesday, Thursday and Saturday from 10 AM, by appointment. Miami time.",
-      "Понедельник, вторник, четверг и суббота — с 10:00, только по записи. Время Майами.",
-      "Lunes, martes, jueves y sábado desde las 10 a. m., solo con cita. Hora de Miami.",
-    ),
+    id: "visit",
+    title: tx("Your visit", "Визит в клинику", "Tu visita"),
+    items: [
+      {
+        id: "assessment",
+        q: tx("What will we discuss at the consultation?", "Что обсудим на консультации?", "¿De qué hablaremos en la consulta?"),
+        a: tx(
+          "We’ll talk about your goals and health history. After assessing your skin, your provider will explain suitable options, cost and recovery time.",
+          "Обсудим ваши цели и историю здоровья. После осмотра специалист расскажет о подходящих вариантах, стоимости и восстановлении.",
+          "Hablaremos de tus objetivos y tu historial médico. Después de evaluar tu piel, el especialista te explicará las opciones adecuadas, su costo y el tiempo de recuperación.",
+        ),
+      },
+      {
+        id: "same-day",
+        q: tx("Can I have treatment on the same day?", "Можно ли сделать процедуру в тот же день?", "¿Puedo hacerme el tratamiento el mismo día?"),
+        a: tx(
+          "Your provider will explain whether it’s appropriate to proceed that day. There’s no obligation to have treatment at your first visit.",
+          "Специалист объяснит, можно ли сделать процедуру в тот же день. На первом визите делать её необязательно.",
+          "El especialista te dirá si es adecuado hacer el tratamiento ese día. No tienes que hacerte ningún tratamiento en la primera visita.",
+        ),
+      },
+      {
+        id: "language",
+        q: tx("Can I request a visit in my language?", "Можно ли выбрать язык консультации?", "¿Puedo pedir una consulta en mi idioma?"),
+        a: tx(
+          "Choose English, Russian or Spanish in the booking form. When we call back, we’ll confirm who can see you.",
+          "Выберите английский, русский или испанский в форме записи. Когда перезвоним, уточним, кто сможет вас принять.",
+          "Elige inglés, ruso o español en el formulario. Cuando te llamemos, te confirmaremos quién puede atenderte.",
+        ),
+      },
+      {
+        id: "location",
+        q: tx("Where are you and when are you open?", "Где вы находитесь и когда принимаете?", "¿Dónde están y cuál es el horario?"),
+        a: tx(
+          "Monday, Tuesday, Thursday and Saturday from 10 AM, by appointment. Miami time.",
+          "Понедельник, вторник, четверг и суббота — с 10:00, только по записи. Время Майами.",
+          "Lunes, martes, jueves y sábado desde las 10 a. m., solo con cita. Hora de Miami.",
+        ),
+      },
+      {
+        id: "access",
+        q: tx("Is there parking or step-free access?", "Есть ли парковка и вход без ступеней?", "¿Hay estacionamiento o acceso sin escalones?"),
+        a: tx(
+          "Let us know what you need when you book. We’ll confirm parking and step-free access before your visit.",
+          "Сообщите при записи, что вам потребуется. Мы уточним детали парковки и входа без ступеней до визита.",
+          "Cuéntanos qué necesitas al agendar. Te confirmaremos el estacionamiento y el acceso sin escalones antes de tu visita.",
+        ),
+      },
+    ],
   },
 ];
