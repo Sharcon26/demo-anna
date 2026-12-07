@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #f7f5f0;
-  --linen: #e9e3d9;
-  --sand: #d4c9ba;
-  --sage: #a6aa98;
-  --accent: #4e5642;
-  --espresso: #1e1b18;
-  --warm: #4a453f;
-  --line: #ddd7ce;
-  --paper: #ffffff;
-  --header-h: 4.75rem;
+  --ivory: #f7f5ed;
+  --linen: #eeece3;
+  --sand: #ded8cb;
+  --sage: #e9edcf;
+  --accent: #a6360d;
+  --action: #9c432b;
+  --action-hover: #813620;
+  --action-soft: #f0e2d9;
+  --action-soft-hover: #ead7ca;
+  --espresso: #292a22;
+  --warm: #55574b;
+  --muted: var(--warm);
+  --line: #cfccbc;
+  --paper: #fffdf7;
+  --header-h: 4.35rem;
   --radius-control: 4px;
   color-scheme: light;
 }
@@ -25,8 +30,8 @@
   --color-warm: var(--warm);
   --color-line: var(--line);
   --color-paper: var(--paper);
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-prata), "Iowan Old Style", Georgia, serif;
 }
 
 html {
@@ -92,9 +97,9 @@ summary::-webkit-details-marker {
 
 .display {
   font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.94;
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  line-height: 1.03;
   color: var(--espresso);
 }
 
@@ -193,36 +198,37 @@ summary::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.85rem;
-  padding: 0.85rem 1.45rem;
-  border-radius: var(--radius-control);
+  min-height: 2.75rem;
+  padding: .68rem 1.12rem;
+  border-radius: .5rem;
   font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.045em;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.btn {
-  border: 1.5px solid var(--espresso);
-  background: var(--espresso);
-  color: var(--ivory);
+.btn,
+.book-submit {
+  border: 1px solid transparent;
+  background: var(--action);
+  color: var(--paper);
   transition:
     background 200ms ease,
     border-color 200ms ease,
     color 200ms ease;
 }
 
-.btn:hover {
-  background: #2c2824;
-  border-color: #2c2824;
+.btn:hover,
+.book-submit:hover {
+  background: var(--action-hover);
 }
 
 .btn-text {
   gap: 0.65rem;
   flex: none;
-  border: 1.5px solid var(--espresso);
+  border: 1px solid var(--line);
   background: transparent;
   color: var(--espresso);
   transition:
@@ -238,8 +244,9 @@ summary::-webkit-details-marker {
 }
 
 .btn-text:hover {
-  background: var(--espresso);
-  color: var(--ivory);
+  background: var(--paper);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn-text:hover::after {
@@ -1982,13 +1989,7 @@ summary::-webkit-details-marker {
 }
 
 button.btn {
-  border: 0;
-  cursor: pointer;
   font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.045em;
-  line-height: 1;
 }
 
 .header-book {
@@ -2073,17 +2074,17 @@ button.btn {
 }
 
 .book-close:hover {
-  background: var(--espresso);
-  border-color: var(--espresso);
-  color: var(--ivory);
+  background: var(--sage);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .book-badge {
   width: fit-content;
   margin-top: 0.35rem;
   padding: 0.35rem 0.65rem;
-  background: var(--espresso);
-  color: var(--ivory);
+  background: var(--sage);
+  color: var(--espresso);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -2167,21 +2168,12 @@ button.btn {
   justify-content: center;
   width: 100%;
   margin-top: 0.15rem;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--espresso);
-  color: var(--ivory);
-  padding: 1.05rem 1.35rem;
+  border-radius: .5rem;
+  padding: .8rem 1.12rem;
   font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
   cursor: pointer;
   transition: background 200ms ease, color 200ms ease;
-}
-
-.book-submit:hover {
-  background: #2c2824;
 }
 
 .book-note {

@@ -8,7 +8,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
   return (
     <BookProvider locale={locale}>
       <Header locale={locale} />
-      <div id="content" className="pt-[var(--header-h)]">
+      <div id="content" tabIndex={-1} className="pt-[var(--header-h)]">
         {children}
       </div>
       <Footer locale={locale} />

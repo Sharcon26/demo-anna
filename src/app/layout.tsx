@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope, Piazzolla } from "next/font/google";
+import { Golos_Text, Prata } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import "./daylight.css";
+import "./daylight-inner.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const golos = Golos_Text({
+  variable: "--font-golos",
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600"],
 });
 
-const piazzolla = Piazzolla({
-  variable: "--font-cormorant",
+const prata = Prata({
+  variable: "--font-prata",
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://demo-anna-ojxv.vercel.app";
@@ -71,7 +71,7 @@ export default async function RootLayout({
   const locale = (await headers()).get("x-locale") ?? "en";
 
   return (
-    <html lang={locale} className={`${manrope.variable} ${piazzolla.variable}`}>
+    <html lang={locale} className={`${golos.variable} ${prata.variable}`}>
       <body className="min-h-screen bg-ivory text-espresso antialiased">{children}</body>
     </html>
   );

@@ -40,101 +40,91 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   };
 
   return (
-    <main className="contact-page">
+    <main className="dl-inner dl-contact">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="contact-main">
-        <div className="wrap contact-wrap">
-          <header className="contact-head">
-            <p className="eyebrow" data-reveal="" data-reveal-eager="">
-              {t.contact.kicker}
-            </p>
-            <h1 className="display contact-title mt-4" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
-              {t.contact.title}
-            </h1>
-            <p className="lede mt-5 max-w-xl" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
-              {t.contact.lead}
-            </p>
-          </header>
-
-          <div className="contact-layout">
-            <div className="contact-panel" data-reveal="">
-              <div className="contact-block">
-                <p className="eyebrow">{t.contact.address}</p>
-                <p className="contact-address">
-                  <ClinicAddress />
-                </p>
-              </div>
-
-              <div className="contact-block">
-                <p className="eyebrow">{t.contact.opens}</p>
-                <p className="contact-address">{clinic.opensOn[raw]}</p>
-              </div>
-
-              <div className="contact-block">
-                <p className="eyebrow">{t.contact.hours}</p>
-                <ul className="contact-hours">
-                  {clinic.hoursSchedule.map((row) => (
-                    <li key={row.day.en}>
-                      <span>{row.day[raw]}</span>
-                      <span>{row.time[raw]}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="contact-note">{clinic.timezone[raw]}</p>
-              </div>
-
-              <div className="contact-block">
-                <p className="eyebrow">{t.contact.phone}</p>
-                <p className="contact-phone">
-                  <a href={clinic.phoneHref}>{clinic.phone}</a>
-                </p>
-              </div>
-
-              <div className="contact-block">
-                <p className="eyebrow">{t.contact.email}</p>
-                <p className="contact-email">
-                  <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
-                </p>
-                <p className="contact-note">{t.contact.parking}</p>
-              </div>
-            </div>
-
-            <div className="contact-visual" data-reveal="" data-reveal-delay="1">
-              <figure className="shot contact-still" data-reveal="media" data-reveal-from="right">
-                <Image
-                  src="/reception.jpg"
-                  alt={tx(
-                    "Reception desk and the clinic wordmark.",
-                    "Стойка ресепшен и название клиники.",
-                    "Recepción y el nombre de la clínica.",
-                  )[raw]}
-                  fill
-                  sizes="(min-width: 900px) 42vw, 100vw"
-                  className="object-cover"
-                />
-                <figcaption className="house-cap">{t.contact.photoCaption}</figcaption>
-              </figure>
-              <div className="contact-map">
-                <iframe
-                  title={t.contact.mapTitle}
-                  src={clinic.mapEmbed}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              </div>
-            </div>
+      <header className="wrap dl-masthead">
+        <p className="eyebrow">{t.contact.kicker} / North Miami</p>
+        <div className="dl-masthead-grid">
+          <h1 className="display dl-title">{t.contact.title}</h1>
+          <div className="dl-masthead-note">
+            <p className="dl-copy">{t.contact.appointmentNote}</p>
+            <a href="#contact-booking" className="dl-link">{t.nav.book}</a>
           </div>
+        </div>
+      </header>
 
-          <div className="contact-book" data-reveal="">
+      <section className="wrap dl-contact-spread" aria-labelledby="contact-address-title">
+        <div className="dl-contact-address">
+          <div>
+            <h2 id="contact-address-title" className="eyebrow">{t.contact.address}</h2>
+            <address className="display dl-subheading"><ClinicAddress /></address>
+            <a href={clinic.maps} className="dl-link" target="_blank" rel="noreferrer">{t.contact.directions}</a>
+          </div>
+          <dl className="dl-contact-links">
+            <div>
+              <dt className="dl-marker">{t.contact.phone}</dt>
+              <dd><a href={clinic.phoneHref}>{clinic.phone}</a></dd>
+            </div>
+            <div>
+              <dt className="dl-marker">{t.contact.email}</dt>
+              <dd><a href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+        <figure className="dl-contact-photo">
+          <div className="dl-media">
+            <Image
+              src="/reception.jpg"
+              alt={tx(
+                "Reception desk and the clinic wordmark.",
+                "Стойка ресепшен и название клиники.",
+                "Recepción y el nombre de la clínica.",
+              )[raw]}
+              fill
+              sizes="(min-width: 800px) 51vw, 100vw"
+              priority
+            />
+          </div>
+          <figcaption className="dl-caption">{t.contact.photoCaption}</figcaption>
+        </figure>
+      </section>
+
+      <section className="wrap dl-contact-logistics" aria-labelledby="contact-hours-title">
+        <div>
+          <h2 id="contact-hours-title" className="display dl-subheading">{t.contact.hours}</h2>
+          <p className="dl-fine">{t.contact.opens} · {clinic.opensOn[raw]}</p>
+          <ul className="dl-hours" role="list">
+            {clinic.hoursSchedule.map((row) => (
+              <li key={row.day.en}>
+                <span>{row.day[raw]}</span>
+                <span>{row.time[raw]}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="dl-fine">{clinic.timezone[raw]}</p>
+          <p className="dl-copy">{t.contact.parking}</p>
+        </div>
+        <figure className="dl-contact-map">
+          <iframe
+            title={t.contact.mapTitle}
+            src={clinic.mapEmbed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <figcaption className="dl-caption">{t.contact.map}</figcaption>
+        </figure>
+      </section>
+
+      <section id="contact-booking" className="dl-contact-book" aria-labelledby="contact-book-title">
+        <div className="wrap dl-contact-book-grid">
+          <div>
             <p className="eyebrow">{t.book.kicker}</p>
-            <h2 className="display contact-book-title">{t.book.title}</h2>
-            <p className="contact-note">{t.book.lead}</p>
-            <div className="contact-book-form">
-              <BookForm locale={raw} />
-            </div>
+            <h2 id="contact-book-title" className="display dl-heading">{t.book.title}</h2>
+            <p className="dl-copy">{t.book.lead}</p>
           </div>
+          <BookForm locale={raw} />
         </div>
       </section>
     </main>

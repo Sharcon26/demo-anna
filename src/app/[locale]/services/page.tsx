@@ -1,12 +1,17 @@
 import { BookButton } from "@/components/book-modal";
 import { ServicesCatalog } from "@/components/services-catalog";
-import { PageIntro } from "@/components/shell";
-import { getService, treatmentGroups } from "@/lib/content";
+import { getService, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, isLocale, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+const catalogLead = tx(
+  "Explore treatments by category. Open a treatment for the details, or see the published rates together in our price list.",
+  "Выберите категорию и откройте нужную процедуру. Все опубликованные цены собраны в разделе «Цены».",
+  "Explora los tratamientos por categoría. Abre cada tratamiento para ver los detalles o consulta todas las tarifas publicadas en la lista de precios.",
+);
 
 export async function generateMetadata({
   params,
@@ -16,7 +21,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getCopy(locale);
-  return pageMeta(locale, "/services", t.services.hero, t.services.lead);
+  return pageMeta(locale, "/services", t.services.hero, catalogLead[locale]);
 }
 
 export default async function ServicesPage({
@@ -30,45 +35,50 @@ export default async function ServicesPage({
   if (!isLocale(raw)) notFound();
   const { group } = await searchParams;
   const t = getCopy(raw);
-  const knownGroup = treatmentGroups.some((item) => item.id === group) ? group : undefined;
   const consult = getService("consultation");
 
   return (
-    <main>
-      <div className="wrap services-hero py-14 md:py-20">
-        <PageIntro kicker={t.services.kicker} title={t.services.hero} lede={t.services.lead} />
-        <aside className="svc-find" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
-          <p className="eyebrow">{t.services.findKicker}</p>
-          <p className="svc-find-title">{t.services.findTitle}</p>
-          <p className="svc-find-body">{t.services.findBody}</p>
-          <Link href={href(raw, "/find")} className="btn">
-            {t.services.findCta}
-          </Link>
-        </aside>
-      </div>
-
-      <div className="wrap pb-8">
-        <ServicesCatalog locale={raw} group={knownGroup} />
-      </div>
-
-      <section className="svc-close tex-dark-arcs">
-        <div className="wrap svc-close-grid">
-          <div data-reveal="">
-            <p className="eyebrow">{t.services.closeKicker}</p>
-            <h2 className="display mt-4 text-[clamp(2.4rem,4.5vw,4rem)]">{t.services.closeTitle}</h2>
-            <p className="mt-5 max-w-lg text-sm leading-6">{t.services.closeBody}</p>
+    <main className="dl-inner dl-services">
+      <header className="wrap dl-masthead">
+        <p className="eyebrow">{t.services.kicker}</p>
+        <div className="dl-masthead-grid">
+          <h1 className="display dl-title">{t.services.hero}</h1>
+          <div className="dl-masthead-note">
+            <p className="dl-copy">{catalogLead[raw]}</p>
+            <Link href={href(raw, "/pricing")} className="dl-link">{t.nav.pricing}</Link>
           </div>
-          <div className="svc-close-actions" data-reveal="" data-reveal-delay="1">
+        </div>
+      </header>
+
+      <ServicesCatalog locale={raw} group={group} />
+
+      <aside className="wrap dl-finder-note">
+        <div>
+          <p className="eyebrow">{t.services.findKicker}</p>
+          <h2 className="display dl-subheading">{t.services.findTitle}</h2>
+          <p className="dl-copy">{t.services.findBody}</p>
+        </div>
+        <Link href={href(raw, "/find")} className="dl-link">{t.services.findCta}</Link>
+      </aside>
+
+      <section className="dl-end">
+        <div className="wrap dl-end-grid">
+          <div>
+            <p className="eyebrow">{t.services.closeKicker}</p>
+            <h2 className="display dl-heading">{t.services.closeTitle}</h2>
+            <p className="dl-copy">{t.services.closeBody}</p>
+          </div>
+          <div className="dl-actions">
             {consult ? (
-              <p className="svc-close-rate">
-                <span className="price">{consult.price}</span>
+              <p className="dl-rate-value">
+                <span className="dl-number">{consult.price}</span>
                 <small>{consult.unit[raw]}</small>
               </p>
             ) : null}
             <BookButton service="consultation" className="btn">
               {t.nav.book}
             </BookButton>
-            <Link href={href(raw, "/first-visit")} className="btn-text">
+            <Link href={href(raw, "/first-visit")} className="dl-link">
               {t.nav.first}
             </Link>
           </div>

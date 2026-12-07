@@ -1,9 +1,6 @@
-import { PageIntro } from "@/components/shell";
 import { getCopy } from "@/lib/copy";
 import { href, isLocale, locales, pageMeta } from "@/lib/locale";
-import { tx } from "@/lib/content";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -56,38 +53,28 @@ export default async function PolicyPage({
   } as const;
 
   return (
-    <main className="wrap py-14 md:py-20">
-      <div className="policy-layout">
-        <div className="policy-nav">
-          <nav aria-label={t.footer.legal}>
-            {slugs.map((item) => (
-              <Link key={item} href={href(raw, `/policies/${item}`)} aria-current={item === slug ? "page" : undefined}>
-                {titles[item]}
-              </Link>
-            ))}
-          </nav>
-          <figure className="shot team-still mt-8" data-reveal="media" data-reveal-from="up">
-            <Image
-              src="/reception.jpg"
-              alt={tx(
-                "Reception desk and the clinic wordmark.",
-                "Стойка ресепшен и название клиники.",
-                "Recepción y el nombre de la clínica.",
-              )[raw]}
-              fill
-              sizes="(min-width: 900px) 16rem, 100vw"
-              className="object-cover"
-            />
-          </figure>
-        </div>
-        <article>
-          <PageIntro kicker={t.footer.legal} title={title} />
-          <div className="prose mt-10 space-y-6">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+    <main className="dl-inner dl-policy">
+      <header className="wrap dl-masthead">
+        <p className="eyebrow">{t.footer.legal}</p>
+        <h1 className="display dl-title">{title}</h1>
+      </header>
+      <div className="wrap dl-policy-grid">
+        <article className="dl-policy-text">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph} className="dl-copy">{paragraph}</p>
+          ))}
         </article>
+        <nav className="dl-policy-nav" aria-label={t.footer.legal}>
+          <ul role="list">
+            {slugs.map((item) => (
+              <li key={item}>
+                <Link href={href(raw, `/policies/${item}`)} aria-current={item === slug ? "page" : undefined}>
+                  {titles[item]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </main>
   );

@@ -1,16 +1,35 @@
 import { ClinicAddress } from "@/components/clinic-address";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { Logo } from "@/components/logo";
-import { clinic } from "@/lib/content";
+import { clinic, treatmentGroups } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
-import { Instagram } from "lucide-react";
 import Link from "next/link";
+
+function InstagramMark() {
+  return (
+    <svg className="footer-instagram-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="footer-ig-a" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#fdf497" />
+          <stop offset="5%" stopColor="#fdf497" />
+          <stop offset="45%" stopColor="#fd5949" />
+          <stop offset="60%" stopColor="#d6249f" />
+          <stop offset="90%" stopColor="#285aeb" />
+        </radialGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#footer-ig-a)" />
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" strokeWidth="1.7" />
+      <circle cx="17.2" cy="6.8" r="1.15" fill="#fff" />
+    </svg>
+  );
+}
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
   const explore = [
     [t.nav.services, "/services"],
+    [t.nav.pricing, "/pricing"],
     [t.nav.first, "/first-visit"],
     [t.nav.team, "/team"],
     [t.nav.contact, "/contact"],
@@ -23,7 +42,7 @@ export function Footer({ locale }: { locale: Locale }) {
   ] as const;
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer day-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Logo locale={locale} variant="footer" />
@@ -41,9 +60,8 @@ export function Footer({ locale }: { locale: Locale }) {
                 className="footer-social"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
               >
-                <Instagram aria-hidden="true" size={15} strokeWidth={1.75} />
+                <InstagramMark />
                 <span>Instagram</span>
               </a>
             </div>
@@ -56,6 +74,17 @@ export function Footer({ locale }: { locale: Locale }) {
             {explore.map(([label, path]) => (
               <li key={path}>
                 <Link href={href(locale, path)}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="footer-nav">
+          <p className="footer-nav-label">{t.nav.services}</p>
+          <ul>
+            {treatmentGroups.map((group) => (
+              <li key={group.id}>
+                <Link href={href(locale, `/services?group=${group.id}`)}>{group.title[locale]}</Link>
               </li>
             ))}
           </ul>

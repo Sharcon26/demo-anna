@@ -8,7 +8,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import styles from "./first-visit.module.css";
 
 export async function generateMetadata({
   params,
@@ -28,92 +27,71 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
   const first = t.first;
 
   return (
-    <main className={styles.page}>
-      <section className={`wrap ${styles.hero}`} aria-labelledby="first-visit-title">
-        <div className={styles.heroCopy}>
+    <main className="dl-inner dl-visit">
+      <header className="wrap dl-visit-stage">
+        <div className="dl-visit-intro">
           <p className="eyebrow">{first.kicker}</p>
-          <h1 id="first-visit-title" className={`display ${styles.heroTitle}`}>
-            {first.title}
-          </h1>
-          <p className={`lede ${styles.heroLead}`}>{first.lead}</p>
-          <div className={styles.actions}>
+          <h1 className="display dl-title">{first.title}</h1>
+          <p className="dl-copy">{first.lead}</p>
+          <div className="dl-actions">
             <BookButton service="consultation" className="btn">{first.request}</BookButton>
+            <a href="#visit-practical" className="dl-link">{first.sheetTitle}</a>
           </div>
         </div>
-        <div className={`shot ${styles.heroPhoto}`}>
+        <figure className="dl-media dl-visit-photo">
           <Image
             src="/photos/lounge.webp"
             alt={first.imageAlt}
             fill
             priority
-            sizes="(min-width: 1480px) 740px, (min-width: 900px) 50vw, 100vw"
-            className="object-cover object-center"
+            sizes="(min-width: 800px) 54vw, 100vw"
           />
-        </div>
-      </section>
+          <figcaption className="day-image-caption">{first.imageCaption}</figcaption>
+        </figure>
+      </header>
 
-      <section className={styles.expect} aria-labelledby="visit-expect-title">
-        <div className={`wrap ${styles.expectGrid}`}>
-          <div>
-            <h2 id="visit-expect-title" className={`display ${styles.sectionTitle}`}>{first.expectTitle}</h2>
-            <ol className={styles.journey} role="list">
-              {first.journey.map(([title, body], index) => (
-                <li key={title}>
-                  <span className={styles.journeyNumber} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className={`display ${styles.journeyTitle}`}>{title}</h3>
-                    <p>{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className={`shot ${styles.expectPhoto}`}>
-            <Image
-              src="/photos/start-band.webp"
-              alt=""
-              fill
-              sizes="(min-width: 1540px) 560px, (min-width: 768px) 38vw, calc(100vw - 40px)"
-              className="object-cover"
-            />
-          </div>
-        </div>
+      <section className="wrap dl-visit-journey" aria-labelledby="visit-expect-title">
+        <h2 id="visit-expect-title" className="display dl-heading">{first.expectTitle}</h2>
+        <ol className="dl-steps" role="list">
+          {first.journey.map(([title, body], index) => (
+            <li key={title}>
+              <span className="dl-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")} /</span>
+              <div>
+                <h3 className="display dl-subheading">{title}</h3>
+                <p className="dl-copy">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <VisitSheet locale={raw} variant="first-visit" />
 
-      <section className={styles.faqSection} aria-labelledby="visit-faq-title">
+      <section className="dl-visit-faq" aria-labelledby="visit-faq-title">
         <div className="wrap">
-          <header className={styles.faqHeader}>
-            <h2 id="visit-faq-title" className={`display ${styles.sectionTitle}`}>{t.home.faq}</h2>
-            <div className={styles.faqContact}>
-              <p>{first.questionsNote}</p>
-              <a href={clinic.phoneHref}>{clinic.phone}</a>
+          <header className="dl-visit-faq-head">
+            <h2 id="visit-faq-title" className="display dl-heading">{t.home.faq}</h2>
+            <div>
+              <p className="dl-copy">{first.questionsNote}</p>
+              <a href={clinic.phoneHref} className="dl-link">{clinic.phone}</a>
             </div>
           </header>
-          <div className={styles.faqGrid}>
+          <div className="dl-visit-faq-grid">
             {firstVisitFaq.map((group) => (
-              <section key={group.id} className={styles.faqGroup} aria-labelledby={`visit-faq-${group.id}`}>
-                <h3 id={`visit-faq-${group.id}`} className={styles.faqGroupTitle}>{group.title[raw]}</h3>
+              <section key={group.id} className="dl-faq" aria-labelledby={`visit-faq-${group.id}`}>
+                <h3 id={`visit-faq-${group.id}`} className="dl-marker">{group.title[raw]}</h3>
                 {group.items.map((item) => (
-                  <details key={item.id} className={styles.faqItem}>
-                    <summary>
-                      <span>{item.q[raw]}</span>
-                      <span className={styles.faqChevron} aria-hidden="true" />
-                    </summary>
-                    <div className={styles.faqBody}>
-                      <div className={styles.faqAnswer}>
-                        <p>{item.a[raw]}</p>
-                        {item.id === "location" && <ClinicAddress stacked={false} className={styles.textLink} />}
-                        {item.id === "reschedule" && (
-                          <div className={styles.faqLinks}>
-                            <a href={clinic.phoneHref} className={styles.textLink}>{clinic.phone}</a>
-                            <Link href={href(raw, "/policies/booking")} className={styles.textLink}>{first.policy}</Link>
-                          </div>
-                        )}
-                      </div>
+                  <details key={item.id}>
+                    <summary>{item.q[raw]}</summary>
+                    <div className="dl-faq-answer">
+                      <p className="dl-copy">{item.a[raw]}</p>
+                      {item.id === "location" && <ClinicAddress stacked={false} className="dl-link" />}
+                      {item.id === "reschedule" && (
+                        <div className="dl-actions">
+                          <a href={clinic.phoneHref} className="dl-link">{clinic.phone}</a>
+                          <Link href={href(raw, "/policies/booking")} className="dl-link">{first.policy}</Link>
+                        </div>
+                      )}
                     </div>
                   </details>
                 ))}

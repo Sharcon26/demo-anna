@@ -447,9 +447,9 @@ export const services: Service[] = [
       "Zonas localizadas, calidad de la piel y contorno. No es un programa para bajar de peso.",
     ),
     body: tx(
-      "Body work here means fat-dissolving injections for small pockets, skin quality for the neck, décolleté, hands, knees and elbows, and selected contour plans. Candidacy is decided in person. A non-surgical BBL, for example, is priced by volume, from $2,800 for 200 ml.",
-      "Здесь работа с телом — это липолитики для небольших локальных зон, улучшение качества кожи шеи, декольте, кистей, коленей и локтей, а также отдельные контурные планы. Подходит ли вам процедура, решаем на очном приёме. Безоперационный BBL, например, считается по объёму: от $2 800 за 200 мл.",
-      "El trabajo corporal aquí incluye inyecciones lipolíticas para zonas pequeñas, mejora de la calidad de la piel en cuello, escote, manos, rodillas y codos, y algunos planes de contorno. Si eres candidata se decide en persona. Un BBL no quirúrgico, por ejemplo, se cobra por volumen: desde $2,800 por 200 ml.",
+      "Body work here means fat-dissolving injections for small pockets, skin quality for the neck, décolleté, hands, knees and elbows, and selected contour plans. Candidacy is decided in person.",
+      "Здесь работа с телом — это липолитики для небольших локальных зон, улучшение качества кожи шеи, декольте, кистей, коленей и локтей, а также отдельные контурные планы. Подходит ли вам процедура, решаем на очном приёме.",
+      "El trabajo corporal aquí incluye inyecciones lipolíticas para zonas pequeñas, mejora de la calidad de la piel en cuello, escote, manos, rodillas y codos, y algunos planes de contorno. Si eres candidata se decide en persona.",
     ),
     chosen: {
       en: ["A small, localized pocket such as under the chin", "Neck, décolleté and hands", "Knees and elbows", "Contour plans that need a consultation first"],
@@ -1001,9 +1001,9 @@ export const firstVisitFaq = [
         id: "confirmation",
         q: tx("When is my visit confirmed?", "Когда подтвердят запись?", "¿Cuándo se confirma mi cita?"),
         a: tx(
-          "Sending the form is a request, not a confirmed appointment. We’ll call you to agree on a date and time.",
-          "Отправка формы — это заявка, а не подтверждённая запись. Мы перезвоним, чтобы согласовать дату и время.",
-          "Enviar el formulario no confirma la cita. Te llamaremos para acordar una fecha y un horario.",
+          "A visit is confirmed when the clinic agrees on a date and time with you by phone. The demo form does not create an appointment.",
+          "Запись подтверждена, когда клиника согласует с вами дату и время по телефону. Демо-форма не записывает на приём.",
+          "La cita queda confirmada cuando la clínica acuerda contigo por teléfono una fecha y una hora. El formulario de demostración no agenda citas.",
         ),
       },
       {
@@ -1061,9 +1061,9 @@ export const firstVisitFaq = [
         id: "language",
         q: tx("Can I request a visit in my language?", "Можно ли выбрать язык консультации?", "¿Puedo pedir una consulta en mi idioma?"),
         a: tx(
-          "Choose English, Russian or Spanish in the booking form. When we call back, we’ll confirm who can see you.",
-          "Выберите английский, русский или испанский в форме записи. Когда перезвоним, уточним, кто сможет вас принять.",
-          "Elige inglés, ruso o español en el formulario. Cuando te llamemos, te confirmaremos quién puede atenderte.",
+          "Tell the clinic your preferred language when you call. We’ll confirm who is available for your visit.",
+          "При звонке в клинику назовите предпочтительный язык. Мы уточним, кто сможет вас принять.",
+          "Indica tu idioma de preferencia al llamar a la clínica. Te confirmaremos quién puede atenderte.",
         ),
       },
       {

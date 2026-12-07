@@ -92,9 +92,9 @@ const images: Record<string, { src: string; alt: L10n }> = {
   consultation: {
     src: "/reception.jpg",
     alt: tx(
-      "Reception desk where consultations begin.",
-      "Стойка ресепшен, с которой начинается консультация.",
-      "Recepción donde comienza la consulta.",
+      "Silver reception desk in the interior concept.",
+      "Серебристая стойка приёма на рендере интерьера.",
+      "Mostrador plateado del concepto de interior.",
     ),
   },
 };
@@ -136,16 +136,24 @@ export default async function ServicePage({
         (item) => item.slug !== service.slug && item.concerns.some((id) => service.concerns.includes(id)),
       )
   ).slice(0, 3);
+  const sections = [
+    { id: "approach", name: t.service.approach },
+    ...(options.length ? [{ id: "options", name: t.services.options }] : []),
+    { id: "concerns", name: t.service.chosen },
+    { id: "visit", name: t.service.visit },
+    { id: "aftercare", name: t.service.aftercare },
+    { id: "questions", name: t.service.questions },
+  ];
 
   return (
-    <main>
-      <div className="wrap pt-8 md:pt-10">
-        <nav className="service-crumbs" aria-label={t.service.crumbs} data-reveal="" data-reveal-eager="">
+    <main className="dl-inner dl-detail">
+      <div className="wrap">
+        <nav className="dl-crumbs" aria-label={t.service.crumbs}>
           <Link href={href(locale, "/services")}>{t.nav.services}</Link>
           {group ? (
             <>
               <span aria-hidden="true">/</span>
-              <Link href={href(locale, `/services?group=${group.id}`)}>{group.title[locale]}</Link>
+              <Link href={href(locale, `/services?group=${group.id}#catalog`)}>{group.title[locale]}</Link>
             </>
           ) : null}
           <span aria-hidden="true">/</span>
@@ -153,31 +161,33 @@ export default async function ServicePage({
         </nav>
       </div>
 
-      <div className="wrap service-stage">
-        <div className="pb-2">
-          <h1 className="display mt-5 text-[clamp(3rem,6vw,5.8rem)]" data-reveal="" data-reveal-eager="" data-reveal-delay="1">
-            {service.name[locale]}
-          </h1>
-          <p className="lede mt-6 max-w-md" data-reveal="" data-reveal-eager="" data-reveal-delay="2">
-            {service.summary[locale]}
-          </p>
-          {!image ? (
-            <div className="price-stamp mt-8 w-fit" data-reveal="" data-reveal-eager="" data-reveal-delay="3">
-              <span className="eyebrow">{t.service.price}</span>
-              <span className="price">{service.price}</span>
-              <small className="mt-2 block text-xs tracking-[0.08em] uppercase">{service.unit[locale]}</small>
-            </div>
-          ) : null}
+      <header className={`wrap dl-detail-stage${image ? " dl-detail-illustrated" : ""}`}>
+        <div className="dl-detail-copy">
+          <h1 className="display dl-title">{service.name[locale]}</h1>
+          <p className="dl-copy">{service.summary[locale]}</p>
+          <div className="dl-detail-rate">
+            <p className="dl-marker">{service.slug === "consultation" ? t.first.feeLabel : t.service.price}</p>
+            <p className="dl-rate-value">
+              <span className="dl-number">{service.price}</span>
+              <small>{service.unit[locale]}</small>
+            </p>
+          </div>
+          <div className="dl-actions">
+            <BookButton service={service.slug} className="btn">{t.service.book}</BookButton>
+            <Link href={href(locale, group ? `/pricing#${group.id}` : "/pricing#consult-rate-title")} className="dl-link">
+              {t.nav.pricing}
+            </Link>
+          </div>
         </div>
         {image ? (
-          <figure className="shot service-frame" data-reveal="media" data-reveal-from="right" data-reveal-eager="" data-parallax="">
+          <figure className="dl-media dl-detail-photo">
             <Image
               src={image.src}
               alt={image.alt[locale]}
               fill
               priority
-              sizes="(min-width: 900px) 46vw, 100vw"
-              className={`object-cover ${
+              sizes="(min-width: 800px) 46vw, 100vw"
+              className={
                 service.slug === "lip-filler"
                   ? "object-[22%_42%]"
                   : service.slug === "dermal-fillers" || service.slug === "facial-balancing"
@@ -191,118 +201,118 @@ export default async function ServicePage({
                           : service.slug === "iv-therapy"
                             ? "object-[45%_center]"
                             : "object-center"
-              }`}
+              }
             />
-            <div className="price-stamp">
-              <span className="eyebrow">{t.service.price}</span>
-              <span className="price">{service.price}</span>
-              <small className="mt-2 block text-xs tracking-[0.08em] uppercase">{service.unit[locale]}</small>
-            </div>
+            {service.slug === "consultation" && (
+              <figcaption className="day-image-caption">{t.contact.photoCaption}</figcaption>
+            )}
           </figure>
         ) : null}
-      </div>
+      </header>
 
-      <div className="wrap service-grid mt-14">
-        <article className="service-article" data-reveal="">
-          <section>
+      <div className="wrap dl-detail-grid">
+        <nav className="dl-detail-index" aria-label={t.services.learn}>
+          <p className="dl-marker">{t.services.learn}</p>
+          <ul role="list">
+            {sections.map((section) => (
+              <li key={section.id}><a href={`#${section.id}`}>{section.name}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <article className="dl-detail-article">
+          <section id="approach">
             <h2 className="eyebrow">{t.service.approach}</h2>
-            <p className="lede mt-4">{detail.promise[locale]}</p>
-            <p className="prose mt-5">{service.body[locale]}</p>
+            <p className="display dl-subheading dl-detail-deck">{detail.promise[locale]}</p>
+            <p className="dl-copy">{service.body[locale]}</p>
           </section>
 
           {options.length ? (
-            <section>
-              <h2 className="eyebrow">{t.services.options}</h2>
-              <ul className="svc-options is-detail mt-4">
+            <section id="options">
+              <h2 className="display dl-subheading">{t.services.options}</h2>
+              <ul className="dl-option-list" role="list">
                 {options.map((item) => (
-                  <li key={item.id}>
-                    <div className="svc-option-copy">
-                      <p className="svc-option-name">{item.name[locale]}</p>
-                      <p className="svc-option-detail">{item.detail[locale]}</p>
-                    </div>
-                    <p className="svc-option-price">{item.price}</p>
+                  <li key={item.id} className="dl-option-row">
+                    <span>
+                      <strong>{item.name[locale]}</strong>
+                      <small>{item.detail[locale]}</small>
+                    </span>
+                    <span className="dl-option-price">{item.price}</span>
                   </li>
                 ))}
               </ul>
             </section>
           ) : null}
 
-          <section>
-            <h2 className="eyebrow">{t.service.chosen}</h2>
-            <ul className="service-points mt-4">
+          <section id="concerns">
+            <h2 className="display dl-subheading">{t.service.chosen}</h2>
+            <ul className="dl-bullets" role="list">
               {service.chosen[locale].map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
 
-          <section>
-            <h2 className="eyebrow">{t.service.visit}</h2>
-            <ol className="service-visit mt-5">
+          <section id="visit">
+            <h2 className="display dl-subheading">{t.service.visit}</h2>
+            <ol className="dl-steps" role="list">
               {detail.visit[locale].map((step, index) => (
                 <li key={step}>
-                  <span>0{index + 1}</span>
-                  <p>{step}</p>
+                  <span className="dl-marker" aria-hidden="true">0{index + 1}</span>
+                  <p className="dl-copy">{step}</p>
                 </li>
               ))}
             </ol>
           </section>
 
-          <section>
-            <h2 className="eyebrow">{t.service.aftercare}</h2>
-            <p className="mt-4 max-w-xl text-[1.05rem] leading-7 text-warm">{detail.aftercare[locale]}</p>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-warm">{t.service.note}</p>
+          <section id="aftercare">
+            <h2 className="display dl-subheading">{t.service.aftercare}</h2>
+            <p className="dl-copy">{detail.aftercare[locale]}</p>
           </section>
 
-          <section>
-            <h2 className="eyebrow">{t.service.questions}</h2>
-            <div className="faq mt-4 max-w-xl">
+          <section id="questions">
+            <h2 className="display dl-subheading">{t.service.questions}</h2>
+            <div className="dl-faq">
               {service.faqs[locale].map((item) => (
                 <details key={item.q}>
                   <summary>{item.q}</summary>
-                  <p className="mt-3 text-sm leading-6">{item.a}</p>
+                  <p className="dl-copy">{item.a}</p>
                 </details>
               ))}
             </div>
           </section>
         </article>
 
-        <aside className="service-aside sheet h-fit lg:sticky lg:top-28" data-reveal="" data-reveal-delay="1">
-          <p className="eyebrow">{t.service.price}</p>
-          <p className="price mt-2 text-5xl">{service.price}</p>
-          <p className="mt-2 text-xs tracking-[0.08em] uppercase text-warm">{service.unit[locale]}</p>
-          <BookButton service={service.slug} className="btn mt-6 w-full">
-            {t.service.book}
-          </BookButton>
-          <p className="mt-4 text-sm leading-6 text-warm">{t.service.note}</p>
-          {related.length ? (
-            <div className="mt-8 border-t border-line pt-6">
-              <p className="eyebrow">{t.service.related}</p>
-              <div className="mt-2">
-                {related.map((item) => (
-                  <Link key={item.slug} href={href(locale, `/services/${item.slug}`)} className="index-row">
-                    <span className="display text-2xl">{item.name[locale]}</span>
-                    <span className="price text-2xl">{item.price}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </aside>
       </div>
 
-      <section className="service-close tex-dark-arcs">
-        <div className="wrap service-close-grid">
-          <div data-reveal="">
+      {related.length ? (
+        <section className="wrap dl-related">
+          <h2 className="display dl-subheading">{t.service.related}</h2>
+          <ul className="dl-related-list" role="list">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={href(locale, `/services/${item.slug}`)}>
+                  <span>{item.name[locale]}</span>
+                  <span className="dl-arrow" aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section className="dl-end">
+        <div className="wrap dl-end-grid">
+          <div>
             <p className="eyebrow">{t.services.closeKicker}</p>
-            <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3.6rem)]">{t.service.closeTitle}</h2>
-            <p className="mt-4 max-w-lg text-[1.05rem] leading-7">{t.service.closeBody}</p>
+            <h2 className="display dl-heading">{t.service.closeTitle}</h2>
+            <p className="dl-copy">{t.service.closeBody}</p>
+            <p className="dl-fine">{t.service.note}</p>
           </div>
-          <div className="service-close-actions" data-reveal="" data-reveal-delay="1">
+          <div className="dl-actions">
             <BookButton service={service.slug} className="btn">
               {t.service.book}
             </BookButton>
-            <Link href={href(locale, "/first-visit")} className="btn-text">
+            <Link href={href(locale, "/first-visit")} className="dl-link">
               {t.nav.first}
             </Link>
           </div>

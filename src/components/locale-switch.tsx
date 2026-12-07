@@ -1,8 +1,9 @@
 "use client";
 
+import { getService, treatmentGroups } from "@/lib/content";
 import { localeFromPath, switchLocale, type Locale } from "@/lib/locale";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 const options: { locale: Locale; label: string; short: string }[] = [
@@ -19,6 +20,7 @@ export function LocaleSwitch({
   variant?: "dropdown" | "sheet";
 }) {
   const pathname = usePathname();
+  const search = useSearchParams();
   const current = localeFromPath(pathname);
   const active = options.find((item) => item.locale === current) ?? options[0];
   const [open, setOpen] = useState(false);
@@ -26,6 +28,15 @@ export function LocaleSwitch({
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+
+  const route = switchLocale(pathname, "en");
+  const group = search.get("group");
+  const service = search.get("service");
+  const query = route === "/services" && treatmentGroups.some((item) => item.id === group)
+    ? `?group=${group}`
+    : route === "/book" && service && getService(service)
+      ? `?service=${encodeURIComponent(service)}`
+      : "";
 
   if (seenPath !== pathname) {
     setSeenPath(pathname);
@@ -61,7 +72,7 @@ export function LocaleSwitch({
           return (
             <Link
               key={item.locale}
-              href={switchLocale(pathname, item.locale)}
+              href={`${switchLocale(pathname, item.locale)}${query}`}
               hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
               aria-current={selected ? "true" : undefined}
               className={`locale-sheet-link${selected ? " is-current" : ""}`}
@@ -99,7 +110,7 @@ export function LocaleSwitch({
               <li key={item.locale} role="none">
                 <Link
                   role="menuitem"
-                  href={switchLocale(pathname, item.locale)}
+                  href={`${switchLocale(pathname, item.locale)}${query}`}
                   hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
                   aria-current={selected ? "true" : undefined}
                   className={selected ? "is-current" : undefined}

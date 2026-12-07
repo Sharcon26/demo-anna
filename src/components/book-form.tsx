@@ -16,10 +16,10 @@ export function BookForm({
   variant?: "page" | "modal";
 }) {
   const t = getCopy(locale);
-  const [sent, setSent] = useState(false);
+  const [previewed, setPreviewed] = useState(false);
   const modal = variant === "modal";
 
-  if (sent) {
+  if (previewed) {
     return (
       <div className={modal ? "book-success" : "sheet"}>
         <h2 className={`display ${modal ? "book-success-title" : "text-4xl italic"}`}>{t.book.successTitle}</h2>
@@ -27,7 +27,7 @@ export function BookForm({
         <a href={clinic.phoneHref} className={modal ? "book-success-phone" : "mt-6 inline-block text-2xl"}>
           {clinic.phone}
         </a>
-        <button type="button" className={modal ? "book-dismiss" : "link-quiet mt-6 block"} onClick={() => setSent(false)}>
+        <button type="button" className={modal ? "book-dismiss" : "link-quiet mt-6 block"} onClick={() => setPreviewed(false)}>
           {t.book.again}
         </button>
       </div>
@@ -41,9 +41,10 @@ export function BookForm({
         event.preventDefault();
         const data = new FormData(event.currentTarget);
         if (String(data.get("company") || "")) return;
-        setSent(true);
+        setPreviewed(true);
       }}
     >
+      <p className={modal ? "book-note" : "text-sm leading-5 text-warm"}>{t.book.note}</p>
       <label className={modal ? "book-label" : "grid gap-2 text-sm text-warm"}>
         <span>
           {t.book.name}
@@ -52,7 +53,7 @@ export function BookForm({
         <input required name="name" autoComplete="name" className="field" placeholder={modal ? t.book.nameHint : undefined} />
       </label>
 
-      <div className={modal ? "book-form-row" : "grid gap-5 md:grid-cols-2"}>
+      <div className={modal ? "book-form-row" : "book-page-row grid gap-5"}>
         <label className={modal ? "book-label" : "grid gap-2 text-sm text-warm"}>
           <span>
             {t.book.phone}
@@ -83,7 +84,7 @@ export function BookForm({
         </label>
       </div>
 
-      <div className={modal ? "book-form-row" : "grid gap-5 md:grid-cols-2"}>
+      <div className={modal ? "book-form-row" : "book-page-row grid gap-5"}>
         <label className={modal ? "book-label" : "grid gap-2 text-sm text-warm"}>
           <span>{t.book.language}</span>
           <FieldSelect
@@ -124,13 +125,9 @@ export function BookForm({
         <span>{t.book.consent}</span>
       </label>
 
-      {!modal ? <p className="text-xs leading-5 text-warm">{t.book.note}</p> : null}
-
       <button type="submit" className={modal ? "book-submit" : "btn w-fit"}>
         {t.book.send}
       </button>
-
-      {modal ? <p className="book-note">{t.book.note}</p> : null}
     </form>
   );
 }
