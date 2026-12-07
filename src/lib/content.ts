@@ -129,8 +129,8 @@ export const services: Service[] = [
       "Una evaluación médica antes de definir cualquier plan.",
     ),
     body: tx(
-      "An aesthetic consultation is a one-on-one visit. A medical provider reviews your skin, facial anatomy and health history, hears what you want to change and outlines a plan with the full cost. At MED YOU SPA in Miami, treatment starts here — and the recommendation may be a different option, or waiting.",
-      "Эстетическая консультация — это личный приём. Врач осматривает кожу и анатомию лица, уточняет историю здоровья, выслушивает вашу задачу и собирает план с полной стоимостью. В MED YOU SPA в Майами любая процедура начинается отсюда: иногда рекомендуют другой вариант, иногда — просто подождать.",
+      "An aesthetic consultation is a one-on-one visit. A medical provider reviews your skin, facial anatomy and health history, hears what you want to change and outlines a plan with the full cost. At MED YOU SPA in Miami, treatment starts here, and the recommendation may be a different option or waiting.",
+      "Эстетическая консультация проходит один на один. Врач осматривает кожу и анатомию лица, уточняет историю здоровья, выслушивает вашу задачу и собирает план с полной стоимостью. В MED YOU SPA в Майами любая процедура начинается отсюда: иногда рекомендуют другой вариант, иногда просто подождать.",
       "La consulta estética es una cita individual. Un profesional revisa tu piel, la anatomía del rostro y tu historial de salud, escucha qué quieres cambiar y te presenta un plan con el costo completo. En MED YOU SPA en Miami todo tratamiento empieza aquí: a veces conviene otra opción, y a veces simplemente esperar.",
     ),
     chosen: {
@@ -157,12 +157,12 @@ export const services: Service[] = [
       [
         ["What happens at the consultation?", "Your provider asks about goals, health history, medications and previous treatments, examines your skin and facial structure, then explains options, timing, downtime and cost. You can decide later."],
         ["Is the fee credited toward treatment?", "We explain the consultation price, and whether it is credited toward treatment, when you book."],
-        ["Do I have to treat the same day?", "No. The consultation is a medical assessment. You leave with a plan and a cost — treatment the same day is optional."],
+        ["Do I have to treat the same day?", "No. The consultation is a medical assessment. You leave with a plan and a cost. Treatment the same day is optional."],
       ],
       [
         ["Как проходит консультация?", "Врач уточняет вашу задачу, историю здоровья, лекарства и прошлые процедуры, осматривает кожу и структуру лица, а затем объясняет варианты, сроки, восстановление и стоимость. Решение можно принять позже."],
         ["Засчитывается ли стоимость консультации?", "Цену консультации и правила зачёта объясняем в момент записи."],
-        ["Обязательно ли делать процедуру в тот же день?", "Нет. Консультация — это медицинская оценка. Вы уходите с планом и стоимостью; процедуру в тот же день делают только если вы сами этого хотите."],
+        ["Обязательно ли делать процедуру в тот же день?", "Нет. На консультации врач проводит медицинскую оценку. Вы уходите с планом и стоимостью; процедуру в тот же день делают только если вы сами этого хотите."],
       ],
       [
         ["¿Qué sucede en la consulta?", "El profesional revisa tus objetivos, historial, medicamentos y tratamientos previos, examina la piel y la estructura del rostro y te explica opciones, tiempos, recuperación y costo. Puedes decidir después."],
@@ -183,13 +183,13 @@ export const services: Service[] = [
       "Suavizamos las líneas de expresión sin dejar el rostro rígido.",
     ),
     body: tx(
-      "Neurotoxin injections (botulinum toxin type A) relax selected muscles to soften dynamic wrinkles — forehead lines, frown lines and crow’s feet. After assessment, we plan the dose area by area for a rested look that still moves. Botox, Letybo, Xeomin and other brands aren’t interchangeable unit for unit.",
+      "Neurotoxin injections (botulinum toxin type A) relax selected muscles to soften dynamic wrinkles: forehead lines, frown lines and crow’s feet. After assessment, we plan the dose area by area for a rested look that still moves. Botox, Letybo, Xeomin and other brands aren’t interchangeable unit for unit.",
       "Инъекции нейротоксина (ботулотоксин типа A) расслабляют выбранные мышцы и смягчают динамические морщины на лбу, в межбровье и у «гусиных лапок». После осмотра дозу рассчитываем по зонам: лицо должно выглядеть отдохнувшим и сохранять мимику. Botox, Letybo, Xeomin и другие бренды нельзя пересчитывать единица в единицу.",
       "Las inyecciones de neurotoxina (toxina botulínica tipo A) relajan músculos seleccionados para suavizar arrugas dinámicas en la frente, el entrecejo y las patas de gallo. Después de evaluar, calculamos la dosis zona por zona para un aspecto descansado que conserve el movimiento. Botox, Letybo, Xeomin y otras marcas no se equivalen unidad por unidad.",
     ),
     chosen: {
       en: ["Forehead, frown lines and crow’s feet", "Lip flip", "Jaw tension and masseter slimming", "Neck bands and excessive underarm sweating, if appropriate"],
-      ru: ["Лоб, межбровье и «гусиные лапки»", "Lip flip", "Напряжение жевательных мышц", "Шея и повышенная потливость — если это вам подходит"],
+      ru: ["Лоб, межбровье и «гусиные лапки»", "Lip flip", "Напряжение жевательных мышц", "Шея и повышенная потливость, если это вам подходит"],
       es: ["Frente, entrecejo y patas de gallo", "Lip flip", "Tensión del masetero", "Cuello e hiperhidrosis, si es adecuado en tu caso"],
     },
     faqs: faq(
@@ -199,8 +199,8 @@ export const services: Service[] = [
         ["Is there downtime?", "Usually none. You may be asked to avoid lying down, intense exercise and rubbing the area for several hours."],
       ],
       [
-        ["Как долго сохраняется эффект?", "У большинства около трёх–четырёх месяцев. Срок зависит от препарата, дозы, зоны и особенностей обмена веществ."],
-        ["Как считается стоимость?", "Обычно по единицам. Их число зависит от зон и вашей анатомии. У обычного специалиста — $10 за единицу, у VIP master injector — $16. Итоговую сумму подтверждаем до процедуры."],
+        ["Как долго сохраняется эффект?", "У большинства около трёх-четырёх месяцев. Срок зависит от препарата, дозы, зоны и особенностей обмена веществ."],
+        ["Как считается стоимость?", "Обычно по единицам. Их число зависит от зон и вашей анатомии. У обычного специалиста $10 за единицу, у VIP master injector $16. Итоговую сумму подтверждаем до процедуры."],
         ["Нужно ли восстановление?", "Как правило, нет. В первые часы могут попросить не ложиться, не заниматься интенсивным спортом и не тереть зону."],
       ],
       [
@@ -223,12 +223,12 @@ export const services: Service[] = [
     ),
     body: tx(
       "Hyaluronic acid gels restore lost volume and define contours. The usual areas are cheeks, chin, jawline, temples and under-eye hollows, when you are a candidate. Amount and placement follow your proportions. Lips have their own plan.",
-      "Гели на основе гиалуроновой кислоты помогают вернуть объём и выстроить контур. Чаще всего работают со скулами, подбородком, линией челюсти, висками и зоной под глазами — если это вам подходит. Объём и точки введения подбираем под пропорции лица. Для губ составляем отдельный план.",
+      "Гели на основе гиалуроновой кислоты помогают вернуть объём и выстроить контур. Чаще всего работают со скулами, подбородком, линией челюсти, висками и зоной под глазами, если это вам подходит. Объём и точки введения подбираем под пропорции лица. Для губ составляем отдельный план.",
       "Los geles de ácido hialurónico ayudan a recuperar volumen y definir el contorno. Las zonas más habituales son mejillas, mentón, mandíbula, sienes y ojeras, cuando eres candidata. La cantidad y la colocación siguen tus proporciones. Para los labios hay un plan aparte.",
     ),
     chosen: {
       en: ["Cheek lift and mid-face volume", "Chin and jawline", "Temples and tear troughs, if suitable", "Non-surgical nose shaping for the right candidate"],
-      ru: ["Скулы и средняя треть лица", "Подбородок и линия челюсти", "Виски и носослёзная борозда — если это вам подходит", "Безоперационная коррекция носа для подходящих кандидатов"],
+      ru: ["Скулы и средняя треть лица", "Подбородок и линия челюсти", "Виски и носослёзная борозда, если это вам подходит", "Безоперационная коррекция носа для подходящих кандидатов"],
       es: ["Mejillas y tercio medio", "Mentón y línea mandibular", "Sienes y ojeras, si eres candidata", "Rinomodelación cuando eres candidata adecuada"],
     },
     faqs: faq(
@@ -256,13 +256,13 @@ export const services: Service[] = [
     unit: tx("from", "от", "desde"),
     name: tx("Lip filler", "Филлер губ", "Relleno de labios"),
     summary: tx(
-      "Definition, hydration or volume — matched to your face.",
-      "Контур, увлажнение или объём — в гармонии с лицом.",
+      "Definition, hydration or volume, matched to your face.",
+      "Контур, увлажнение или объём в гармонии с лицом.",
       "Definición, hidratación o volumen, según tu rostro.",
     ),
     body: tx(
       "Lip filler uses hyaluronic acid for definition, hydration, volume or symmetry. Plans range from a quiet Natural Look to techniques such as Russian Lips; if a smaller change is better, we’ll say so. A lip flip is different: a small dose of neurotoxin, with no added volume.",
-      "Филлер губ на основе гиалуроновой кислоты используют для контура, увлажнения, объёма или симметрии. Можно начать с спокойного Natural Look или рассмотреть техники вроде Russian Lips; если лучше сделать меньше — мы так и скажем. Lip flip — это другое: небольшая доза нейротоксина без добавления объёма.",
+      "Филлер губ на основе гиалуроновой кислоты используют для контура, увлажнения, объёма или симметрии. Можно начать с спокойного Natural Look или рассмотреть техники вроде Russian Lips; если лучше сделать меньше, мы так и скажем. Lip flip устроен иначе: небольшая доза нейротоксина без добавления объёма.",
       "El relleno de labios con ácido hialurónico sirve para definir, hidratar, dar volumen o mejorar la simetría. Hay opciones desde un Natural Look discreto hasta técnicas como Russian Lips; si conviene un cambio menor, te lo diremos. El lip flip es distinto: una dosis pequeña de neurotoxina, sin añadir volumen.",
     ),
     chosen: {
@@ -277,9 +277,9 @@ export const services: Service[] = [
         ["How long does swelling last?", "Most visible for two or three days, settling over one to two weeks. The result is judged after swelling has gone."],
       ],
       [
-        ["Как долго держится филлер губ?", "Обычно около шести–двенадцати месяцев. Губы постоянно двигаются, поэтому здесь препарат уходит быстрее."],
-        ["Какие форматы в прайсе?", "Natural Look — $550. Lips to Kiss — $750. Russian Lips — $1 200. Lip flip нейротоксином — $100. Подходящий выбирают на консультации."],
-        ["Сколько держится отёк?", "Сильнее всего два–три дня, уходит примерно за одну–две недели. Результат смотрят после отёка."],
+        ["Как долго держится филлер губ?", "Обычно от шести до двенадцати месяцев. Губы постоянно двигаются, поэтому здесь препарат уходит быстрее."],
+        ["Какие форматы в прайсе?", "Natural Look: $550. Lips to Kiss: $750. Russian Lips: $1 200. Lip flip нейротоксином: $100. Подходящий выбирают на консультации."],
+        ["Сколько держится отёк?", "Сильнее всего два-три дня, уходит примерно за одну-две недели. Результат смотрят после отёка."],
       ],
       [
         ["¿Cuánto dura el relleno de labios?", "Unos seis a doce meses. Los labios se mueven todo el tiempo, así que el producto se va antes que en otras zonas."],
@@ -301,7 +301,7 @@ export const services: Service[] = [
     ),
     body: tx(
       "Facial balancing uses fillers, neurotoxin and skin treatments to bring features into proportion. It is planned after a full assessment and is often done in stages so the change stays gradual. A full-face protocol can range widely; the number is set before anything is done.",
-      "Баланс лица объединяет филлеры, нейротоксин и уход за кожей, чтобы черты оставались в гармонии. План составляем после полного осмотра и часто разбиваем на этапы, чтобы изменения были постепенными. Стоимость полного протокола может сильно отличаться — цифру фиксируем до начала работы.",
+      "Баланс лица объединяет филлеры, нейротоксин и уход за кожей, чтобы черты оставались в гармонии. План составляем после полного осмотра и часто разбиваем на этапы, чтобы изменения были постепенными. Стоимость полного протокола может сильно отличаться, поэтому цифру фиксируем до начала работы.",
       "El equilibrio facial combina rellenos, neurotoxina y tratamientos de piel para armonizar los rasgos. Se planifica después de una evaluación completa y, con frecuencia, se realiza por etapas para que el cambio sea gradual. El costo de un protocolo de rostro completo puede variar mucho; la cifra se confirma antes de empezar.",
     ),
     chosen: {
@@ -355,7 +355,7 @@ export const services: Service[] = [
       ],
       [
         ["Когда виден результат?", "Недели и месяцы, пока образуется коллаген. Срок индивидуален и не гарантирован."],
-        ["Как считается цена?", "Sculptra — $750 за флакон. Radiesse — $750 за шприц. На курс может понадобиться несколько."],
+        ["Как считается цена?", "Sculptra: $750 за флакон. Radiesse: $750 за шприц. На курс может понадобиться несколько."],
       ],
       [
         ["¿Cuándo se ve el resultado?", "En semanas o meses, mientras se forma colágeno. La duración varía y no está garantizada."],
@@ -371,7 +371,7 @@ export const services: Service[] = [
     name: tx("Aerolase laser", "Лазер Aerolase", "Láser Aerolase"),
     summary: tx(
       "Tone, redness, acne and texture, assessed first.",
-      "Тон, покраснение, акне и текстура — только после оценки кожи.",
+      "Тон, покраснение, акне и текстура: сначала оценка кожи.",
       "Tono, rojez, acné y textura: primero evaluamos.",
     ),
     body: tx(
@@ -391,7 +391,7 @@ export const services: Service[] = [
       ],
       [
         ["Хватит одного сеанса?", "Часто это курс. Число визитов назначают после осмотра кожи."],
-        ["С какой цены начинается?", "Сосуды и пигмент — от $350. Зона и план меняют итог."],
+        ["С какой цены начинается?", "Сосуды и пигмент: от $350. Зона и план меняют итог."],
       ],
       [
         ["¿Basta una sesión?", "A menudo es un curso. El número de visitas se define después de evaluar la piel."],
@@ -406,7 +406,7 @@ export const services: Service[] = [
     unit: tx("from", "от", "desde"),
     name: tx("Skin boosters & PRP", "Скинбустеры и PRP", "Skin boosters y PRP"),
     summary: tx(
-      "Hydration and skin quality — not a new contour.",
+      "Hydration and skin quality, not a new contour.",
       "Увлажнение и качество кожи, а не новый контур лица.",
       "Hidratación y calidad de la piel, no un contorno nuevo.",
     ),
@@ -417,7 +417,7 @@ export const services: Service[] = [
     ),
     chosen: {
       en: ["Dull or dehydrated skin", "Fine texture", "Under-eye quality, if you are a candidate", "A plan that should not change your features"],
-      ru: ["Тусклая или обезвоженная кожа", "Мелкая неровность текстуры", "Качество кожи под глазами — если это вам подходит", "План, который не меняет черты лица"],
+      ru: ["Тусклая или обезвоженная кожа", "Мелкая неровность текстуры", "Качество кожи под глазами, если это вам подходит", "План, который не меняет черты лица"],
       es: ["Piel apagada o deshidratada", "Textura fina irregular", "Calidad de la ojera, si eres candidata", "Un plan que no busca cambiar tus rasgos"],
     },
     faqs: faq(
@@ -427,7 +427,7 @@ export const services: Service[] = [
       ],
       [
         ["Это филлер?", "Нет. Бустеры улучшают качество и увлажнение. Филлер меняет объём и контур."],
-        ["Сколько стоит сеанс?", "Скинбустеры — примерно от $400 в зависимости от зоны. PRP с витаминами — от $400."],
+        ["Сколько стоит сеанс?", "Скинбустеры: примерно от $400 в зависимости от зоны. PRP с витаминами: от $400."],
       ],
       [
         ["¿Es un relleno?", "No. Los boosters mejoran calidad e hidratación. El relleno cambia volumen y contorno."],
@@ -448,7 +448,7 @@ export const services: Service[] = [
     ),
     body: tx(
       "Body work here means fat-dissolving injections for small pockets, skin quality for the neck, décolleté, hands, knees and elbows, and selected contour plans. Candidacy is decided in person.",
-      "Здесь работа с телом — это липолитики для небольших локальных зон, улучшение качества кожи шеи, декольте, кистей, коленей и локтей, а также отдельные контурные планы. Подходит ли вам процедура, решаем на очном приёме.",
+      "Работа с телом здесь включает липолитики для небольших локальных зон, улучшение качества кожи шеи, декольте, кистей, коленей и локтей, а также отдельные контурные планы. Подходит ли вам процедура, решаем на очном приёме.",
       "El trabajo corporal aquí incluye inyecciones lipolíticas para zonas pequeñas, mejora de la calidad de la piel en cuello, escote, manos, rodillas y codos, y algunos planes de contorno. Si eres candidata se decide en persona.",
     ),
     chosen: {
@@ -463,7 +463,7 @@ export const services: Service[] = [
       ],
       [
         ["Это похудение?", "Нет. Речь о небольших зонах или качестве кожи, не о программе снижения веса."],
-        ["Что в прайсе для шеи?", "Шея и декольте — от $350 до $800, с Radiesse или Sculptra — от $750."],
+        ["Что в прайсе для шеи?", "Шея и декольте: от $350 до $800, с Radiesse или Sculptra от $750."],
       ],
       [
         ["¿Es para bajar de peso?", "No. Son zonas pequeñas o calidad de piel, no un programa para perder peso."],
@@ -498,8 +498,8 @@ export const services: Service[] = [
         ["What about NAD+?", "NAD+ 100 mg is a $225 add-on. Clinical benefits remain under investigation and are not promised here."],
       ],
       [
-        ["Сколько стоит гидратация?", "Essential Hydration IV — $195. Vitamin Vitality — $250. Myers’ Cocktail — $395. Signature Longevity — $495."],
-        ["А NAD+?", "NAD+ 100 мг — добавка за $225. Клиническая польза изучается и здесь не обещается."],
+        ["Сколько стоит гидратация?", "Essential Hydration IV: $195. Vitamin Vitality: $250. Myers’ Cocktail: $395. Signature Longevity: $495."],
+        ["А NAD+?", "NAD+ 100 мг: добавка за $225. Клиническая польза изучается и здесь не обещается."],
       ],
       [
         ["¿Cuánto cuesta la hidratación?", "Essential Hydration IV, $195. Vitamin Vitality, $250. Myers’ Cocktail, $395. Signature Longevity, $495."],
@@ -521,8 +521,8 @@ export type ServiceDetail = {
 
 const defaultServiceDetail: ServiceDetail = {
   promise: tx(
-    "The plan is built around your features and goals — not a fixed menu of looks.",
-    "План собираем под ваши черты и задачи — не по готовому шаблону «как у всех».",
+    "The plan is built around your features and goals, not a fixed menu of looks.",
+    "План собираем под ваши черты и задачи, а не по готовому шаблону «как у всех».",
     "El plan se arma a partir de tus rasgos y objetivos, no de un menú fijo de looks.",
   ),
   visit: {
@@ -533,8 +533,8 @@ const defaultServiceDetail: ServiceDetail = {
     ],
     ru: [
       "Сначала консультация: анамнез, задачи и осмотр зоны.",
-      "Понятный план и полная стоимость — до любой манипуляции.",
-      "Процедура в тот же день — только если вы этого хотите.",
+      "Понятный план и полная стоимость до любой манипуляции.",
+      "Процедура в тот же день только по вашему желанию.",
     ],
     es: [
       "Primero la consulta: historial, objetivos y evaluación de la zona.",
@@ -544,7 +544,7 @@ const defaultServiceDetail: ServiceDetail = {
   },
   aftercare: tx(
     "You’ll leave with aftercare notes for the first hours and days. Follow-up stays with the clinic if something needs a check.",
-    "После процедуры даём памятку на первые часы и дни. Если нужен контроль — остаётесь на связи с клиникой.",
+    "После процедуры даём памятку на первые часы и дни. Если нужен контроль, остаётесь на связи с клиникой.",
     "Te vas con indicaciones para las primeras horas y días. El seguimiento queda con la clínica si hace falta una revisión.",
   ),
 };
@@ -552,23 +552,23 @@ const defaultServiceDetail: ServiceDetail = {
 const serviceDetails: Record<string, ServiceDetail> = {
   neurotoxins: {
     promise: tx(
-      "Neurotoxin here is about refinement, not reinvention — softening lines while keeping expression that still looks like you.",
-      "Нейротоксин у нас — про уточнение, а не «другое лицо»: смягчаем морщины и сохраняем мимику, похожую на вас.",
+      "Neurotoxin here is about refinement, not reinvention: softening lines while keeping expression that still looks like you.",
+      "Нейротоксин у нас нужен для уточнения, а не для «другого лица»: смягчаем морщины и сохраняем мимику, похожую на вас.",
       "La neurotoxina aquí es refinamiento, no reinventarte: suavizar líneas y conservar una expresión que siga pareciéndose a ti.",
     ),
     visit: {
       en: [
-        "We map forehead, frown and crow’s feet — and any other areas you asked about.",
+        "We map forehead, frown and crow’s feet, and any other areas you asked about.",
         "Dose is planned zone by zone. Brands such as Botox, Letybo or Xeomin are not unit-for-unit equivalents.",
         "Injections are brief. You’ll get simple rules for the first few hours: no lying flat, no rubbing, no hard workouts.",
       ],
       ru: [
-        "Разбираем лоб, межбровье и «гусиные лапки» — и другие зоны, о которых вы спросили.",
+        "Разбираем лоб, межбровье и «гусиные лапки», а также другие зоны, о которых вы спросили.",
         "Дозу планируем по зонам. Botox, Letybo или Xeomin нельзя пересчитывать единица в единицу.",
         "Сами инъекции занимают немного времени. Даём простые правила на первые часы: не ложиться, не тереть, без интенсивной нагрузки.",
       ],
       es: [
-        "Revisamos frente, entrecejo y patas de gallo — y otras zonas que hayas pedido.",
+        "Revisamos frente, entrecejo y patas de gallo, además de otras zonas que hayas pedido.",
         "La dosis se planifica zona por zona. Marcas como Botox, Letybo o Xeomin no equivalen unidad por unidad.",
         "Las inyecciones son breves. Te damos reglas simples para las primeras horas: no acostarte, no frotar, sin ejercicio intenso.",
       ],
@@ -581,7 +581,7 @@ const serviceDetails: Record<string, ServiceDetail> = {
   },
   "dermal-fillers": {
     promise: tx(
-      "Fillers are used with restraint — volume and contour where it supports your face, not a one-size template.",
+      "Fillers are used with restraint: volume and contour where it supports your face, not a one-size template.",
       "Филлеры ставим сдержанно: объём и контур там, где это поддерживает лицо, а не по одному шаблону.",
       "Los rellenos se usan con mesura: volumen y contorno donde apoyan tu rostro, no con una plantilla única.",
     ),
@@ -610,30 +610,30 @@ const serviceDetails: Record<string, ServiceDetail> = {
   },
   "lip-filler": {
     promise: tx(
-      "Lips are planned for your face — definition, hydration or volume, without chasing a trend shape that doesn’t suit you.",
-      "Губы планируем под ваше лицо: контур, увлажнение или объём — без формы «как в тренде», если она вам не идёт.",
+      "Lips are planned for your face: definition, hydration or volume, without chasing a trend shape that doesn’t suit you.",
+      "Губы планируем под ваше лицо: контур, увлажнение или объём без формы «как в тренде», если она вам не идёт.",
       "Los labios se planifican para tu rostro: definición, hidratación o volumen, sin una forma de moda que no te sienta.",
     ),
     visit: {
       en: [
         "We look at lip border, volume and how the mouth moves when you speak and smile.",
-        "You choose a look from the listed options — or we recommend a quieter start.",
+        "You choose a look from the listed options, or we recommend a quieter start.",
         "A lip flip, if discussed, is neurotoxin only and adds no filler volume.",
       ],
       ru: [
         "Смотрим кайму, объём и то, как рот двигается в речи и улыбке.",
-        "Выбираете формат из прайса — или начинаем с более спокойного варианта.",
-        "Lip flip, если обсуждаем, — только нейротоксин, без объёма филлера.",
+        "Выбираете формат из прайса или начинаем с более спокойного варианта.",
+        "Lip flip, если обсуждаем, делаем только нейротоксином, без объёма филлера.",
       ],
       es: [
         "Miramos el borde, el volumen y cómo se mueve la boca al hablar y sonreír.",
-        "Eliges un look de la lista — o empezamos con un cambio más discreto.",
+        "Eliges un look de la lista o empezamos con un cambio más discreto.",
         "Un lip flip, si se habla, es solo neurotoxina y no añade volumen de relleno.",
       ],
     },
     aftercare: tx(
       "Swelling is common for a few days. The final shape is judged after it settles, usually within one to two weeks.",
-      "Отёк в первые дни — обычное дело. Итоговую форму смотрим после, обычно в течение одной–двух недель.",
+      "Отёк в первые дни нормален. Итоговую форму смотрим, когда он сойдёт, обычно через одну-две недели.",
       "La hinchazón es habitual unos días. La forma final se valora cuando baja, normalmente en una o dos semanas.",
     ),
   },
@@ -659,7 +659,7 @@ export const treatmentGroups: TreatmentGroup[] = [
     title: tx("Injectables", "Инъекции", "Inyectables"),
     text: tx(
       "Botox and fillers, planned around your features.",
-      "Ботокс и филлеры — под ваши черты, не по шаблону.",
+      "Ботокс и филлеры под ваши черты, а не по шаблону.",
       "Bótox y rellenos, pensados para tus rasgos.",
     ),
     image: "/photos/svc-dermal-fillers.webp",
@@ -671,9 +671,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "skin",
     title: tx("Skin", "Кожа", "Piel"),
     text: tx(
-      "Skin quality and hydration — not a new face shape.",
-      "Качество и увлажнение кожи — без новой формы лица.",
-      "Calidad e hidratación de la piel — sin cambiar el rostro.",
+      "Skin quality and hydration, not a new face shape.",
+      "Качество и увлажнение кожи без новой формы лица.",
+      "Calidad e hidratación de la piel, sin cambiar el rostro.",
     ),
     image: "/photos/svc-skin-boosters.webp",
     focus: "object-[32%_38%]",
@@ -684,9 +684,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "laser",
     title: tx("Laser & skin technology", "Лазер и технологии кожи", "Láser y tecnología de la piel"),
     text: tx(
-      "Tone, redness, acne and texture — when it fits.",
-      "Тон, покраснение, акне и текстура — когда это уместно.",
-      "Tono, rojez, acné y textura — cuando conviene.",
+      "Tone, redness, acne and texture, when it fits.",
+      "Тон, покраснение, акне и текстура, когда это уместно.",
+      "Tono, rojez, acné y textura, cuando conviene.",
     ),
     image: "/photos/svc-aerolase-laser.webp",
     focus: "object-center",
@@ -701,9 +701,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "wellness",
     title: tx("Wellness & body", "Восстановление и тело", "Bienestar y cuerpo"),
     text: tx(
-      "IV recovery and local contour — for the body, not a weight-loss plan.",
-      "IV и локальный контур — для тела, не программа похудения.",
-      "IV y contorno local — para el cuerpo, no un plan para bajar de peso.",
+      "IV recovery and local contour for the body. This is not a weight-loss plan.",
+      "IV и локальный контур для тела. Это не программа похудения.",
+      "IV y contorno local para el cuerpo. No es un plan para bajar de peso.",
     ),
     image: "/photos/wellness-calm.webp",
     focus: "object-[center_35%]",
@@ -795,13 +795,13 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "boosters",
       name: tx("Skin boosters", "Скинбустеры", "Skin boosters"),
-      detail: tx("Listed from, depending on the area.", "В прайсе от… — зависит от зоны.", "Desde el precio publicado, según la zona."),
+      detail: tx("Listed from, depending on the area.", "Цена в прайсе начальная и зависит от зоны.", "Desde el precio publicado, según la zona."),
       price: "$400",
     },
     {
       id: "prp",
       name: tx("PRP & vitamin combinations", "PRP и витаминные сочетания", "PRP y combinaciones de vitaminas"),
-      detail: tx("Listed from.", "В прайсе — от указанной суммы.", "Desde el precio publicado."),
+      detail: tx("Listed from.", "В прайсе от указанной суммы.", "Desde el precio publicado."),
       price: "$400",
     },
   ],
@@ -842,13 +842,13 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
       id: "body-fat",
       name: tx("Fat-dissolving, small area", "Липолитик, небольшая зона", "Lipolítico, zona pequeña"),
       detail: tx("Chin, abdomen or a similar pocket. Not weight loss.", "Подбородок, живот или похожая локальная зона. Это не снижение веса.", "Mentón, abdomen o una zona similar. No es para bajar de peso."),
-      price: "$250–$1,000",
+      price: "$250-$1,000",
     },
     {
       id: "body-neck",
       name: tx("Neck and décolleté", "Шея и декольте", "Cuello y escote"),
       detail: tx("Skin quality, lines and tone.", "Качество кожи, линии и тонус.", "Calidad, líneas y tono."),
-      price: "$350–$800",
+      price: "$350-$800",
     },
   ],
 };
@@ -871,7 +871,7 @@ export const priceGroups: PriceGroup[] = [
     items: [
       {
         name: tx("Aesthetic consultation", "Эстетическая консультация", "Consulta estética"),
-        detail: tx("Assessment, plan and full cost before any treatment.", "Осмотр, план и полная стоимость — до любой процедуры.", "Evaluación, plan y costo completo antes de cualquier tratamiento."),
+        detail: tx("Assessment, plan and full cost before any treatment.", "Осмотр, план и полная стоимость до любой процедуры.", "Evaluación, plan y costo completo antes de cualquier tratamiento."),
         price: "$250",
       },
     ],
@@ -911,17 +911,17 @@ export const priceGroups: PriceGroup[] = [
       {
         name: tx("Skin quality upgrade", "Качество кожи", "Mejora de calidad"),
         detail: tx("Range confirmed for your skin.", "Диапазон подтверждаем под вашу кожу.", "El rango se confirma según tu piel."),
-        price: "$500–$1,800",
+        price: "$500-$1,800",
       },
       {
         name: tx("Full face refresh", "Full face refresh", "Full face refresh"),
         detail: tx("Skin restoration therapy.", "Восстановление качества кожи.", "Terapia de restauración de la piel."),
-        price: "$1,000–$5,000",
+        price: "$1,000-$5,000",
       },
       {
         name: tx("Facial balancing", "Баланс лица", "Equilibrio facial"),
         detail: tx("Neurotoxin, fillers and lips.", "Нейротоксин, филлеры и губы.", "Neurotoxina, rellenos y labios."),
-        price: "$3,000–$10,000",
+        price: "$3,000-$10,000",
       },
     ],
   },
@@ -937,7 +937,7 @@ export const priceGroups: PriceGroup[] = [
       ...servicePriceOptions.body,
       {
         name: tx("Non-surgical BBL · 200 ml", "Безоперационный BBL · 200 мл", "BBL no quirúrgico · 200 ml"),
-        detail: tx("Volume is confirmed in person. 300 ml is $3,600.", "Объём подтверждаем на приёме. 300 мл — $3 600.", "El volumen se confirma en persona. 300 ml cuestan $3,600."),
+        detail: tx("Volume is confirmed in person. 300 ml is $3,600.", "Объём подтверждаем на приёме. 300 мл: $3 600.", "El volumen se confirma en persona. 300 ml cuestan $3,600."),
         price: "$2,800",
       },
     ],
@@ -976,7 +976,7 @@ export const team = [
     name: tx("The visit, in your language", "Визит на вашем языке", "La visita, en tu idioma"),
     text: tx(
       "Scheduling, timing and follow-up. Tell us EN, RU or ES when you request a call, and we'll confirm who can see you.",
-      "Запись, согласование времени и последующее наблюдение. Укажите EN, RU или ES, когда оставляете заявку на звонок — мы подтвердим, кто сможет вас принять.",
+      "Запись, согласование времени и последующее наблюдение. Укажите EN, RU или ES, когда оставляете заявку на звонок, и мы подтвердим, кто сможет вас принять.",
       "Agenda, coordinación de horarios y seguimiento. Indica EN, RU o ES cuando pidas que te llamemos y te confirmaremos quién puede atenderte.",
     ),
     languages: "EN · RU · ES",
@@ -1071,7 +1071,7 @@ export const firstVisitFaq = [
         q: tx("Where are you and when are you open?", "Где вы находитесь и когда принимаете?", "¿Dónde están y cuál es el horario?"),
         a: tx(
           "Monday, Tuesday, Thursday and Saturday from 10 AM, by appointment. Miami time.",
-          "Понедельник, вторник, четверг и суббота — с 10:00, только по записи. Время Майами.",
+          "Понедельник, вторник, четверг и суббота, с 10:00, только по записи. Время Майами.",
           "Lunes, martes, jueves y sábado desde las 10 a. m., solo con cita. Hora de Miami.",
         ),
       },

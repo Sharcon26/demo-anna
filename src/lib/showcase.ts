@@ -98,7 +98,7 @@ export const reviews: { quote: L10n; tag: L10n }[] = [
     tag: tx("Skin boosters", "Скинбустеры", "Skin boosters"),
     quote: tx(
       "I saw one provider for the consult and another for follow-up, and they had clearly spoken. It felt coordinated.",
-      "На консультации был один врач, на контроле — другой, и было видно, что они сверились. Ощущение слаженной команды.",
+      "На консультации был один врач, на контроле другой, и было видно, что они сверились. Ощущение слаженной команды.",
       "Vi a una persona en la consulta y a otra en el control, y claramente se habían coordinado. Se sintió como un equipo.",
     ),
   },

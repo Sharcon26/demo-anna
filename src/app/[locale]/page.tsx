@@ -21,7 +21,6 @@ const editorial = {
   photograph: tx("Portrait in daylight", "Портрет при дневном свете", "Retrato a la luz del día"),
   treatments: tx("Explore our treatments", "Наши процедуры", "Nuestros tratamientos"),
   browse: tx("View all treatments", "Смотреть все процедуры", "Ver todos los tratamientos"),
-  guideJump: tx("Browse by concern", "Найти по запросу", "Explorar por objetivo"),
   guideTitle: tx("Browse by concern", "Процедуры по запросу", "Explora por objetivo"),
   guideGroup: tx("Choose a concern", "Выберите, что вас беспокоит", "Elige un objetivo"),
   guideTreatments: tx("Related treatments", "Процедуры по запросу", "Tratamientos relacionados"),
@@ -39,9 +38,8 @@ const editorial = {
   ),
   focusLink: tx("Explore lip filler", "Подробнее о филлерах губ", "Conoce el relleno de labios"),
   focusPhoto: tx("Close-up of lips in profile.", "Крупный план губ в профиль.", "Primer plano de los labios de perfil."),
-  approach: tx("Our approach", "Наш подход", "Nuestro enfoque"),
-  approachTitle: tx("The right choice", "Верное решение", "La decisión correcta"),
-  approachTitleEnd: tx("can be to wait.", "иногда — подождать.", "puede ser esperar."),
+  approachTitle: tx("The right choice", "Иногда лучше", "La decisión correcta"),
+  approachTitleEnd: tx("can be to wait.", "подождать.", "puede ser esperar."),
   approachBody: tx(
     "If a treatment isn’t right for you, we’ll say so. We may suggest another option, or give you time to decide.",
     "Если процедура вам не подходит, мы так и скажем. Предложим другой вариант или дадим время подумать.",
@@ -133,24 +131,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="wrap day-treatments" id="treatments" aria-labelledby="day-menu-title">
         <div className="day-section-top">
-          <div>
-            <h2 className="display" id="day-menu-title">{editorial.treatments[locale]}</h2>
-            <Link href={href(locale, "/services")} className="day-inline">
-              {editorial.browse[locale]}<ArrowRight aria-hidden="true" size={16} />
-            </Link>
-          </div>
-          {guide.length > 0 ? (
-            <div className="day-treatment-guide">
-              <p>{t.services.findTitle}</p>
-              <a href="#treatment-guide" className="day-inline">
-                {editorial.guideJump[locale]}<ArrowRight aria-hidden="true" size={16} />
-              </a>
-            </div>
-          ) : null}
+          <h2 className="display" id="day-menu-title">{editorial.treatments[locale]}</h2>
+          <Link href={href(locale, "/services")} className="day-inline">
+            {editorial.browse[locale]}<ArrowRight aria-hidden="true" size={16} />
+          </Link>
         </div>
         <div className="day-treatment-grid">
-          {treatmentGroups.map((group, index) => (
-            <article key={group.id} id={`menu-${group.id}`} className={`day-treatment day-treatment--${group.id}`}>
+          {treatmentGroups.map((group) => (
+            <article key={group.id} id={`menu-${group.id}`} className={`day-treatment day-treatment--${group.id}`} data-reveal="">
               <div className="day-treatment-photo">
                 <Image src={group.image} alt={group.alt[locale]} fill sizes="(min-width: 760px) 45vw, 100vw"
                   className={`object-cover ${group.focus}`} />
@@ -158,7 +146,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div className="day-treatment-text">
                 <h3 className="display">
                   <Link href={href(locale, `/services?group=${group.id}`)}>
-                    <span className="day-number" aria-hidden="true">0{index + 1}</span>
                     <span>{group.title[locale]}</span>
                     <ArrowUpRight aria-hidden="true" size={21} />
                   </Link>
@@ -187,7 +174,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Image src="/photos/svc-lip-filler.webp" alt={editorial.focusPhoto[locale]} fill
                 sizes="(min-width: 1450px) 690px, (min-width: 760px) 48vw, 91vw" />
             </div>
-            <div className="day-focus-copy">
+            <div className="day-focus-copy" data-reveal="">
               <p className="day-label">{editorial.focusLabel[locale]}</p>
               <h2 className="display" id="day-focus-title">{editorial.focusTitle[locale]}</h2>
               <p className="day-focus-body">{editorial.focusBody[locale]}</p>
@@ -201,8 +188,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="day-approach" aria-labelledby="day-approach-title">
         <div className="wrap day-approach-grid">
-          <div className="day-approach-copy">
-            <p className="day-label">{editorial.approach[locale]}</p>
+          <div className="day-approach-copy" data-reveal="">
             <h2 className="display" id="day-approach-title">
               {editorial.approachTitle[locale]}{" "}
               <em>{editorial.approachTitleEnd[locale]}</em>
@@ -212,13 +198,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Link href={href(locale, "/team")} className="day-inline">{t.nav.team}<ArrowUpRight aria-hidden="true" size={16} /></Link>
             </div>
           </div>
-          <figure>
-            <div className="day-approach-photo">
-              <Image src="/photos/lounge.webp" alt={t.first.imageAlt} fill
-                sizes="(min-width: 1450px) 415px, (min-width: 680px) 31vw, 80vw" />
-            </div>
-            <figcaption className="day-caption">{t.first.imageCaption}</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -235,11 +214,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <div className="wrap day-visit-spread">
         <section className="day-visit" aria-labelledby="day-visit-title">
-          <div className="day-visit-heading">
-            <p className="day-label">{t.nav.first}</p>
-            <h2 className="display" id="day-visit-title">{editorial.firstTitle[locale]}</h2>
-          </div>
-          <div className="day-visit-text">
+          <h2 className="display" id="day-visit-title" data-reveal="">{editorial.firstTitle[locale]}</h2>
+          <div className="day-visit-text" data-reveal="" data-reveal-delay="1">
             <ol className="day-steps" role="list">
               {t.home.visitSteps.map((step, index) => (
                 <li key={step}>
@@ -250,19 +226,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </ol>
             <Link href={href(locale, "/first-visit")} className="day-inline">{t.home.visitLink}<ArrowUpRight aria-hidden="true" size={16} /></Link>
           </div>
-          <div className="day-visit-fee">
-            <div className="day-visit-fee-heading">
-              <h3 className="day-label">{t.first.feeLabel}</h3>
-              <p className="display day-visit-price">{consultationPrice}</p>
-            </div>
-            <p>{t.first.creditNote}</p>
+          <div className="day-visit-fee" data-reveal="">
+            <h3>{t.first.feeLabel}</h3>
+            <p className="display day-visit-price">{consultationPrice}</p>
+            <p className="day-visit-fee-note">{t.first.creditNote}</p>
             <Link href={href(locale, "/pricing")} className="day-inline">{t.home.prices}<ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
         </section>
 
         <section className="day-faq" aria-labelledby="day-faq-title">
           <div className="day-faq-heading">
-            <h2 className="day-label" id="day-faq-title">{t.home.faq}</h2>
+            <h2 className="display" id="day-faq-title">{t.home.faq}</h2>
             <Link href={href(locale, "/first-visit#visit-faq-title")} className="day-inline">
               {editorial.faqLink[locale]}<ArrowUpRight aria-hidden="true" size={16} />
             </Link>
@@ -280,20 +254,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="day-location" aria-labelledby="day-location-title">
         <div className="day-location-grid">
-          <div className="day-location-copy">
-            <p className="day-label">{t.home.kicker}</p>
+          <div className="day-location-copy" data-reveal="">
             <h2 className="display" id="day-location-title">{editorial.location[locale]}</h2>
             <dl className="day-location-details">
               <div>
-                <dt className="day-label">{editorial.addressLabel[locale]}</dt>
+                <dt>{editorial.addressLabel[locale]}</dt>
                 <dd><address>{clinic.street}<br />{clinic.cityLine}</address></dd>
               </div>
               <div>
-                <dt className="day-label">{editorial.hoursLabel[locale]}</dt>
+                <dt>{editorial.hoursLabel[locale]}</dt>
                 <dd>{clinic.hours[locale]}</dd>
               </div>
               <div>
-                <dt className="day-label">{editorial.phoneLabel[locale]}</dt>
+                <dt>{editorial.phoneLabel[locale]}</dt>
                 <dd><a href={clinic.phoneHref}>{clinic.phone}</a></dd>
               </div>
             </dl>

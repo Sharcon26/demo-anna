@@ -25,7 +25,6 @@ export default async function FindPage({ params }: { params: Promise<{ locale: s
   return (
     <main className="dl-inner dl-find">
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.find.kicker}</p>
         <h1 className="display dl-title">{t.find.title}</h1>
       </header>
       <div className="wrap dl-find-grid">

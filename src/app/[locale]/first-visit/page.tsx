@@ -30,7 +30,6 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
     <main className="dl-inner dl-visit">
       <header className="wrap dl-visit-stage">
         <div className="dl-visit-intro">
-          <p className="eyebrow">{first.kicker}</p>
           <h1 className="display dl-title">{first.title}</h1>
           <p className="dl-copy">{first.lead}</p>
           <div className="dl-actions">
@@ -38,15 +37,17 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
             <a href="#visit-practical" className="dl-link">{first.sheetTitle}</a>
           </div>
         </div>
-        <figure className="dl-media dl-visit-photo">
-          <Image
-            src="/photos/lounge.webp"
-            alt={first.imageAlt}
-            fill
-            priority
-            sizes="(min-width: 800px) 54vw, 100vw"
-          />
-          <figcaption className="day-image-caption">{first.imageCaption}</figcaption>
+        <figure className="dl-figure">
+          <div className="dl-media dl-visit-photo">
+            <Image
+              src="/photos/lounge.webp"
+              alt={first.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 800px) 54vw, 100vw"
+            />
+          </div>
+          <figcaption className="dl-caption">{first.imageCaption}</figcaption>
         </figure>
       </header>
 
@@ -55,7 +56,7 @@ export default async function FirstVisitPage({ params }: { params: Promise<{ loc
         <ol className="dl-steps" role="list">
           {first.journey.map(([title, body], index) => (
             <li key={title}>
-              <span className="dl-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")} /</span>
+              <span className="dl-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="display dl-subheading">{title}</h3>
                 <p className="dl-copy">{body}</p>

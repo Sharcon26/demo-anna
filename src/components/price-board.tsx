@@ -9,21 +9,17 @@ export function PriceBoard({ locale }: { locale: Locale }) {
     <div className="wrap dl-rate-board">
       <nav className="dl-index-nav" aria-label={tx("Price sections", "Разделы цен", "Secciones de precios")[locale]}>
         <ul role="list">
-          {treatmentGroups.map((group, index) => (
+          {treatmentGroups.map((group) => (
             <li key={group.id}>
-              <a href={`#${group.id}`}>
-                <span className="dl-marker" aria-hidden="true">0{index + 1}</span>
-                <span>{group.title[locale]}</span>
-              </a>
+              <a href={`#${group.id}`}>{group.title[locale]}</a>
             </li>
           ))}
         </ul>
       </nav>
 
-      {treatmentGroups.map((group, index) => (
+      {treatmentGroups.map((group) => (
         <section key={group.id} id={group.id} className="dl-rate-group" aria-labelledby={`rate-${group.id}`}>
           <header className="dl-rate-group-intro">
-            <span className="dl-marker" aria-hidden="true">0{index + 1} /</span>
             <h2 id={`rate-${group.id}`} className="display dl-heading">{group.title[locale]}</h2>
             <p className="dl-copy">{group.text[locale]}</p>
           </header>
@@ -71,7 +67,6 @@ export function ConsultationRate({ locale }: { locale: Locale }) {
   return (
     <section className="wrap dl-consult" aria-labelledby="consult-rate-title">
       <div className="dl-consult-leaf">
-        <p className="eyebrow">{t.nav.first}</p>
         <h2 id="consult-rate-title" className="display dl-heading">{service.name[locale]}</h2>
         <p className="dl-rate-value">
           <span className="dl-number">{service.price}</span>
@@ -80,7 +75,8 @@ export function ConsultationRate({ locale }: { locale: Locale }) {
         <p className="dl-copy">{t.first.creditNote}</p>
         <Link href={href(locale, "/services/consultation")} className="dl-link">{t.services.learn}</Link>
       </div>
-      <figure className="dl-media dl-consult-photo">
+      <figure className="dl-figure dl-consult-figure">
+        <div className="dl-media dl-consult-photo">
         <Image
           src="/reception.jpg"
           alt={tx(
@@ -91,7 +87,8 @@ export function ConsultationRate({ locale }: { locale: Locale }) {
           fill
           sizes="(min-width: 752px) 43vw, 100vw"
         />
-        <figcaption className="day-image-caption">{t.contact.photoCaption}</figcaption>
+        </div>
+        <figcaption className="dl-caption">{t.contact.photoCaption}</figcaption>
       </figure>
     </section>
   );

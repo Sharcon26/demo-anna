@@ -44,7 +44,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.contact.kicker} / North Miami</p>
         <div className="dl-masthead-grid">
           <h1 className="display dl-title">{t.contact.title}</h1>
           <div className="dl-masthead-note">
@@ -113,14 +112,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
-          <figcaption className="dl-caption">{t.contact.map}</figcaption>
         </figure>
       </section>
 
       <section id="contact-booking" className="dl-contact-book" aria-labelledby="contact-book-title">
         <div className="wrap dl-contact-book-grid">
           <div>
-            <p className="eyebrow">{t.book.kicker}</p>
             <h2 id="contact-book-title" className="display dl-heading">{t.book.title}</h2>
             <p className="dl-copy">{t.book.lead}</p>
           </div>

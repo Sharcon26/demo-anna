@@ -25,7 +25,6 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   return (
     <main className="dl-inner dl-pricing">
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.pricing.kicker}</p>
         <div className="dl-masthead-grid">
           <h1 className="display dl-title">{t.pricing.title}</h1>
           <div className="dl-masthead-note">
@@ -43,7 +42,6 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <section className="dl-end">
         <div className="wrap dl-end-grid">
           <div>
-            <p className="eyebrow">{t.services.before}</p>
             <h2 className="display dl-heading">{t.services.closeTitle}</h2>
             <p className="dl-copy">{t.services.closeBody}</p>
           </div>

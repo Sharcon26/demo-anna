@@ -61,7 +61,7 @@ const images: Record<string, { src: string; alt: L10n }> = {
     src: "/photos/svc-dermal-fillers.webp",
     alt: tx(
       "Profile portrait used for facial balancing assessment.",
-      "Портрет в профиль — для оценки баланса лица.",
+      "Портрет в профиль для оценки баланса лица.",
       "Retrato de perfil para evaluar el equilibrio facial.",
     ),
   },
@@ -180,7 +180,8 @@ export default async function ServicePage({
           </div>
         </div>
         {image ? (
-          <figure className="dl-media dl-detail-photo">
+          <figure className="dl-figure">
+            <div className="dl-media dl-detail-photo">
             <Image
               src={image.src}
               alt={image.alt[locale]}
@@ -203,8 +204,9 @@ export default async function ServicePage({
                             : "object-center"
               }
             />
+            </div>
             {service.slug === "consultation" && (
-              <figcaption className="day-image-caption">{t.contact.photoCaption}</figcaption>
+              <figcaption className="dl-caption">{t.contact.photoCaption}</figcaption>
             )}
           </figure>
         ) : null}
@@ -303,7 +305,6 @@ export default async function ServicePage({
       <section className="dl-end">
         <div className="wrap dl-end-grid">
           <div>
-            <p className="eyebrow">{t.services.closeKicker}</p>
             <h2 className="display dl-heading">{t.service.closeTitle}</h2>
             <p className="dl-copy">{t.service.closeBody}</p>
             <p className="dl-fine">{t.service.note}</p>

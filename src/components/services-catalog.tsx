@@ -1,11 +1,9 @@
 import { groupServices, treatmentGroups, tx } from "@/lib/content";
-import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
 import Image from "next/image";
 import Link from "next/link";
 
 export function ServicesCatalog({ locale, group }: { locale: Locale; group?: string }) {
-  const t = getCopy(locale);
   const active = treatmentGroups.find((item) => item.id === group) ?? treatmentGroups[0];
   if (!active) return null;
   const rows = groupServices(active.id);
@@ -14,14 +12,13 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
     <div id="catalog" className="wrap dl-catalog">
       <nav className="dl-index-nav" aria-label={tx("Service categories", "Разделы услуг", "Categorías de servicios")[locale]}>
         <ul role="list">
-          {treatmentGroups.map((item, index) => (
+          {treatmentGroups.map((item) => (
             <li key={item.id}>
               <Link
                 href={href(locale, `/services?group=${item.id}#catalog`)}
                 aria-current={active.id === item.id ? "page" : undefined}
               >
-                <span className="dl-marker" aria-hidden="true">0{index + 1}</span>
-                <span>{item.title[locale]}</span>
+                {item.title[locale]}
               </Link>
             </li>
           ))}
@@ -46,7 +43,6 @@ export function ServicesCatalog({ locale, group }: { locale: Locale; group?: str
         </div>
 
         <div className="dl-category-index">
-          <p className="dl-marker">{rows.length} {rows.length === 1 ? t.services.countOne : t.services.count}</p>
           <ol className="dl-treatment-list" role="list">
             {rows.map((service) => (
               <li key={service.slug}>

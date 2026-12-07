@@ -26,7 +26,6 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
   return (
     <main className="dl-inner dl-team">
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.team.kicker}</p>
         <div className="dl-masthead-grid">
           <h1 className="display dl-title">{t.team.title}</h1>
           <div className="dl-masthead-note">
@@ -56,14 +55,11 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
         <div>
           <h2 id="team-roles" className="eyebrow">{t.team.rolesKicker}</h2>
           <ol className="dl-team-roles" role="list">
-            {team.map((role, index) => (
+            {team.map((role) => (
               <li key={role.id}>
-                <span className="dl-marker" aria-hidden="true">0{index + 1}</span>
-                <div>
-                  <p className="dl-fine">{role.role[raw]}</p>
-                  <h3 className="display dl-subheading">{role.name[raw]}</h3>
-                  <p className="dl-copy">{role.text[raw]}</p>
-                </div>
+                <p className="dl-fine">{role.role[raw]}</p>
+                <h3 className="display dl-subheading">{role.name[raw]}</h3>
+                <p className="dl-copy">{role.text[raw]}</p>
               </li>
             ))}
           </ol>

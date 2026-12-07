@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         url: "/brand/og-default.png",
         width: 1200,
         height: 630,
-        alt: "MED YOU SPA — North Miami medical spa",
+        alt: "MED YOU SPA, North Miami medical spa",
       },
     ],
   },

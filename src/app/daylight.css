@@ -60,7 +60,6 @@
   padding-block: 1.6rem 2rem;
   background: var(--paper);
   border-block: 1px solid var(--line);
-  box-shadow: 0 1.25rem 1.5rem -1.6rem #292a2255;
 }
 
 .day-mega-grid {
@@ -141,7 +140,7 @@
 }
 
 .day-footer {
-  --footer-text: .82rem;
+  --footer-text: .875rem;
   --footer-lead: 1.3;
   --footer-gap: .22rem;
   background: var(--linen);
@@ -164,7 +163,7 @@
 }
 
 .day-footer .footer-brand-copy {
-  max-width: 18rem;
+  max-width: 21rem;
 }
 
 .day-footer .footer-meta {
@@ -190,7 +189,11 @@
 
 .day-footer .footer-nav-label {
   margin-bottom: .1rem;
-  font-size: .64rem;
+  font-size: .72rem;
+}
+
+.day-footer .footer-disclaimer {
+  max-width: 78ch;
 }
 
 .day-footer .footer-bottom-inner {
@@ -217,7 +220,6 @@
 
 .day-home {
   --day-space: clamp(3.25rem, 8vw, 8rem);
-  --day-lower-space: clamp(2.4rem, 5vw, 5.25rem);
   --day-cover-paper: #f0e5d7;
   --day-focus-paper: #ead0bf;
   --day-guide-paper: #e5e9df;
@@ -233,37 +235,24 @@
   width: min(91%, 1320px);
 }
 
-.day-label,
-.day-caption,
+.day-label {
+  font-size: .92rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
 .day-number {
   font-size: .72rem;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: .085em;
-  text-transform: uppercase;
+  letter-spacing: .04em;
 }
 
 .day-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: .58rem;
+  padding-top: .6rem;
   color: var(--warm);
-  font-size: .64rem;
-}
-
-.day-image-caption {
-  position: absolute;
-  inset: auto auto .7rem .7rem;
-  max-width: calc(100% - 1.4rem);
-  padding: .36rem .53rem;
-  background: var(--paper);
-  color: var(--warm);
-  font-size: .64rem;
-  font-weight: 600;
-  letter-spacing: .06em;
+  font-size: .8rem;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .day-number {
@@ -276,7 +265,10 @@
   display: grid;
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
-  background: var(--day-cover-paper);
+  background:
+    radial-gradient(95% 125% at 16% -12%, rgb(255 250 240 / .95) 0%, rgb(255 250 240 / 0) 64%),
+    radial-gradient(85% 105% at 102% 112%, rgb(138 94 66 / .17) 0%, rgb(138 94 66 / 0) 62%),
+    var(--day-cover-paper);
 }
 
 .day-home .day-cover {
@@ -287,7 +279,7 @@
   display: grid;
   align-content: center;
   grid-template-areas: "intro intro" "detail photo";
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   gap: clamp(1.6rem, 4vw, 2.8rem) clamp(.65rem, 2.15vw, 2.1rem);
   padding-block: clamp(1.75rem, 4svh, 3.8rem);
 }
@@ -367,33 +359,16 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 }
 
 .day-section-top {
-  display: grid;
-  align-items: end;
-  gap: .8rem clamp(1.15rem, 2.6vw, 2.65rem);
   border-top: 1px solid var(--espresso);
-  padding-block: clamp(.85rem, 2vw, 1.6rem) clamp(1.1rem, 3.5vw, 3.4rem);
+  padding-block: clamp(.85rem, 2vw, 1.6rem) clamp(1.5rem, 4vw, 3.6rem);
 }
 
 .day-section-top h2 + a {
-  margin-top: .45rem;
+  margin-top: .6rem;
 }
 
 .day-section-top .day-inline {
   min-height: 2.75rem;
-}
-
-.day-treatment-guide p {
-  color: var(--warm);
-  line-height: 1.4;
-}
-
-.day-treatment-guide .day-inline {
-  color: var(--action-hover);
-  text-decoration-color: currentColor;
-}
-
-.day-treatment-guide .day-inline:hover {
-  color: var(--accent);
 }
 
 .day-section-top h2 {
@@ -435,15 +410,14 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 }
 
 .day-treatment-text {
-  border-bottom: 1px solid var(--line);
-  padding-block: .8rem 1rem;
+  padding-top: 1rem;
 }
 
 .day-treatment h3 a {
   display: grid;
-  grid-template-columns: 1.65rem 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
-  gap: .3rem;
+  gap: .6rem;
   font-size: clamp(1.65rem, 3vw, 3.15rem);
 }
 
@@ -452,7 +426,7 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 }
 
 .day-treatment-text p {
-  margin: .55rem 0 .45rem;
+  margin: .6rem 0 .55rem;
   color: var(--warm);
   line-height: 1.45;
 }
@@ -460,22 +434,25 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 .day-treatment-text ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem .9rem;
+  gap: .3rem 1.15rem;
 }
 
 .day-treatment-text .day-inline {
-  font-size: .82rem;
+  font-size: .9rem;
 }
 
 .day-focus {
-  background: var(--day-focus-paper);
+  background:
+    radial-gradient(95% 125% at 16% -12%, rgb(255 250 240 / .6) 0%, rgb(255 250 240 / 0) 64%),
+    radial-gradient(85% 105% at 102% 112%, rgb(138 94 66 / .17) 0%, rgb(138 94 66 / 0) 62%),
+    var(--day-focus-paper);
 }
 
 .day-focus-grid {
   display: grid;
   align-items: center;
   gap: clamp(1.25rem, 4.7vw, 4.75rem);
-  padding-block: clamp(1.65rem, 5.2vw, 5rem);
+  padding-block: clamp(2.4rem, 6.4vw, 6.4rem);
 }
 
 .day-focus-photo {
@@ -524,7 +501,7 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   display: grid;
   gap: clamp(1.4rem, 4vw, 4.25rem);
   align-items: start;
-  padding-block: var(--day-lower-space);
+  padding-block: var(--day-space);
 }
 
 .day-guide-sidebar {
@@ -547,9 +524,7 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .2rem .45rem;
-  margin-top: 1.1rem;
-  padding-top: .45rem;
-  border-top: 1px solid var(--day-guide-rule);
+  margin-top: 1.5rem;
 }
 
 .day-guide-choices button {
@@ -593,8 +568,7 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   display: grid;
   align-items: start;
   gap: .3rem clamp(1.15rem, 3vw, 3rem);
-  padding-top: .75rem;
-  border-top: 1px solid var(--day-guide-rule);
+  padding-top: .35rem;
 }
 
 .day-guide-photo {
@@ -650,25 +624,15 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 }
 
 .day-approach-grid {
-  display: grid;
-  align-items: end;
-  gap: 1.5rem clamp(1.5rem, 5vw, 5.5rem);
-  padding-block: var(--day-lower-space);
+  padding-block: var(--day-space);
 }
 
 .day-approach-copy {
   min-width: 0;
-  border-top: 1px solid var(--espresso);
-  padding-block: .75rem clamp(.65rem, 3vw, 2.75rem);
-}
-
-.day-approach-copy > .day-label {
-  color: var(--day-oxblood);
 }
 
 .day-approach h2 {
-  margin-top: clamp(.9rem, 2.2vw, 2rem);
-  font-size: clamp(2.22rem, 6.1vw, 6.25rem);
+  font-size: clamp(2.22rem, 6.8vw, 7rem);
   text-wrap: pretty;
 }
 
@@ -680,94 +644,84 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 .day-approach-note {
   display: grid;
   justify-items: start;
-  gap: .4rem;
-  margin-top: clamp(.85rem, 2.4vw, 1.9rem);
+  gap: .5rem;
+  margin-top: clamp(1.2rem, 2.8vw, 2.4rem);
 }
 
 .day-approach-note > p {
   max-width: 38ch;
 }
 
-.day-approach-grid figure {
-  justify-self: end;
-  width: min(87%, 25rem);
-}
-
-.day-approach-photo {
-  position: relative;
-  aspect-ratio: 1.28;
-  background: var(--sand);
-}
-
-.day-approach-photo img {
-  object-fit: cover;
-  object-position: center 69%;
-}
-
 .day-visit-spread {
-  padding-block: var(--day-lower-space);
+  padding-block: var(--day-space);
 }
 
 .day-visit {
   display: grid;
-  align-items: start;
-  gap: 1.05rem clamp(1.3rem, 3.5vw, 4.4rem);
+  grid-template-areas: "title" "steps" "fee";
+  gap: clamp(1.6rem, 4vw, 3rem) clamp(1.5rem, 6vw, 6.5rem);
   border-top: 1px solid var(--espresso);
-  padding-top: .8rem;
+  padding-top: clamp(1.1rem, 2.6vw, 2.2rem);
 }
 
 .day-visit h2 {
-  margin-top: .45rem;
-  font-size: clamp(2.05rem, 3.65vw, 3.7rem);
-  text-wrap: pretty;
+  grid-area: title;
+  font-size: clamp(2.2rem, 4.6vw, 4.8rem);
+  text-wrap: balance;
 }
 
-.day-steps {
-  margin-bottom: .35rem;
+.day-visit-text {
+  grid-area: steps;
 }
 
 .day-steps li {
   display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  gap: .55rem;
+  grid-template-columns: 2.1rem 1fr;
+  gap: .6rem;
   align-items: baseline;
-  padding-block: .6rem;
-  font-size: clamp(.9rem, 1.3vw, 1.08rem);
+  padding-block: clamp(.85rem, 1.5vw, 1.3rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  letter-spacing: -.03em;
+  line-height: 1.18;
+}
+
+.day-steps li:first-child {
+  padding-top: 0;
 }
 
 .day-steps li + li {
   border-top: 1px solid var(--line);
 }
 
-.day-steps li:last-child {
-  border-bottom: 1px solid var(--line);
+.day-visit-text .day-inline {
+  margin-top: .5rem;
 }
 
 .day-visit-fee {
+  grid-area: fee;
   display: grid;
   justify-items: start;
-  gap: .2rem;
-  padding-top: .7rem;
-  border-top: 1px solid var(--line);
+  align-content: end;
+  gap: .3rem;
 }
 
-.day-visit-fee-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .25rem .75rem;
+.day-visit-fee h3 {
+  color: var(--warm);
+  font-size: .95rem;
+  font-weight: 500;
 }
 
 .day-visit-price {
   color: var(--day-oxblood);
-  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+  font-size: clamp(2.5rem, 4.4vw, 4.2rem);
   font-variant-numeric: lining-nums;
 }
 
-.day-visit-fee > p {
-  max-width: 30ch;
+.day-visit-fee-note {
+  max-width: 34ch;
+  margin-top: .35rem;
   color: var(--warm);
-  font-size: .9rem;
 }
 
 .day-approach-note .day-inline,
@@ -780,10 +734,16 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 
 .day-faq {
   display: grid;
-  gap: .4rem clamp(1.3rem, 3.5vw, 4.4rem);
-  margin-top: clamp(1.15rem, 3vw, 2.7rem);
-  padding-top: .85rem;
-  border-top: 1px solid var(--espresso);
+  gap: 1rem clamp(1.5rem, 6vw, 6.5rem);
+  margin-top: clamp(3.2rem, 7vw, 6.5rem);
+}
+
+.day-faq h2 {
+  font-size: clamp(1.7rem, 2.9vw, 2.9rem);
+}
+
+.day-faq-heading .day-inline {
+  margin-top: .35rem;
 }
 
 .day-faq-heading .day-inline {
@@ -794,20 +754,21 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   border-top: 1px solid var(--line);
 }
 
-.day-faq details:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
 .day-faq summary {
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: .7rem;
-  min-height: 3rem;
-  padding-block: .45rem;
-  font-size: clamp(.93rem, 1.25vw, 1.05rem);
-  font-weight: 550;
+  min-height: 3.6rem;
+  padding-block: .7rem;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  font-weight: 500;
+}
+
+.day-faq details:first-child summary {
+  padding-top: 0;
+  min-height: 2.9rem;
 }
 
 .day-faq summary:hover,
@@ -826,7 +787,8 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 
 .day-faq details > p {
   max-width: 62ch;
-  padding-bottom: .8rem;
+  padding-bottom: 1.1rem;
+  color: var(--warm);
 }
 
 .day-location {
@@ -842,7 +804,7 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 .day-location-copy {
   grid-area: copy;
   align-self: center;
-  padding: clamp(1.75rem, 4vw, 4rem) var(--location-gutter) clamp(1.45rem, 3.2vw, 3.1rem);
+  padding: clamp(2.6rem, 6vw, 6rem) var(--location-gutter);
 }
 
 .day-location figure {
@@ -853,18 +815,19 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 }
 
 .day-location .day-caption {
-  padding: .55rem var(--location-gutter);
+  padding: .6rem var(--location-gutter) .7rem;
   background: var(--day-location-paper);
 }
 
 .day-location h2 {
-  margin-block: .4rem 1.1rem;
+  margin-bottom: clamp(1.3rem, 2.6vw, 2.4rem);
   font-size: clamp(2.05rem, 4.55vw, 4.8rem);
 }
 
 .day-location-details {
   display: grid;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 2.6vw, 2.3rem);
 }
 
 .day-location-details > div {
@@ -872,12 +835,11 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   grid-template-columns: minmax(5.6rem, 26%) 1fr;
   align-items: baseline;
   gap: .6rem;
-  padding-block: .5rem;
-  border-top: 1px solid var(--line);
 }
 
-.day-location-details > div:last-child {
-  border-bottom: 1px solid var(--line);
+.day-location-details dt {
+  color: var(--warm);
+  font-size: .95rem;
 }
 
 .day-location-details address {
@@ -916,10 +878,6 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
 }
 
 @media (min-width: 760px) {
-  .day-section-top {
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 27%);
-  }
-
   .day-cover {
     grid-template-areas: "detail intro photo";
     grid-template-columns: minmax(0, .62fr) minmax(0, 1.24fr) minmax(0, 1.08fr);
@@ -955,15 +913,13 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   }
 
   .day-visit {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
-  }
-
-  .day-visit-fee {
-    grid-column: 2;
+    grid-template-areas: "title steps" "fee steps";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .day-faq {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .day-location-grid {
@@ -996,20 +952,6 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   }
 }
 
-@media (min-width: 680px) {
-  .day-approach-grid {
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  }
-
-  .day-approach-grid figure {
-    width: 100%;
-  }
-
-  .day-approach-photo {
-    aspect-ratio: .97;
-  }
-}
-
 @media (min-width: 580px) {
   .day-guide-results-copy {
     grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
@@ -1032,33 +974,6 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
   .day-guide-photo {
     order: 0;
     aspect-ratio: 2.55;
-  }
-}
-
-@media (min-width: 1024px) {
-  .day-visit-spread {
-    --day-visit-columns: minmax(0, 1.13fr) minmax(0, 1fr) minmax(0, .72fr);
-  }
-
-  .day-visit,
-  .day-faq {
-    grid-template-columns: var(--day-visit-columns);
-  }
-
-  .day-visit-fee {
-    grid-column: auto;
-    padding-top: 0;
-    padding-inline-start: clamp(.85rem, 2vw, 1.6rem);
-    border-top: 0;
-    border-inline-start: 1px solid var(--line);
-  }
-
-  .day-visit-fee-heading {
-    display: grid;
-  }
-
-  .day-faq > div:last-child {
-    grid-column: 2 / -1;
   }
 }
 

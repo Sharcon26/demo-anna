@@ -55,7 +55,6 @@ export default async function PolicyPage({
   return (
     <main className="dl-inner dl-policy">
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.footer.legal}</p>
         <h1 className="display dl-title">{title}</h1>
       </header>
       <div className="wrap dl-policy-grid">

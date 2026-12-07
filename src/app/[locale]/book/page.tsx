@@ -33,7 +33,6 @@ export default async function BookPage({
   return (
     <main className="dl-inner dl-book">
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.book.kicker}</p>
         <h1 className="display dl-title">{t.book.title}</h1>
         <p className="dl-copy">{t.book.lead}</p>
       </header>

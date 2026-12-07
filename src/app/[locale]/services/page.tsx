@@ -40,9 +40,12 @@ export default async function ServicesPage({
   return (
     <main className="dl-inner dl-services">
       <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.services.kicker}</p>
         <div className="dl-masthead-grid">
-          <h1 className="display dl-title">{t.services.hero}</h1>
+          <h1 className="display dl-title dl-title--lines">
+            {t.services.hero.split(/(?<=[.!?])\s+/).map((line) => (
+              <span key={line}>{line} </span>
+            ))}
+          </h1>
           <div className="dl-masthead-note">
             <p className="dl-copy">{catalogLead[raw]}</p>
             <Link href={href(raw, "/pricing")} className="dl-link">{t.nav.pricing}</Link>
@@ -54,7 +57,6 @@ export default async function ServicesPage({
 
       <aside className="wrap dl-finder-note">
         <div>
-          <p className="eyebrow">{t.services.findKicker}</p>
           <h2 className="display dl-subheading">{t.services.findTitle}</h2>
           <p className="dl-copy">{t.services.findBody}</p>
         </div>
@@ -64,7 +66,6 @@ export default async function ServicesPage({
       <section className="dl-end">
         <div className="wrap dl-end-grid">
           <div>
-            <p className="eyebrow">{t.services.closeKicker}</p>
             <h2 className="display dl-heading">{t.services.closeTitle}</h2>
             <p className="dl-copy">{t.services.closeBody}</p>
           </div>
@@ -76,7 +77,7 @@ export default async function ServicesPage({
               </p>
             ) : null}
             <BookButton service="consultation" className="btn">
-              {t.nav.book}
+              {t.service.book}
             </BookButton>
             <Link href={href(raw, "/first-visit")} className="dl-link">
               {t.nav.first}
