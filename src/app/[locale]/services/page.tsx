@@ -7,10 +7,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+const catalogTitle = tx("Treatments", "Процедуры", "Tratamientos");
 const catalogLead = tx(
-  "Explore treatments by category. Open a treatment for the details, or see the published rates together in our price list.",
-  "Выберите категорию и откройте нужную процедуру. Все опубликованные цены собраны в разделе «Цены».",
-  "Explora los tratamientos por categoría. Abre cada tratamiento para ver los detalles o consulta todas las tarifas publicadas en la lista de precios.",
+  "Open a treatment for the details.",
+  "Откройте процедуру, чтобы увидеть детали.",
+  "Abre un tratamiento para ver los detalles.",
 );
 
 export async function generateMetadata({
@@ -20,8 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = getCopy(locale);
-  return pageMeta(locale, "/services", t.services.hero, catalogLead[locale]);
+  return pageMeta(locale, "/services", catalogTitle[locale], catalogLead[locale]);
 }
 
 export default async function ServicesPage({
@@ -38,47 +38,43 @@ export default async function ServicesPage({
   const consult = getService("consultation");
 
   return (
-    <main className="dl-inner dl-services">
-      <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.services.kicker}</p>
-        <div className="dl-masthead-grid">
-          <h1 className="display dl-title">{t.services.hero}</h1>
-          <div className="dl-masthead-note">
-            <p className="dl-copy">{catalogLead[raw]}</p>
-            <Link href={href(raw, "/pricing")} className="dl-link">{t.nav.pricing}</Link>
+    <main className="day-services">
+      <header className="wrap day-services-head">
+        <p className="day-label">{t.services.kicker}</p>
+        <div className="day-services-intro">
+          <h1 className="display">{catalogTitle[raw]}</h1>
+          <div className="day-services-lead">
+            <p>{catalogLead[raw]}</p>
+            <Link href={href(raw, "/pricing")} className="day-inline">
+              {t.nav.pricing}
+            </Link>
           </div>
         </div>
       </header>
 
       <ServicesCatalog locale={raw} group={group} />
 
-      <aside className="wrap dl-finder-note">
-        <div>
-          <p className="eyebrow">{t.services.findKicker}</p>
-          <h2 className="display dl-subheading">{t.services.findTitle}</h2>
-          <p className="dl-copy">{t.services.findBody}</p>
-        </div>
-        <Link href={href(raw, "/find")} className="dl-link">{t.services.findCta}</Link>
-      </aside>
-
-      <section className="dl-end">
-        <div className="wrap dl-end-grid">
+      <section className="day-services-close">
+        <div className="wrap day-services-close-grid">
           <div>
-            <p className="eyebrow">{t.services.closeKicker}</p>
-            <h2 className="display dl-heading">{t.services.closeTitle}</h2>
-            <p className="dl-copy">{t.services.closeBody}</p>
+            <p className="day-label">{t.services.closeKicker}</p>
+            <h2 className="display">{t.services.closeTitle}</h2>
+            <p>{t.services.closeBody}</p>
           </div>
-          <div className="dl-actions">
+          <div className="day-services-close-actions">
             {consult ? (
-              <p className="dl-rate-value">
-                <span className="dl-number">{consult.price}</span>
+              <p className="day-services-fee">
+                <span>{consult.price}</span>
                 <small>{consult.unit[raw]}</small>
               </p>
             ) : null}
-            <BookButton service="consultation" className="btn">
+            <BookButton service="consultation" className="day-services-book">
               {t.nav.book}
             </BookButton>
-            <Link href={href(raw, "/first-visit")} className="dl-link">
+            <Link href={href(raw, "/find")} className="day-inline">
+              {t.services.findCta}
+            </Link>
+            <Link href={href(raw, "/first-visit")} className="day-inline">
               {t.nav.first}
             </Link>
           </div>

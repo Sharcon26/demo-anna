@@ -25,8 +25,18 @@ export const metadata: Metadata = {
     template: "%s · MED YOU SPA",
   },
   description:
-    "Medical spa in North Miami for Botox, fillers, skin and laser. Listed prices, consultation-first care.",
+    "Aesthetic medicine on Biscayne Boulevard. The first visit is a consultation. The plan and the price come before treatment.",
   applicationName: "MED YOU SPA",
+  icons: {
+    icon: [
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/brand/favicon-32.png",
+  },
   keywords: [
     "MED YOU SPA",
     "Miami med spa",
@@ -38,23 +48,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "MED YOU SPA",
-    title: "MED YOU SPA · Botox, Fillers & Laser in Miami",
+    title: "MED YOU SPA · North Miami",
     description:
-      "Medical spa in North Miami for Botox, fillers, skin and laser. Listed prices, consultation-first care.",
+      "Aesthetic medicine on Biscayne Boulevard. The first visit is a consultation. The plan and the price come before treatment.",
     images: [
       {
         url: "/brand/og-default.png",
         width: 1200,
         height: 630,
-        alt: "MED YOU SPA — North Miami medical spa",
+        alt: "MED YOU SPA — North Miami",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MED YOU SPA · Botox, Fillers & Laser in Miami",
+    title: "MED YOU SPA · North Miami",
     description:
-      "Medical spa in North Miami for Botox, fillers, skin and laser. Listed prices, consultation-first care.",
+      "Aesthetic medicine on Biscayne Boulevard. The first visit is a consultation. The plan and the price come before treatment.",
     images: ["/brand/og-default.png"],
   },
   robots: {

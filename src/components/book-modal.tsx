@@ -7,7 +7,7 @@ import { getCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/locale";
 import { X } from "lucide-react";
 import Image from "next/image";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 type BookApi = {
   open: (service?: string) => void;
@@ -21,7 +21,7 @@ export function useBook() {
   return value;
 }
 
-export function BookProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+export function BookProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = getCopy(locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const [ticket, setTicket] = useState<{ id: number; service: string } | null>(null);
@@ -36,8 +36,45 @@ export function BookProvider({ locale, children }: { locale: Locale; children: R
 
   useEffect(() => {
     const node = dialog.current;
-    if (!ticket || !node || node.open) return;
-    node.showModal();
+    if (!ticket || !node) return;
+    if (!node.open) node.showModal();
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const root = document.documentElement;
+    const previous = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      rootOverflow: root.style.overflow,
+    };
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
+
+    const unlock = () => {
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.left = previous.left;
+      body.style.right = previous.right;
+      body.style.width = previous.width;
+      body.style.overflow = previous.overflow;
+      root.style.overflow = previous.rootOverflow;
+      window.scrollTo(0, scrollY);
+    };
+
+    node.addEventListener("close", unlock);
+    return () => {
+      node.removeEventListener("close", unlock);
+      if (body.style.position === "fixed") unlock();
+    };
   }, [ticket]);
 
   return (
@@ -80,7 +117,6 @@ export function BookProvider({ locale, children }: { locale: Locale; children: R
             <h2 id="book-title" className="display book-title">
               {t.book.title}
             </h2>
-            <p className="book-lead">{t.book.lead}</p>
 
             <div className="book-form-wrap">
               {ticket ? (
@@ -88,13 +124,12 @@ export function BookProvider({ locale, children }: { locale: Locale; children: R
               ) : null}
             </div>
 
-            <p className="book-call">
-              {t.book.call}{" "}
-              <a href={clinic.phoneHref}>{clinic.phone}</a>
-            </p>
-            <button type="button" className="book-dismiss" onClick={close}>
-              {t.book.dismiss}
-            </button>
+            <div className="book-foot">
+              <p className="book-call">
+                {t.book.call}{" "}
+                <a href={clinic.phoneHref}>{clinic.phone}</a>
+              </p>
+            </div>
           </div>
         </div>
       </dialog>
@@ -107,17 +142,19 @@ export function BookButton({
   className,
   children,
   onOpen,
+  ...props
 }: {
   service?: string;
   className?: string;
-  children: React.ReactNode;
+  children: ReactNode;
   onOpen?: () => void;
-}) {
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "onClick" | "children" | "className">) {
   const book = useBook();
   return (
     <button
       type="button"
       className={className}
+      {...props}
       onClick={() => {
         onOpen?.();
         book.open(service);

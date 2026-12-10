@@ -40,7 +40,7 @@ export const copy = {
       poweredBy: "Powered by",
     },
     home: {
-      kicker: "North Miami",
+      kicker: "MED YOU SPA",
       kickerPlace: "MED YOU",
       kickerCity: "SPA",
       kickerRegion: "",
@@ -60,20 +60,20 @@ export const copy = {
       houseKicker: "The clinic",
       houseTitle: "A calm room for careful work.",
       houseBody:
-        "The space is quiet on purpose — so the visit can stay focused on assessment, options and cost.",
+        "A private clinic in North Miami. The plan starts from your features, and the team carries it through.",
       houseCaption: "Reception · North Miami",
       approachTitle: "How we work",
       approach: [
-        ["Assessment first", "We look at skin, anatomy and medical history before recommending anything."],
-        ["Keep your face yours", "The aim is a rested look that still moves and still looks like you."],
-        ["A team around the visit", "More than one clinician may be involved. Follow-up is part of the plan."],
+        ["Your features", "The plan starts from your face, not from a trend."],
+        ["Still you", "A rested face that moves, and still looks like you."],
+        ["A shared plan", "More than one clinician may be involved. Follow-up stays with the team."],
       ],
       visitTitle: "Your first visit is a consultation.",
       visitNote: "You don't have to treat the same day.",
       visitLink: "How a first visit works",
       quote: "Clear recommendations. Named cost.",
       quoteBody:
-        "You'll leave knowing what we recommend, what it would cost, and whether waiting is the better option.",
+        "Tell us what you want to change. We look, walk through the options, and name the cost before anything begins.",
       where: "Where we are",
       whereBody: "12550 Biscayne Blvd, North Miami, FL 33181. Monday, Tuesday, Thursday and Saturday, from 10 AM. Opens December 6, 2026.",
       map: "Open the map",
@@ -89,9 +89,9 @@ export const copy = {
         "A dedicated team bringing together medical expertise, an eye for aesthetics, and a thoughtful approach to every individual. From your first consultation to ongoing care, your experience is built around you.",
       visitHomeTitle: "Your first visit, without pressure.",
       visitSteps: [
-        "Tell us what brings you in.",
-        "Meet with your provider.",
-        "Leave with a plan and a price.",
+        "What brings you in.",
+        "Meet your provider.",
+        "A plan and a price.",
       ],
       placeKicker: "North Miami",
       placeTitle: "Come see us on Biscayne.",
@@ -217,7 +217,7 @@ export const copy = {
     },
     book: {
       kicker: "Booking",
-      badge: "Consultation · North Miami",
+      badge: "Consultation",
       title: "Book your visit.",
       lead: "Try the consultation form here, or call the clinic to arrange a visit.",
       call: "Call the clinic",
@@ -248,6 +248,7 @@ export const copy = {
       q3: "What matters most for this visit?",
       next: "Continue",
       back: "Back",
+      again: "Start again",
       result: "Often considered",
       resultNote: "A provider still has to confirm yes, no, or not yet.",
       stages: [
@@ -327,7 +328,7 @@ export const copy = {
       poweredBy: "Powered by",
     },
     home: {
-      kicker: "Норт-Майами",
+      kicker: "MED YOU SPA",
       kickerPlace: "MED YOU",
       kickerCity: "SPA",
       kickerRegion: "",
@@ -347,20 +348,20 @@ export const copy = {
       houseKicker: "Клиника",
       houseTitle: "Спокойное место для внимательной работы.",
       houseBody:
-        "Здесь намеренно тихо: чтобы на приёме оставалось место для осмотра, разговора о вариантах и честной стоимости.",
+        "Частная клиника в Норт-Майами. План начинают с ваших черт, а дальше его ведёт команда.",
       houseCaption: "Ресепшен · Норт-Майами",
       approachTitle: "Как мы работаем",
       approach: [
-        ["Сначала осмотр", "Прежде чем что-то рекомендовать, смотрим кожу, анатомию и историю здоровья."],
-        ["Сохранить вашу естественность", "Наша задача — чтобы вы выглядели отдохнувшими, но оставались собой: с привычной мимикой и своими чертами."],
-        ["Команда рядом", "В визите может участвовать не один специалист. Наблюдение после процедуры — часть плана, а не формальность."],
+        ["Ваши черты", "План начинается с вашего лица, а не с моды."],
+        ["Вы остаётесь собой", "Отдохнувшее лицо, которое двигается и всё ещё похоже на вас."],
+        ["Общий план", "В визите может быть не один врач. Наблюдение остаётся за командой."],
       ],
       visitTitle: "Первый визит — это консультация.",
       visitNote: "В тот же день лечиться не обязательно.",
       visitLink: "Как проходит первый визит",
       quote: "Понятная рекомендация и названная цена.",
       quoteBody:
-        "Вы уходите, понимая, что мы предлагаем, сколько это будет стоить и не лучше ли пока подождать.",
+        "Расскажите, что хотите изменить. Мы смотрим, разбираем варианты и называем стоимость до начала процедуры.",
       where: "Где мы находимся",
       whereBody: "12550 Biscayne Blvd, North Miami, FL 33181. Понедельник, вторник, четверг и суббота — с 10:00. Открытие 6 декабря 2026.",
       map: "Открыть карту",
@@ -376,9 +377,9 @@ export const copy = {
         "Команда, в которой сочетаются медицинская экспертиза, чувство эстетики и внимательное отношение к каждому. От первой консультации до дальнейшего наблюдения всё строится вокруг вас.",
       visitHomeTitle: "Первый визит без давления.",
       visitSteps: [
-        "Расскажите, с чем пришли.",
-        "Поговорите с врачом.",
-        "Уйдите с планом и понятной ценой.",
+        "С чем вы пришли.",
+        "Встреча с врачом.",
+        "План и ясная цена.",
       ],
       placeKicker: "Норт-Майами",
       placeTitle: "Мы на Biscayne Boulevard.",
@@ -504,7 +505,7 @@ export const copy = {
     },
     book: {
       kicker: "Запись",
-      badge: "Консультация · Норт-Майами",
+      badge: "Консультация",
       title: "Запишитесь на визит.",
       lead: "Здесь можно попробовать форму. Чтобы записаться на приём, позвоните в клинику.",
       call: "Позвонить в клинику",
@@ -535,6 +536,7 @@ export const copy = {
       q3: "Что для вас важнее всего на этом визите?",
       next: "Далее",
       back: "Назад",
+      again: "Заново",
       result: "Часто рассматривают",
       resultNote: "Окончательное решение — за врачом: да, нет или пока рано.",
       stages: [
@@ -614,7 +616,7 @@ export const copy = {
       poweredBy: "Powered by",
     },
     home: {
-      kicker: "North Miami",
+      kicker: "MED YOU SPA",
       kickerPlace: "MED YOU",
       kickerCity: "SPA",
       kickerRegion: "",
@@ -634,20 +636,20 @@ export const copy = {
       houseKicker: "La clínica",
       houseTitle: "Un espacio tranquilo para trabajar con cuidado.",
       houseBody:
-        "El ambiente es calmado a propósito: así la visita puede centrarse en la evaluación, las opciones y el costo real.",
+        "Una clínica privada en North Miami. El plan empieza por tus rasgos, y el equipo lo sigue.",
       houseCaption: "Recepción · North Miami",
       approachTitle: "Cómo trabajamos",
       approach: [
-        ["Primero evaluamos", "Revisamos la piel, la anatomía y el historial médico antes de recomendar nada."],
-        ["Que sigas viéndote tú", "Buscamos un aspecto descansado, con movimiento natural y sin perder tu expresión."],
-        ["Un equipo en cada visita", "Puede participar más de un profesional. El seguimiento forma parte del plan."],
+        ["Tus rasgos", "El plan empieza por tu rostro, no por una tendencia."],
+        ["Sigues siendo tú", "Un rostro descansado, con movimiento, que sigue pareciendo el tuyo."],
+        ["Un plan compartido", "Puede participar más de un profesional. El seguimiento se queda con el equipo."],
       ],
       visitTitle: "La primera visita es una consulta.",
       visitNote: "No es obligatorio tratarte el mismo día.",
       visitLink: "Cómo es la primera visita",
       quote: "Recomendación clara y precio dicho en voz alta.",
       quoteBody:
-        "Sales sabiendo qué proponemos, cuánto costaría y si conviene esperar.",
+        "Cuéntanos qué quieres cambiar. Miramos, revisamos las opciones y decimos el costo antes de empezar.",
       where: "Dónde estamos",
       whereBody: "12550 Biscayne Blvd, North Miami, FL 33181. Lunes, martes, jueves y sábado, a partir de las 10 a. m. Apertura el 6 de diciembre de 2026.",
       map: "Abrir el mapa",
@@ -663,9 +665,9 @@ export const copy = {
         "Un equipo que une experiencia médica, sensibilidad estética y una atención cuidadosa a cada persona. Desde la primera consulta hasta el seguimiento, la experiencia se construye en torno a ti.",
       visitHomeTitle: "Tu primera visita, sin presión.",
       visitSteps: [
-        "Cuéntanos qué te trae.",
-        "Reúnete con tu especialista.",
-        "Sal con un plan y un precio claro.",
+        "Qué te trae hoy.",
+        "Con tu especialista.",
+        "Un plan y un precio.",
       ],
       placeKicker: "North Miami",
       placeTitle: "Estamos en Biscayne Boulevard.",
@@ -791,7 +793,7 @@ export const copy = {
     },
     book: {
       kicker: "Reserva",
-      badge: "Consulta · North Miami",
+      badge: "Consulta",
       title: "Agenda tu visita.",
       lead: "Prueba el formulario de consulta aquí o llama a la clínica para agendar una visita.",
       call: "Llama a la clínica",
@@ -822,6 +824,7 @@ export const copy = {
       q3: "¿Qué es lo más importante en esta visita?",
       next: "Continuar",
       back: "Atrás",
+      again: "Empezar de nuevo",
       result: "Suele considerarse",
       resultNote: "Un profesional aún debe confirmar: sí, no, o todavía no.",
       stages: [
@@ -878,21 +881,21 @@ export function getCopy(locale: Locale): Copy {
 export const metaCopy: Record<Locale, { title: string; description: string; ogTitle: string }> = {
   en: {
     title: "MED YOU SPA",
-    ogTitle: "MED YOU SPA · Botox, Fillers & Laser in Miami",
+    ogTitle: "MED YOU SPA · North Miami",
     description:
-      "Medical spa in North Miami for Botox, fillers, skin and laser. Listed prices, consultation-first care.",
+      "Aesthetic medicine on Biscayne Boulevard. The first visit is a consultation. The plan and the price come before treatment.",
   },
   ru: {
     title: "MED YOU SPA",
-    ogTitle: "MED YOU SPA · Ботокс, филлеры и лазер в Майами",
+    ogTitle: "MED YOU SPA · Норт-Майами",
     description:
-      "Медицинский спа в Норт-Майами: ботокс, филлеры, уход за кожей и лазер. Открытые цены, сначала консультация.",
+      "Эстетическая медицина на Бискейн-бульваре. Первый визит — консультация. План и цену называем до процедуры.",
   },
   es: {
     title: "MED YOU SPA",
-    ogTitle: "MED YOU SPA · Bótox, rellenos y láser en Miami",
+    ogTitle: "MED YOU SPA · North Miami",
     description:
-      "Medical spa en North Miami para bótox, rellenos, cuidado de la piel y láser. Precios publicados; primero la consulta.",
+      "Medicina estética en Biscayne Boulevard. La primera visita es una consulta. El plan y el precio, antes del tratamiento.",
   },
 };
 

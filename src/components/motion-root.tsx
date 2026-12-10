@@ -42,11 +42,30 @@ function setupReveals(root: ParentNode) {
         observer.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
   );
 
   scroll.forEach((node) => observer.observe(node));
-  return () => observer.disconnect();
+
+  // Client islands can mount after the first pass; pick up late reveal nodes.
+  const seen = new WeakSet<Element>(scroll);
+  const late = new MutationObserver(() => {
+    root.querySelectorAll("[data-reveal]:not(.is-in)").forEach((node) => {
+      if (seen.has(node)) return;
+      seen.add(node);
+      if (node.hasAttribute("data-reveal-eager")) {
+        node.classList.add("is-in");
+        return;
+      }
+      observer.observe(node);
+    });
+  });
+  late.observe(root instanceof Element ? root : document.body, { childList: true, subtree: true });
+
+  return () => {
+    observer.disconnect();
+    late.disconnect();
+  };
 }
 
 function setupParallax(root: ParentNode) {
@@ -89,7 +108,7 @@ export function MotionRoot() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const root = document.getElementById("content") ?? document.body;
+    const root = document.body;
     const stopReveal = setupReveals(root);
     const stopParallax = setupParallax(root);
     return () => {

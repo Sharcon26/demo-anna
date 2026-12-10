@@ -5,7 +5,7 @@ import { concerns, services, type ConcernId } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 export function Finder({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
@@ -16,16 +16,37 @@ export function Finder({ locale }: { locale: Locale }) {
 
   const questions = [t.find.q1, t.find.q2, t.find.q3];
   const matches = concern ? services.filter((service) => service.concerns.includes(concern)).slice(0, 4) : [];
+  const panel = useRef<HTMLDivElement>(null);
+  const [panelMin, setPanelMin] = useState<number>();
+
+  useLayoutEffect(() => {
+    const node = panel.current;
+    if (!node) return;
+
+    const sync = () => {
+      if (step !== 0) return;
+      const inner = node.firstElementChild;
+      const height = inner instanceof HTMLElement ? inner.getBoundingClientRect().height : node.getBoundingClientRect().height;
+      setPanelMin(Math.ceil(height));
+    };
+
+    sync();
+    window.addEventListener("resize", sync);
+    document.fonts?.ready.then(sync).catch(() => undefined);
+    return () => window.removeEventListener("resize", sync);
+  }, [step, locale]);
 
   return (
-    <div>
+    <div className="day-find-panel" ref={panel} style={panelMin ? { minHeight: panelMin } : undefined}>
       {step < 3 ? (
         <div>
-          <p className="eyebrow">
-            {t.find.step} {step + 1} {t.find.of} 3
+          <p className="day-find-step">
+            <span>{String(step + 1).padStart(2, "0")}</span>
+            <span aria-hidden="true">/</span>
+            <span>03</span>
           </p>
-          <h2 className="display mt-4 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]">{questions[step]}</h2>
-          <div className="mt-10">
+          <h2 className="display day-find-question">{questions[step]}</h2>
+          <div className="day-find-choices">
             {step === 0
               ? concerns.map((item) => (
                   <Choice
@@ -50,8 +71,8 @@ export function Finder({ locale }: { locale: Locale }) {
                       setStep(2);
                     }}
                   >
-                    <span className="block">{title}</span>
-                    <span className="mt-1 block font-sans text-sm tracking-normal text-warm">{body}</span>
+                    <span className="day-find-choice-title">{title}</span>
+                    <span className="day-find-choice-body">{body}</span>
                   </Choice>
                 ))
               : null}
@@ -65,36 +86,45 @@ export function Finder({ locale }: { locale: Locale }) {
                       setStep(3);
                     }}
                   >
-                    <span className="block">{title}</span>
-                    <span className="mt-1 block font-sans text-sm tracking-normal text-warm">{body}</span>
+                    <span className="day-find-choice-title">{title}</span>
+                    <span className="day-find-choice-body">{body}</span>
                   </Choice>
                 ))
               : null}
           </div>
           {step > 0 ? (
-            <button type="button" className="link-quiet mt-8" onClick={() => setStep((value) => value - 1)}>
+            <button type="button" className="day-inline day-find-back" onClick={() => setStep((value) => value - 1)}>
               {t.find.back}
             </button>
           ) : null}
         </div>
       ) : (
         <div>
-          <p className="eyebrow">{t.find.result}</p>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-warm">{t.find.resultNote}</p>
-          <div className="mt-8">
+          <p className="day-find-step">{t.find.result}</p>
+          <p className="day-find-note">{t.find.resultNote}</p>
+          <div className="day-find-results">
             {matches.map((service) => (
-              <Link key={service.slug} href={href(locale, `/services/${service.slug}`)} className="index-row">
-                <span className="display text-3xl">{service.name[locale]}</span>
-                <span className="price text-3xl">{service.price}</span>
+              <Link key={service.slug} href={href(locale, `/services/${service.slug}`)} className="day-find-result">
+                <span>{service.name[locale]}</span>
+                <span className="price">{service.price}</span>
               </Link>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
-            <BookButton service={matches[0]?.slug} className="btn">
+          <div className="day-find-actions">
+            <BookButton service={matches[0]?.slug} className="btn day-find-book">
               {t.nav.book}
             </BookButton>
-            <button type="button" className="link-quiet" onClick={() => setStep(0)}>
-              {t.find.back}
+            <button
+              type="button"
+              className="day-inline day-find-back"
+              onClick={() => {
+                setConcern(null);
+                setStage(null);
+                setGuard(null);
+                setStep(0);
+              }}
+            >
+              {t.find.again}
             </button>
           </div>
         </div>
@@ -113,7 +143,7 @@ function Choice({
   selected: boolean;
 }) {
   return (
-    <button type="button" onClick={onClick} className={`choice ${selected ? "is-on" : ""}`}>
+    <button type="button" onClick={onClick} className={`day-find-choice${selected ? " is-on" : ""}`}>
       {children}
     </button>
   );

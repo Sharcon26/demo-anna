@@ -44,7 +44,7 @@ export function BookForm({
         setPreviewed(true);
       }}
     >
-      <p className={modal ? "book-note" : "text-sm leading-5 text-warm"}>{t.book.note}</p>
+      {modal ? null : <p className="text-sm leading-5 text-warm">{t.book.note}</p>}
       <label className={modal ? "book-label" : "grid gap-2 text-sm text-warm"}>
         <span>
           {t.book.name}
@@ -120,10 +120,12 @@ export function BookForm({
         <input name="company" tabIndex={-1} autoComplete="off" />
       </label>
 
-      <label className={modal ? "book-consent" : "flex items-start gap-3 text-sm leading-6"}>
-        <input required type="checkbox" name="consent" />
-        <span>{t.book.consent}</span>
-      </label>
+      {modal ? null : (
+        <label className="flex items-start gap-3 text-sm leading-6">
+          <input required type="checkbox" name="consent" />
+          <span>{t.book.consent}</span>
+        </label>
+      )}
 
       <button type="submit" className={modal ? "book-submit" : "btn w-fit"}>
         {t.book.send}

@@ -23,20 +23,20 @@ export default async function FindPage({ params }: { params: Promise<{ locale: s
   const t = getCopy(raw);
 
   return (
-    <main className="dl-inner dl-find">
-      <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.find.kicker}</p>
-        <h1 className="display dl-title">{t.find.title}</h1>
+    <main className="day-find">
+      <header className="wrap day-find-head">
+        <p className="day-label">{t.find.kicker}</p>
+        <h1 className="display">{t.find.title}</h1>
       </header>
-      <div className="wrap dl-find-grid">
+      <div className="wrap day-find-grid">
         <Finder locale={raw} />
-        <figure className="dl-media dl-find-photo">
+        <figure className="day-find-photo">
           <Image
             src="/photos/svc-dermal-fillers.webp"
             alt={tx("Profile portrait of a face.", "Портрет лица в профиль.", "Retrato de un rostro de perfil.")[raw]}
             fill
-            sizes="(min-width: 800px) 30vw, 100vw"
-            className="object-[center_28%]"
+            sizes="(min-width: 1100px) 336px, (min-width: 760px) 280px, 100vw"
+            className="object-cover object-[center_28%]"
           />
         </figure>
       </div>

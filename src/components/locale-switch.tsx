@@ -67,20 +67,24 @@ export function LocaleSwitch({
   if (variant === "sheet") {
     return (
       <div className="locale-sheet" role="group" aria-label={label}>
-        {options.map((item) => {
-          const selected = item.locale === current;
-          return (
-            <Link
-              key={item.locale}
-              href={`${switchLocale(pathname, item.locale)}${query}`}
-              hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
-              aria-current={selected ? "true" : undefined}
-              className={`locale-sheet-link${selected ? " is-current" : ""}`}
-            >
-              {item.short}
-            </Link>
-          );
-        })}
+        <p className="nav-sheet-lang-label">{label}</p>
+        <div className="locale-sheet-options">
+          {options.map((item) => {
+            const selected = item.locale === current;
+            return (
+              <Link
+                key={item.locale}
+                href={`${switchLocale(pathname, item.locale)}${query}`}
+                hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
+                aria-current={selected ? "true" : undefined}
+                className={`locale-sheet-link${selected ? " is-current" : ""}`}
+              >
+                <span className="locale-sheet-code">{item.short}</span>
+                <span className="locale-sheet-name">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     );
   }

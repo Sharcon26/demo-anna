@@ -1,5 +1,6 @@
 "use client";
 
+import { Amp } from "@/components/amp";
 import { BookButton } from "@/components/book-modal";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { Logo } from "@/components/logo";
@@ -20,10 +21,13 @@ export function Header({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [seenPath, setSeenPath] = useState(pathname);
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const home = pathname === href(locale);
   const header = useRef<HTMLElement>(null);
   const nav = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const sheetId = useId();
 
@@ -41,6 +45,20 @@ export function Header({ locale }: { locale: Locale }) {
   ] as const;
 
   useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!open && !menu) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -54,7 +72,7 @@ export function Header({ locale }: { locale: Locale }) {
     };
     const onPointer = (event: PointerEvent) => {
       if (menu && !nav.current?.contains(event.target as Node)) setMenu(false);
-      if (open && !header.current?.contains(event.target as Node)) setOpen(false);
+      if (open && !header.current?.contains(event.target as Node) && !sheet.current?.contains(event.target as Node)) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -65,8 +83,10 @@ export function Header({ locale }: { locale: Locale }) {
   }, [open, menu]);
 
   return (
-    <header ref={header} className="site-header day-header" onBlur={(event) => {
-      if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    <>
+    <header ref={header} className={`site-header day-header${home ? " day-header--home" : ""}${scrolled || open || menu ? " is-scrolled" : ""}`} onBlur={(event) => {
+      const next = event.relatedTarget;
+      if (open && !event.currentTarget.contains(next as Node) && !sheet.current?.contains(next as Node)) setOpen(false);
     }}>
       <a href="#content" className="skip">{t.nav.skip}</a>
       <div className="wrap day-header-inner">
@@ -94,7 +114,7 @@ export function Header({ locale }: { locale: Locale }) {
                   {treatmentGroups.map((group) => (
                     <div key={group.id}>
                       <Link className="day-mega-heading" href={href(locale, `/services?group=${group.id}`)} onClick={() => setMenu(false)}>
-                        {group.title[locale]}<ArrowUpRight aria-hidden="true" size={14} />
+                        <Amp>{group.title[locale]}</Amp><ArrowUpRight aria-hidden="true" size={14} />
                       </Link>
                       <ul>
                         {group.slugs.map((slug) => {
@@ -127,6 +147,7 @@ export function Header({ locale }: { locale: Locale }) {
           <BookButton className="btn day-book">
             <span className="day-book-full">{t.nav.book}</span>
             <span className="day-book-short">{t.nav.bookShort}</span>
+            <ArrowUpRight className="day-book-arrow" aria-hidden="true" size={12} />
           </BookButton>
         </div>
         <div className="day-header-mobile">
@@ -143,21 +164,31 @@ export function Header({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
-      <div className="day-nav-sheet" id={sheetId} hidden={!open}>
+    </header>
+    <div ref={sheet} className={`day-nav-sheet${open ? " is-open" : ""}`} id={sheetId} aria-hidden={!open} inert={!open}>
         <nav className="wrap day-nav-sheet-inner" aria-label={t.nav.menu}>
-          <Link className="display" href={href(locale, "/services")} onClick={() => setOpen(false)}>{treatments[locale]}</Link>
-          <ul className="day-sheet-groups">
+          <Link className="display day-sheet-link" style={{ "--i": 0 }} href={href(locale, "/services")} onClick={() => setOpen(false)}>{treatments[locale]}</Link>
+          <ul className="day-sheet-groups day-sheet-link" style={{ "--i": 1 }}>
             {treatmentGroups.map((group) => (
               <li key={group.id}>
                 <Link href={href(locale, `/services?group=${group.id}`)} onClick={() => setOpen(false)}>{group.title[locale]}</Link>
               </li>
             ))}
           </ul>
-          {links.map(([label, path]) => (
-            <Link key={path} href={href(locale, path)} className="display" onClick={() => setOpen(false)}>{label}</Link>
-          ))}
+          {links.map(([label, path], index) => {
+            const target = href(locale, path);
+            const currentPage = pathname === target || pathname.startsWith(`${target}/`);
+            return (
+              <Link key={path} href={target} className="display day-sheet-link" style={{ "--i": index + 2 }} aria-current={currentPage ? "page" : undefined} onClick={() => setOpen(false)}>
+                {label}
+              </Link>
+            );
+          })}
+          <div className="day-sheet-foot day-sheet-link" style={{ "--i": links.length + 2 }}>
+            <LocaleSwitch label={t.nav.language} variant="sheet" />
+          </div>
         </nav>
-      </div>
-    </header>
+    </div>
+    </>
   );
 }

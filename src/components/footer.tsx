@@ -25,6 +25,16 @@ function InstagramMark() {
   );
 }
 
+function InstagramLine() {
+  return (
+    <svg className="footer-instagram-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.35" />
+      <circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" strokeWidth="1.35" />
+      <circle cx="17.15" cy="6.85" r="0.85" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Footer({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
   const explore = [
@@ -43,7 +53,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="site-footer day-footer">
-      <div className="wrap footer-grid">
+      <div className="wrap footer-grid" data-reveal="">
         <div className="footer-brand">
           <Logo locale={locale} variant="footer" />
           <div className="footer-brand-copy">
@@ -62,6 +72,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 rel="noreferrer"
               >
                 <InstagramMark />
+                <InstagramLine />
                 <span>Instagram</span>
               </a>
             </div>
