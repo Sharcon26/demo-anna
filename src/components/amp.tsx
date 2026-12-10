@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 
-/** Prata’s ampersand is a script glyph. Draw “&” in the sans face instead. */
+/** Keep “&” in the sans face so it matches the surrounding UI text. */
 export function Amp({ children }: { children: string }) {
   const parts = children.split("&");
   if (parts.length === 1) return children;

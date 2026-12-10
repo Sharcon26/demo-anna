@@ -30,8 +30,8 @@
   --color-warm: var(--warm);
   --color-line: var(--line);
   --color-paper: var(--paper);
-  --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-prata), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
 html {

@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { Golos_Text, Prata } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import "./daylight.css";
 import "./daylight-inner.css";
 
-const golos = Golos_Text({
-  variable: "--font-golos",
+// Brand typography (brandbook p.09): Playfair Display for headings,
+// Montserrat for body copy and UI.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin", "cyrillic"],
+  style: ["normal", "italic"],
 });
 
-const prata = Prata({
-  variable: "--font-prata",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin", "cyrillic"],
-  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://demo-anna-ojxv.vercel.app";
@@ -81,7 +84,7 @@ export default async function RootLayout({
   const locale = (await headers()).get("x-locale") ?? "en";
 
   return (
-    <html lang={locale} className={`${golos.variable} ${prata.variable}`}>
+    <html lang={locale} className={`${montserrat.variable} ${playfair.variable}`}>
       <body className="min-h-screen bg-ivory text-espresso antialiased">{children}</body>
     </html>
   );
