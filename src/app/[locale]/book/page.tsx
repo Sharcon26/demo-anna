@@ -1,5 +1,6 @@
 import { BookForm } from "@/components/book-form";
 import { ClinicAddress } from "@/components/clinic-address";
+import { InnerHero } from "@/components/inner";
 import { clinic, tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { isLocale, pageMeta } from "@/lib/locale";
@@ -32,39 +33,50 @@ export default async function BookPage({
 
   return (
     <main className="dl-inner dl-book">
-      <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.book.kicker}</p>
-        <h1 className="display dl-title">{t.book.title}</h1>
-        <p className="dl-copy">{t.book.lead}</p>
-      </header>
+      <InnerHero title={page.title[raw]} accent={page.accent[raw]} lead={page.lead[raw]} />
 
       <div className="wrap dl-book-grid">
         <BookForm locale={raw} service={service} />
         <aside className="dl-book-support">
-          <p className="eyebrow">{t.book.call}</p>
-          <a href={clinic.phoneHref} className="dl-link">{clinic.phone}</a>
-          <p className="dl-fine">{clinic.timezone[raw]}</p>
-          <p className="dl-copy">
-            <ClinicAddress className="dl-link" stacked={false} />
-          </p>
-          <p className="dl-fine">{clinic.hours[raw]}</p>
-          <figure>
-            <div className="dl-media dl-book-photo">
-              <Image
-                src="/reception.jpg"
-                alt={tx(
-                  "Reception desk and the clinic wordmark.",
-                  "Стойка ресепшен и название клиники.",
-                  "Recepción y el nombre de la clínica.",
-                )[raw]}
-                fill
-                sizes="(min-width: 800px) 25vw, 100vw"
-              />
-            </div>
-            <figcaption className="dl-caption">{t.contact.photoCaption}</figcaption>
+          <figure className="dl-media dl-book-photo">
+            <Image
+              src="/photos/book-portrait.jpg"
+              alt={tx(
+                "Portrait of a woman with dark hair against a rose wall.",
+                "Портрет темноволосой женщины на розовом фоне.",
+                "Retrato de una mujer de pelo oscuro sobre una pared rosa.",
+              )[raw]}
+              fill
+              sizes="(min-width: 800px) 30vw, 100vw"
+            />
           </figure>
+          <div className="dl-book-facts">
+            <div>
+              <p className="day-label">{t.book.call}</p>
+              <a href={clinic.phoneHref} className="display dl-book-phone">{clinic.phone}</a>
+            </div>
+            <div>
+              <p className="day-label">{t.contact.address}</p>
+              <p className="dl-copy"><ClinicAddress className="dl-link" stacked={false} /></p>
+            </div>
+            <div>
+              <p className="day-label">{t.contact.hours}</p>
+              <p className="dl-copy">{clinic.hours[raw]}</p>
+              <p className="dl-fine">{clinic.timezone[raw]}</p>
+            </div>
+          </div>
         </aside>
       </div>
     </main>
   );
 }
+
+const page = {
+  title: tx("Book", "Запись", "Reserva"),
+  accent: tx("your visit.", "на визит.", "tu visita."),
+  lead: tx(
+    "Leave your details and we'll call you back to find a time. Prefer to talk now? Call the clinic.",
+    "Оставьте контакты — мы перезвоним и подберём время. Удобнее сразу поговорить? Позвоните в клинику.",
+    "Deja tus datos y te llamamos para encontrar un horario. ¿Prefieres hablar ya? Llama a la clínica.",
+  ),
+};

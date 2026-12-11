@@ -39,7 +39,6 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
   const explore = [
     [t.nav.services, "/services"],
-    [t.nav.pricing, "/pricing"],
     [t.nav.first, "/first-visit"],
     [t.nav.team, "/team"],
     [t.nav.contact, "/contact"],
@@ -91,11 +90,11 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="footer-nav">
-          <p className="footer-nav-label">{t.nav.services}</p>
+          <p className="footer-nav-label">{t.nav.servicesShort}</p>
           <ul>
             {treatmentGroups.map((group) => (
               <li key={group.id}>
-                <Link href={href(locale, `/services?group=${group.id}`)}>{group.title[locale]}</Link>
+                <Link href={href(locale, `/services#${group.id}`)}>{group.title[locale]}</Link>
               </li>
             ))}
           </ul>

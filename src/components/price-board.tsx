@@ -1,98 +1,134 @@
-import { getService, getServiceOptions, groupServices, treatmentGroups, tx } from "@/lib/content";
+import { Amp } from "@/components/amp";
+import { BookButton } from "@/components/book-modal";
+import { getService, getServiceOptions, groupServices, type TreatmentGroup } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, type Locale } from "@/lib/locale";
-import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-export function PriceBoard({ locale }: { locale: Locale }) {
-  return (
-    <div className="wrap dl-rate-board">
-      <nav className="dl-index-nav" aria-label={tx("Price sections", "Разделы цен", "Secciones de precios")[locale]}>
-        <ul role="list">
-          {treatmentGroups.map((group, index) => (
-            <li key={group.id}>
-              <a href={`#${group.id}`}>
-                <span className="dl-marker" aria-hidden="true">0{index + 1}</span>
-                <span>{group.title[locale]}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {treatmentGroups.map((group, index) => (
-        <section key={group.id} id={group.id} className="dl-rate-group" aria-labelledby={`rate-${group.id}`}>
-          <header className="dl-rate-group-intro">
-            <span className="dl-marker" aria-hidden="true">0{index + 1} /</span>
-            <h2 id={`rate-${group.id}`} className="display dl-heading">{group.title[locale]}</h2>
-            <p className="dl-copy">{group.text[locale]}</p>
-          </header>
-          <ul className="dl-rate-list" role="list">
-            {groupServices(group.id).map((service) => {
-              const options = getServiceOptions(service.slug);
-              return (
-                <li key={service.slug}>
-                  <div className="dl-rate-row">
-                    <h3 className="display dl-subheading">
-                      <Link href={href(locale, `/services/${service.slug}`)}>{service.name[locale]}</Link>
-                    </h3>
-                    <p className="dl-rate-value">
-                      <span className="dl-number">{service.price}</span>
-                      <small>{service.unit[locale]}</small>
-                    </p>
-                  </div>
-                  {options.length > 0 && (
-                    <ul className="dl-option-list" role="list">
-                      {options.map((option) => (
-                        <li key={option.id} className="dl-option-row">
-                          <span>
-                            <strong>{option.name[locale]}</strong>
-                            <small>{option.detail[locale]}</small>
-                          </span>
-                          <span className="dl-option-price">{option.price}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-export function ConsultationRate({ locale }: { locale: Locale }) {
+/** Slim dark band: the consultation fee, one line about it, and the way to book it. */
+export function ConsultStrip({
+  locale,
+  title,
+  line,
+}: {
+  locale: Locale;
+  title: string;
+  line: string;
+}) {
   const service = getService("consultation");
   if (!service) return null;
   const t = getCopy(locale);
   return (
-    <section className="wrap dl-consult" aria-labelledby="consult-rate-title">
-      <div className="dl-consult-leaf">
-        <p className="eyebrow">{t.nav.first}</p>
-        <h2 id="consult-rate-title" className="display dl-heading">{service.name[locale]}</h2>
-        <p className="dl-rate-value">
-          <span className="dl-number">{service.price}</span>
+    <section id="consult" className="dl-consult-strip" aria-labelledby="consult-rate-title">
+      <div className="wrap dl-consult-strip-grid">
+        <div className="dl-consult-strip-copy">
+          <h2 id="consult-rate-title" className="display">{title}</h2>
+          <p>
+            {line} {t.first.creditNote}
+          </p>
+        </div>
+        <p className="dl-consult-strip-price">
+          <span>{service.price}</span>
           <small>{service.unit[locale]}</small>
         </p>
-        <p className="dl-copy">{t.first.creditNote}</p>
-        <Link href={href(locale, "/services/consultation")} className="dl-link">{t.services.learn}</Link>
+        <BookButton service="consultation" className="dl-btn dl-consult-strip-book">
+          {t.service.book}
+          <ArrowRight aria-hidden="true" size={16} />
+        </BookButton>
       </div>
-      <figure className="dl-media dl-consult-photo">
-        <Image
-          src="/reception.jpg"
-          alt={tx(
-            "Reception desk and the clinic wordmark.",
-            "Стойка ресепшен и название клиники.",
-            "Recepción y el nombre de la clínica.",
-          )[locale]}
-          fill
-          sizes="(min-width: 752px) 43vw, 100vw"
-        />
-        <figcaption className="day-image-caption">{t.contact.photoCaption}</figcaption>
-      </figure>
     </section>
+  );
+}
+
+/** Sticky row of section chips. `MenuSpy` marks the one in view with aria-current. */
+export function MenuChips({
+  label,
+  items,
+}: {
+  label: string;
+  items: { id: string; label: string }[];
+}) {
+  return (
+    <nav className="dl-index-nav dl-chips" aria-label={label} data-menu-chips="">
+      <div className="wrap">
+        <ul role="list">
+          {items.map((item) => (
+            <li key={item.id}>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
+/** One group of the menu: a type-only head, then every treatment with its prices open. */
+export function MenuGroup({ locale, group }: { locale: Locale; group: TreatmentGroup }) {
+  return (
+    <section id={group.id} className="dl-menu-group" aria-labelledby={`menu-${group.id}`}>
+      <div className="wrap">
+        <header className="dl-menu-head">
+          <h2 id={`menu-${group.id}`} className="display">
+            <Amp>{group.title[locale]}</Amp>
+          </h2>
+          <p>{group.text[locale]}</p>
+        </header>
+        <ul className="dl-menu-list" role="list">
+          {groupServices(group.id).map((service) => {
+            // Guard: an option that only repeats its parent line adds nothing.
+            const options = getServiceOptions(service.slug).filter(
+              (option) => !(option.price === service.price && option.name[locale] === service.name[locale]),
+            );
+            return (
+              <li key={service.slug} className="dl-menu-item">
+                <div className="dl-menu-main">
+                  <h3 className="display dl-menu-name">
+                    <Link href={href(locale, `/services/${service.slug}`)}>
+                      <NameWithArrow name={service.name[locale]} />
+                    </Link>
+                  </h3>
+                  <p className="dl-menu-summary">{service.summary[locale]}</p>
+                </div>
+                <p className="dl-menu-price">
+                  <span>{service.price}</span>
+                  <small>{service.unit[locale]}</small>
+                </p>
+                {options.length > 0 ? (
+                  <ul className="dl-menu-options" role="list">
+                    {options.map((option) => (
+                      <li key={option.id}>
+                        <span>
+                          <strong>{option.name[locale]}</strong>
+                          <small>{option.detail[locale]}</small>
+                        </span>
+                        <span className="dl-menu-option-price">{option.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Keeps the arrow glued to the last word, so it never wraps onto a line of its own. */
+function NameWithArrow({ name }: { name: string }) {
+  const cut = name.lastIndexOf(" ");
+  const head = cut > 0 ? name.slice(0, cut + 1) : "";
+  const tail = cut > 0 ? name.slice(cut + 1) : name;
+  return (
+    <>
+      {head ? <Amp>{head}</Amp> : null}
+      <span className="dl-menu-name-tail">
+        <Amp>{tail}</Amp>
+        <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.5} />
+      </span>
+    </>
   );
 }

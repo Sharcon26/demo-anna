@@ -1,4 +1,6 @@
+import { Amp } from "@/components/amp";
 import { BookButton } from "@/components/book-modal";
+import { InlineLink, InnerClose } from "@/components/inner";
 import {
   getService,
   getServiceDetail,
@@ -11,6 +13,7 @@ import {
 } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, isLocale, locales, pageMeta, type Locale } from "@/lib/locale";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,19 +61,19 @@ const images: Record<string, { src: string; alt: L10n }> = {
     ),
   },
   "facial-balancing": {
-    src: "/photos/svc-dermal-fillers.webp",
+    src: "/photos/model-full.webp",
     alt: tx(
-      "Profile portrait used for facial balancing assessment.",
-      "Портрет в профиль — для оценки баланса лица.",
-      "Retrato de perfil para evaluar el equilibrio facial.",
+      "Portrait of a woman looking over her shoulder.",
+      "Портрет женщины, смотрящей через плечо.",
+      "Retrato de una mujer mirando por encima del hombro.",
     ),
   },
   collagen: {
-    src: "/photos/svc-skin-boosters.webp",
+    src: "/photos/start-band.webp",
     alt: tx(
-      "Close view of skin texture.",
-      "Крупный план текстуры кожи.",
-      "Primer plano de la textura de la piel.",
+      "A face half-hidden behind pale fabric.",
+      "Лицо, наполовину скрытое светлой тканью.",
+      "Un rostro medio oculto tras una tela clara.",
     ),
   },
   body: {
@@ -137,13 +140,32 @@ export default async function ServicePage({
       )
   ).slice(0, 3);
   const sections = [
-    { id: "approach", name: t.service.approach },
     ...(options.length ? [{ id: "options", name: t.services.options }] : []),
+    { id: "approach", name: t.service.approach },
     { id: "concerns", name: t.service.chosen },
     { id: "visit", name: t.service.visit },
     { id: "aftercare", name: t.service.aftercare },
     { id: "questions", name: t.service.questions },
   ];
+
+  const focus = (slugName: string) =>
+    slugName === "lip-filler"
+      ? "object-[22%_42%]"
+      : slugName === "dermal-fillers"
+        ? "object-[center_28%]"
+        : slugName === "facial-balancing"
+          ? "object-[center_20%]"
+          : slugName === "collagen"
+            ? "object-[center_55%]"
+            : slugName === "skin-boosters"
+              ? "object-[32%_38%]"
+          : slugName === "consultation"
+            ? "object-[center_40%]"
+            : slugName === "body"
+              ? "object-[center_30%]"
+              : slugName === "iv-therapy"
+                ? "object-[45%_center]"
+                : "object-center";
 
   return (
     <main className="dl-inner dl-detail">
@@ -153,7 +175,7 @@ export default async function ServicePage({
           {group ? (
             <>
               <span aria-hidden="true">/</span>
-              <Link href={href(locale, `/services?group=${group.id}#catalog`)}>{group.title[locale]}</Link>
+              <Link href={href(locale, `/services#${group.id}`)}>{group.title[locale]}</Link>
             </>
           ) : null}
           <span aria-hidden="true">/</span>
@@ -163,20 +185,28 @@ export default async function ServicePage({
 
       <header className={`wrap dl-detail-stage${image ? " dl-detail-illustrated" : ""}`}>
         <div className="dl-detail-copy">
-          <h1 className="display dl-title">{service.name[locale]}</h1>
-          <p className="dl-copy">{service.summary[locale]}</p>
-          <div className="dl-detail-rate">
-            <p className="dl-marker">{service.slug === "consultation" ? t.first.feeLabel : t.service.price}</p>
-            <p className="dl-rate-value">
-              <span className="dl-number">{service.price}</span>
-              <small>{service.unit[locale]}</small>
-            </p>
-          </div>
-          <div className="dl-actions">
-            <BookButton service={service.slug} className="btn">{t.service.book}</BookButton>
-            <Link href={href(locale, group ? `/pricing#${group.id}` : "/pricing#consult-rate-title")} className="dl-link">
-              {t.nav.pricing}
-            </Link>
+          <h1 className="display dl-hero-title dl-detail-title">
+            <Amp>{service.name[locale]}</Amp>
+          </h1>
+          <p className="dl-hero-lead">{service.summary[locale]}</p>
+          <p className="dl-detail-rate">
+            <span className="day-label">{t.service.price}</span>
+            <span className="dl-number">{service.price}</span>
+            <small>{service.unit[locale]}</small>
+          </p>
+          <div className="dl-close-actions">
+            <BookButton service={service.slug} className="dl-btn">
+              {t.service.book}
+              <ArrowRight aria-hidden="true" size={16} />
+            </BookButton>
+            {options.length ? (
+              <a href="#options" className="day-inline">
+                {t.service.allPrices}
+                <ArrowRight aria-hidden="true" size={16} />
+              </a>
+            ) : service.slug === "consultation" ? (
+              <InlineLink locale={locale} to="/first-visit">{t.nav.first}</InlineLink>
+            ) : null}
           </div>
         </div>
         {image ? (
@@ -187,21 +217,7 @@ export default async function ServicePage({
               fill
               priority
               sizes="(min-width: 800px) 46vw, 100vw"
-              className={
-                service.slug === "lip-filler"
-                  ? "object-[22%_42%]"
-                  : service.slug === "dermal-fillers" || service.slug === "facial-balancing"
-                    ? "object-[center_28%]"
-                    : service.slug === "skin-boosters" || service.slug === "collagen"
-                      ? "object-[32%_38%]"
-                      : service.slug === "consultation"
-                        ? "object-[center_40%]"
-                        : service.slug === "body"
-                          ? "object-[center_30%]"
-                          : service.slug === "iv-therapy"
-                            ? "object-[45%_center]"
-                            : "object-center"
-              }
+              className={focus(service.slug)}
             />
             {service.slug === "consultation" && (
               <figcaption className="day-image-caption">{t.contact.photoCaption}</figcaption>
@@ -210,114 +226,130 @@ export default async function ServicePage({
         ) : null}
       </header>
 
-      <div className="wrap dl-detail-grid">
-        <nav className="dl-detail-index" aria-label={t.services.learn}>
-          <p className="dl-marker">{t.services.learn}</p>
-          <ul role="list">
-            {sections.map((section) => (
-              <li key={section.id}><a href={`#${section.id}`}>{section.name}</a></li>
-            ))}
-          </ul>
-        </nav>
-        <article className="dl-detail-article">
-          <section id="approach">
-            <h2 className="eyebrow">{t.service.approach}</h2>
-            <p className="display dl-subheading dl-detail-deck">{detail.promise[locale]}</p>
-            <p className="dl-copy">{service.body[locale]}</p>
-          </section>
+      <nav className="dl-index-nav dl-detail-index" aria-label={t.services.learn}>
+        <ul role="list" className="wrap">
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`}>{section.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-          {options.length ? (
-            <section id="options">
-              <h2 className="display dl-subheading">{t.services.options}</h2>
-              <ul className="dl-option-list" role="list">
-                {options.map((item) => (
-                  <li key={item.id} className="dl-option-row">
-                    <span>
-                      <strong>{item.name[locale]}</strong>
-                      <small>{item.detail[locale]}</small>
-                    </span>
-                    <span className="dl-option-price">{item.price}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <section id="concerns">
-            <h2 className="display dl-subheading">{t.service.chosen}</h2>
-            <ul className="dl-bullets" role="list">
-              {service.chosen[locale].map((item) => (
-                <li key={item}>{item}</li>
+      <article className="wrap dl-detail-article">
+        {options.length ? (
+          <section id="options">
+            <h2 className="display dl-subheading">{t.services.options}</h2>
+            <ul className="dl-option-list" role="list">
+              {options.map((item) => (
+                <li key={item.id} className="dl-option-row">
+                  <span>
+                    <strong>{item.name[locale]}</strong>
+                    <small>{item.detail[locale]}</small>
+                  </span>
+                  <span className="dl-option-price">{item.price}</span>
+                </li>
               ))}
             </ul>
           </section>
+        ) : null}
 
-          <section id="visit">
-            <h2 className="display dl-subheading">{t.service.visit}</h2>
-            <ol className="dl-steps" role="list">
-              {detail.visit[locale].map((step, index) => (
-                <li key={step}>
-                  <span className="dl-marker" aria-hidden="true">0{index + 1}</span>
-                  <p className="dl-copy">{step}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+        <section id="approach" className="dl-detail-lead">
+          <h2 className="day-label">{t.service.approach}</h2>
+          <div>
+            <p className="display dl-detail-deck">{detail.promise[locale]}</p>
+            <p className="dl-copy">{service.body[locale]}</p>
+          </div>
+        </section>
 
-          <section id="aftercare">
-            <h2 className="display dl-subheading">{t.service.aftercare}</h2>
-            <p className="dl-copy">{detail.aftercare[locale]}</p>
-          </section>
+        <section id="concerns">
+          <h2 className="display dl-subheading">{t.service.chosen}</h2>
+          <ul className="dl-bullets" role="list">
+            {service.chosen[locale].map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
 
-          <section id="questions">
-            <h2 className="display dl-subheading">{t.service.questions}</h2>
-            <div className="dl-faq">
-              {service.faqs[locale].map((item) => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p className="dl-copy">{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        </article>
-
-      </div>
-
-      {related.length ? (
-        <section className="wrap dl-related">
-          <h2 className="display dl-subheading">{t.service.related}</h2>
-          <ul className="dl-related-list" role="list">
-            {related.map((item) => (
-              <li key={item.slug}>
-                <Link href={href(locale, `/services/${item.slug}`)}>
-                  <span>{item.name[locale]}</span>
-                  <span className="dl-arrow" aria-hidden="true">↗</span>
-                </Link>
+        <section id="visit">
+          <h2 className="display dl-subheading">{t.service.visit}</h2>
+          <ol className="dl-steps" role="list">
+            {detail.visit[locale].map((step, index) => (
+              <li key={step}>
+                <span className="day-number" aria-hidden="true">0{index + 1}</span>
+                <p className="dl-copy">{step}</p>
               </li>
             ))}
+          </ol>
+        </section>
+
+        <section id="aftercare">
+          <h2 className="display dl-subheading">{t.service.aftercare}</h2>
+          <p className="dl-copy">{detail.aftercare[locale]}</p>
+        </section>
+
+        <section id="questions">
+          <h2 className="display dl-subheading">{t.service.questions}</h2>
+          <div className="dl-faq">
+            {service.faqs[locale].map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p className="dl-copy">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </article>
+
+      {related.length ? (
+        <section className="wrap dl-related" aria-labelledby="related-title">
+          <h2 id="related-title" className="display dl-related-title">{t.service.related}</h2>
+          <ul className="dl-related-cards" role="list">
+            {related.map((item) => {
+              const picture = images[item.slug];
+              return (
+                <li key={item.slug}>
+                  <Link href={href(locale, `/services/${item.slug}`)}>
+                    {picture ? (
+                      <span className="dl-related-photo">
+                        <Image src={picture.src} alt="" fill sizes="(min-width: 760px) 30vw, 100vw" className={focus(item.slug)} />
+                      </span>
+                    ) : null}
+                    <span className="dl-related-name">
+                      <span>
+                        <Amp>{item.name[locale]}</Amp>
+                      </span>
+                      <ArrowUpRight aria-hidden="true" size={18} />
+                    </span>
+                    <span className="dl-related-price">
+                      {item.price} <small>{item.unit[locale]}</small>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}
 
-      <section className="dl-end">
-        <div className="wrap dl-end-grid">
-          <div>
-            <p className="eyebrow">{t.services.closeKicker}</p>
-            <h2 className="display dl-heading">{t.service.closeTitle}</h2>
-            <p className="dl-copy">{t.service.closeBody}</p>
-            <p className="dl-fine">{t.service.note}</p>
-          </div>
-          <div className="dl-actions">
-            <BookButton service={service.slug} className="btn">
-              {t.service.book}
-            </BookButton>
-            <Link href={href(locale, "/first-visit")} className="dl-link">
-              {t.nav.first}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <InnerClose
+        locale={locale}
+        title={closeCopy.title[locale]}
+        accent={closeCopy.accent[locale]}
+        body={t.service.closeBody}
+        note={t.service.note}
+        service={service.slug}
+        link={{ href: "/first-visit", label: t.nav.first }}
+        image="/photos/new-3.JPG"
+        imageAlt={closeCopy.alt[locale]}
+        focus="50% 22%"
+      />
     </main>
   );
 }
+
+const closeCopy = {
+  title: tx("Ready to talk", "Готовы обсудить", "¿Hablamos"),
+  accent: tx("it through?", "свой план?", "de tu plan?"),
+  alt: tx("Two women leaning together in a bright studio.", "Две женщины рядом в светлой студии.", "Dos mujeres juntas en un estudio luminoso."),
+};

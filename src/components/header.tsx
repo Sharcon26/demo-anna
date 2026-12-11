@@ -12,8 +12,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
-const treatments = tx("Treatments", "Процедуры", "Tratamientos");
-const allTreatments = tx("All treatments", "Все процедуры", "Todos los tratamientos");
+const allTreatments = tx("All treatments & prices", "Все процедуры и цены", "Todos los tratamientos y precios");
 
 export function Header({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
@@ -38,7 +37,6 @@ export function Header({ locale }: { locale: Locale }) {
   }
 
   const links = [
-    [t.nav.pricing, "/pricing"],
     [t.nav.first, "/first-visit"],
     [t.nav.team, "/team"],
     [t.nav.contact, "/contact"],
@@ -103,7 +101,10 @@ export function Header({ locale }: { locale: Locale }) {
               data-current={pathname.startsWith(href(locale, "/services")) || undefined}
               ref={trigger} aria-expanded={menu} aria-controls={menuId} onClick={() => setMenu(!menu)}
             >
-              {treatments[locale]}<ChevronDown aria-hidden="true" size={13} />
+              {/* The full label wraps in RU/ES between the desktop-nav breakpoint and 1200px; show the short one there. */}
+              <span className="day-nav-long max-[1200px]:hidden">{t.nav.services}</span>
+              <span className="day-nav-short hidden max-[1200px]:inline">{t.nav.servicesShort}</span>
+              <ChevronDown aria-hidden="true" size={13} />
             </button>
             <div className="day-mega" id={menuId} hidden={!menu}>
               <div className="wrap">
@@ -113,7 +114,7 @@ export function Header({ locale }: { locale: Locale }) {
                 <div className="day-mega-grid">
                   {treatmentGroups.map((group) => (
                     <div key={group.id}>
-                      <Link className="day-mega-heading" href={href(locale, `/services?group=${group.id}`)} onClick={() => setMenu(false)}>
+                      <Link className="day-mega-heading" href={href(locale, `/services#${group.id}`)} onClick={() => setMenu(false)}>
                         <Amp>{group.title[locale]}</Amp><ArrowUpRight aria-hidden="true" size={14} />
                       </Link>
                       <ul>
@@ -167,11 +168,11 @@ export function Header({ locale }: { locale: Locale }) {
     </header>
     <div ref={sheet} className={`day-nav-sheet${open ? " is-open" : ""}`} id={sheetId} aria-hidden={!open} inert={!open}>
         <nav className="wrap day-nav-sheet-inner" aria-label={t.nav.menu}>
-          <Link className="display day-sheet-link" style={{ "--i": 0 }} href={href(locale, "/services")} onClick={() => setOpen(false)}>{treatments[locale]}</Link>
+          <Link className="display day-sheet-link" style={{ "--i": 0 }} href={href(locale, "/services")} onClick={() => setOpen(false)}>{t.nav.services}</Link>
           <ul className="day-sheet-groups day-sheet-link" style={{ "--i": 1 }}>
             {treatmentGroups.map((group) => (
               <li key={group.id}>
-                <Link href={href(locale, `/services?group=${group.id}`)} onClick={() => setOpen(false)}>{group.title[locale]}</Link>
+                <Link href={href(locale, `/services#${group.id}`)} onClick={() => setOpen(false)}>{group.title[locale]}</Link>
               </li>
             ))}
           </ul>

@@ -3,8 +3,8 @@
 import { getService, treatmentGroups } from "@/lib/content";
 import { localeFromPath, switchLocale, type Locale } from "@/lib/locale";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 
 const options: { locale: Locale; label: string; short: string }[] = [
   { locale: "en", label: "English", short: "EN" },
@@ -20,6 +20,7 @@ export function LocaleSwitch({
   variant?: "dropdown" | "sheet";
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const search = useSearchParams();
   const current = localeFromPath(pathname);
   const active = options.find((item) => item.locale === current) ?? options[0];
@@ -37,6 +38,15 @@ export function LocaleSwitch({
     : route === "/book" && service && getService(service)
       ? `?service=${encodeURIComponent(service)}`
       : "";
+
+  /** On the menu page, carry the section the reader is looking at (#laser) into the other language. */
+  const keepHash = (event: ReactMouseEvent<HTMLAnchorElement>, target: string) => {
+    const hash = window.location.hash;
+    if (route !== "/services" || !/^#[\w-]+$/.test(hash)) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    router.push(`${target}${hash}`);
+  };
 
   if (seenPath !== pathname) {
     setSeenPath(pathname);
@@ -78,6 +88,7 @@ export function LocaleSwitch({
                 hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
                 aria-current={selected ? "true" : undefined}
                 className={`locale-sheet-link${selected ? " is-current" : ""}`}
+                onClick={(event) => keepHash(event, `${switchLocale(pathname, item.locale)}${query}`)}
               >
                 <span className="locale-sheet-code">{item.short}</span>
                 <span className="locale-sheet-name">{item.label}</span>
@@ -118,7 +129,10 @@ export function LocaleSwitch({
                   hrefLang={item.locale === "es" ? "es-US" : item.locale === "en" ? "en-US" : "ru"}
                   aria-current={selected ? "true" : undefined}
                   className={selected ? "is-current" : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    setOpen(false);
+                    keepHash(event, `${switchLocale(pathname, item.locale)}${query}`);
+                  }}
                 >
                   {item.label}
                 </Link>

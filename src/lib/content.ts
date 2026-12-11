@@ -19,7 +19,6 @@ export const clinic = {
   instagram: "https://www.instagram.com/medyouspa/",
   maps: `https://www.google.com/maps/search/?api=1&query=${clinicMapsQuery}`,
   mapEmbed: `https://maps.google.com/maps?q=${clinicMapsQuery}&z=15&hl=en&output=embed`,
-  opensOn: tx("December 6, 2026", "6 декабря 2026", "6 de diciembre de 2026"),
   hours: tx(
     "Mon, Tue, Thu, Sat · from 10 AM, by appointment",
     "Пн, вт, чт, сб · с 10:00, по записи",
@@ -521,40 +520,40 @@ export type ServiceDetail = {
 
 const defaultServiceDetail: ServiceDetail = {
   promise: tx(
-    "The plan is built around your features and goals — not a fixed menu of looks.",
-    "План собираем под ваши черты и задачи — не по готовому шаблону «как у всех».",
-    "El plan se arma a partir de tus rasgos y objetivos, no de un menú fijo de looks.",
+    "We plan from you — your goals, your health, what you’ve had before — not from a menu.",
+    "План строим от вас: ваши цели, здоровье и то, что уже делали, — а не от меню.",
+    "Planificamos a partir de ti: tus objetivos, tu salud y lo que te hayas hecho antes, no de un menú.",
   ),
   visit: {
     en: [
-      "Consultation first: history, goals and a look at the area.",
-      "A clear plan and full cost before anything begins.",
-      "Treatment only if you want it the same day.",
+      "First we talk: your goals, your health, anything you’ve had done before.",
+      "Then we look at the area and tell you what we’d do and what it costs.",
+      "Treatment the same day only if you want it.",
     ],
     ru: [
-      "Сначала консультация: анамнез, задачи и осмотр зоны.",
-      "Понятный план и полная стоимость — до любой манипуляции.",
+      "Сначала разговор: ваши цели, здоровье и процедуры, которые уже делали.",
+      "Потом осматриваем зону и говорим, что бы мы сделали и сколько это стоит.",
       "Процедура в тот же день — только если вы этого хотите.",
     ],
     es: [
-      "Primero la consulta: historial, objetivos y evaluación de la zona.",
-      "Un plan claro y el costo completo antes de empezar.",
-      "Tratamiento el mismo día solo si tú lo quieres.",
+      "Primero hablamos: tus objetivos, tu salud y lo que te hayas hecho antes.",
+      "Después revisamos la zona y te decimos qué haríamos y cuánto cuesta.",
+      "Tratamiento el mismo día solo si tú quieres.",
     ],
   },
   aftercare: tx(
-    "You’ll leave with aftercare notes for the first hours and days. Follow-up stays with the clinic if something needs a check.",
-    "После процедуры даём памятку на первые часы и дни. Если нужен контроль — остаётесь на связи с клиникой.",
-    "Te vas con indicaciones para las primeras horas y días. El seguimiento queda con la clínica si hace falta una revisión.",
+    "You leave knowing what to do for the first hours and days. If something needs a look, the same team sees you.",
+    "Вы уходите с понятными рекомендациями на первые часы и дни. Если что-то нужно проверить, вас смотрит та же команда.",
+    "Te vas sabiendo qué hacer las primeras horas y días. Si algo necesita una revisión, te ve el mismo equipo.",
   ),
 };
 
 const serviceDetails: Record<string, ServiceDetail> = {
   neurotoxins: {
     promise: tx(
-      "Neurotoxin here is about refinement, not reinvention — softening lines while keeping expression that still looks like you.",
-      "Нейротоксин у нас — про уточнение, а не «другое лицо»: смягчаем морщины и сохраняем мимику, похожую на вас.",
-      "La neurotoxina aquí es refinamiento, no reinventarte: suavizar líneas y conservar una expresión que siga pareciéndose a ti.",
+      "Softer lines, the same expressions.",
+      "Морщины мягче, мимика та же.",
+      "Líneas más suaves, la misma expresión.",
     ),
     visit: {
       en: [
@@ -581,9 +580,9 @@ const serviceDetails: Record<string, ServiceDetail> = {
   },
   "dermal-fillers": {
     promise: tx(
-      "Fillers are used with restraint — volume and contour where it supports your face, not a one-size template.",
-      "Филлеры ставим сдержанно: объём и контур там, где это поддерживает лицо, а не по одному шаблону.",
-      "Los rellenos se usan con mesura: volumen y contorno donde apoyan tu rostro, no con una plantilla única.",
+      "Volume only where your face needs it. If less will do, we’ll say so.",
+      "Объём только там, где он нужен вашему лицу. Если хватит меньшего, мы так и скажем.",
+      "Volumen solo donde tu rostro lo necesita. Si basta con menos, te lo diremos.",
     ),
     visit: {
       en: [
@@ -610,25 +609,25 @@ const serviceDetails: Record<string, ServiceDetail> = {
   },
   "lip-filler": {
     promise: tx(
-      "Lips are planned for your face — definition, hydration or volume, without chasing a trend shape that doesn’t suit you.",
-      "Губы планируем под ваше лицо: контур, увлажнение или объём — без формы «как в тренде», если она вам не идёт.",
-      "Los labios se planifican para tu rostro: definición, hidratación o volumen, sin una forma de moda que no te sienta.",
+      "Lips that fit your face, not the shape that’s trending.",
+      "Губы под ваше лицо, а не под модную форму.",
+      "Labios que van con tu rostro, no con la forma de moda.",
     ),
     visit: {
       en: [
         "We look at lip border, volume and how the mouth moves when you speak and smile.",
-        "You choose a look from the listed options — or we recommend a quieter start.",
-        "A lip flip, if discussed, is neurotoxin only and adds no filler volume.",
+        "You pick one of the options above, or we suggest starting smaller.",
+        "If we talk about a lip flip: it is neurotoxin only, with no filler and no added volume.",
       ],
       ru: [
         "Смотрим кайму, объём и то, как рот двигается в речи и улыбке.",
-        "Выбираете формат из прайса — или начинаем с более спокойного варианта.",
-        "Lip flip, если обсуждаем, — только нейротоксин, без объёма филлера.",
+        "Вы выбираете вариант из списка выше — или мы предлагаем начать скромнее.",
+        "Если речь о lip flip — это только нейротоксин, филлер и объём не добавляются.",
       ],
       es: [
         "Miramos el borde, el volumen y cómo se mueve la boca al hablar y sonreír.",
-        "Eliges un look de la lista — o empezamos con un cambio más discreto.",
-        "Un lip flip, si se habla, es solo neurotoxina y no añade volumen de relleno.",
+        "Eliges una de las opciones de arriba, o te sugerimos empezar con menos.",
+        "Si hablamos de un lip flip: es solo neurotoxina, sin relleno ni volumen añadido.",
       ],
     },
     aftercare: tx(
@@ -658,9 +657,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "injectables",
     title: tx("Injectables", "Инъекции", "Inyectables"),
     text: tx(
-      "Botox and fillers, planned around your features.",
-      "Ботокс и филлеры — под ваши черты, не по шаблону.",
-      "Bótox y rellenos, pensados para tus rasgos.",
+      "Botox, fillers and lips, dosed for your face.",
+      "Ботокс, филлеры и губы — в дозе под ваше лицо.",
+      "Bótox, rellenos y labios, en la dosis que pide tu rostro.",
     ),
     image: "/photos/svc-dermal-fillers.webp",
     focus: "object-[center_28%]",
@@ -671,9 +670,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "skin",
     title: tx("Skin", "Кожа", "Piel"),
     text: tx(
-      "Skin quality and hydration — not a new face shape.",
-      "Качество и увлажнение кожи — без новой формы лица.",
-      "Calidad e hidratación de la piel — sin cambiar el rostro.",
+      "Boosters and PRP for hydration and texture. Your features stay as they are.",
+      "Бустеры и PRP для увлажнения и текстуры. Черты лица не меняются.",
+      "Boosters y PRP para hidratación y textura. Tus rasgos no cambian.",
     ),
     image: "/photos/svc-skin-boosters.webp",
     focus: "object-[32%_38%]",
@@ -684,9 +683,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "laser",
     title: tx("Laser & skin technology", "Лазер и технологии кожи", "Láser y tecnología de la piel"),
     text: tx(
-      "Tone, redness, acne and texture — when it fits.",
-      "Тон, покраснение, акне и текстура — когда это уместно.",
-      "Tono, rojez, acné y textura — cuando conviene.",
+      "One laser for the skin, used only after we have looked at it.",
+      "Один лазер для кожи — и только после того, как мы её посмотрим.",
+      "Un láser para la piel, y solo después de revisarla.",
     ),
     image: "/photos/svc-aerolase-laser.webp",
     focus: "object-center",
@@ -701,9 +700,9 @@ export const treatmentGroups: TreatmentGroup[] = [
     id: "wellness",
     title: tx("Wellness & body", "Восстановление и тело", "Bienestar y cuerpo"),
     text: tx(
-      "IV recovery and local contour — for the body, not a weight-loss plan.",
-      "IV и локальный контур — для тела, не программа похудения.",
-      "IV y contorno local — para el cuerpo, no un plan para bajar de peso.",
+      "IV drips and work on small areas of the body.",
+      "Капельницы и работа с небольшими зонами тела.",
+      "Sueros IV y trabajo en zonas pequeñas del cuerpo.",
     ),
     image: "/photos/wellness-calm.webp",
     focus: "object-[center_35%]",
@@ -735,19 +734,19 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "tox-vip",
       name: tx("VIP master injector", "VIP master injector", "VIP master injector"),
-      detail: tx("Per unit, when booked with a VIP master injector.", "За единицу при записи к VIP master injector.", "Por unidad si agendas con un VIP master injector."),
+      detail: tx("Per unit, if you book the VIP master injector.", "За единицу, если записываетесь к VIP master injector.", "Por unidad, si reservas con el VIP master injector."),
       price: "$16",
     },
     {
       id: "tox-frown-forehead",
       name: tx("Frown lines and forehead", "Межбровье и лоб", "Entrecejo y frente"),
-      detail: tx("A defined area package.", "Фиксированный пакет на выбранную зону.", "Paquete fijo para una zona concreta."),
+      detail: tx("Both areas, one set price.", "Обе зоны, одна цена.", "Las dos zonas, un solo precio."),
       price: "$600",
     },
     {
       id: "tox-crows",
       name: tx("Crow’s feet", "«Гусиные лапки»", "Patas de gallo"),
-      detail: tx("Eye area.", "Зона глаз.", "Zona de los ojos."),
+      detail: tx("The lines at the outer corners of the eyes.", "Морщинки во внешних уголках глаз.", "Las líneas del rabillo del ojo."),
       price: "$300",
     },
     {
@@ -759,7 +758,7 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "tox-full-face",
       name: tx("Full face tox", "Full face tox", "Full face tox"),
-      detail: tx("Face, platysma and trapezius.", "Лицо, платизма и трапеция.", "Rostro, platisma y trapecio."),
+      detail: tx("Face, plus the neck bands (platysma) and the trapezius.", "Лицо, а также шея (платизма) и трапеция.", "Rostro, más las bandas del cuello (platisma) y el trapecio."),
       price: "$2,000",
     },
   ],
@@ -767,7 +766,7 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "filler-area",
       name: tx("Jawline, cheeks or chin", "Челюсть, скулы или подбородок", "Mandíbula, mejillas o mentón"),
-      detail: tx("Augmentation of one area.", "Коррекция одной зоны.", "Aumento de una zona."),
+      detail: tx("Price for one area.", "Цена за одну зону.", "Precio por una zona."),
       price: "$1,500",
     },
   ],
@@ -781,13 +780,13 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "lips-kiss",
       name: tx("Lips to Kiss", "Lips to Kiss", "Lips to Kiss"),
-      detail: tx("A fuller planned shape.", "Более выраженный, заранее спланированный объём.", "Una forma más voluminosa, planificada de antemano."),
+      detail: tx("Fuller, with the shape planned first.", "Объёмнее, форма продумана заранее.", "Más volumen, con la forma planificada antes."),
       price: "$750",
     },
     {
       id: "lips-russian",
       name: tx("Russian Lips", "Russian Lips", "Russian Lips"),
-      detail: tx("Only if the lip shape is a candidate.", "Только если форма губ для этой техники подходит.", "Solo si la forma de tus labios es adecuada para esta técnica."),
+      detail: tx("Only if your lip shape suits this technique.", "Только если форма губ подходит для этой техники.", "Solo si la forma de tus labios encaja con esta técnica."),
       price: "$1,200",
     },
   ],
@@ -795,13 +794,13 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "boosters",
       name: tx("Skin boosters", "Скинбустеры", "Skin boosters"),
-      detail: tx("Listed from, depending on the area.", "В прайсе от… — зависит от зоны.", "Desde el precio publicado, según la zona."),
+      detail: tx("Price depends on the area.", "Цена зависит от зоны.", "El precio depende de la zona."),
       price: "$400",
     },
     {
       id: "prp",
       name: tx("PRP & vitamin combinations", "PRP и витаминные сочетания", "PRP y combinaciones de vitaminas"),
-      detail: tx("Listed from.", "В прайсе — от указанной суммы.", "Desde el precio publicado."),
+      detail: tx("Your own plasma, on its own or with vitamins.", "Ваша собственная плазма — отдельно или с витаминами.", "Tu propio plasma, solo o con vitaminas."),
       price: "$400",
     },
   ],
@@ -827,7 +826,7 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "iv-longevity",
       name: tx("Signature longevity", "Signature longevity", "Signature longevity"),
-      detail: tx("A premium multinutrient blend.", "Расширенный состав.", "Una mezcla premium."),
+      detail: tx("A broader blend of nutrients.", "Расширенный состав.", "Una mezcla más amplia de nutrientes."),
       price: "$495",
     },
     {
@@ -841,7 +840,7 @@ export const servicePriceOptions: Record<string, ServicePriceOption[]> = {
     {
       id: "body-fat",
       name: tx("Fat-dissolving, small area", "Липолитик, небольшая зона", "Lipolítico, zona pequeña"),
-      detail: tx("Chin, abdomen or a similar pocket. Not weight loss.", "Подбородок, живот или похожая локальная зона. Это не снижение веса.", "Mentón, abdomen o una zona similar. No es para bajar de peso."),
+      detail: tx("Chin, abdomen or a similar small pocket.", "Подбородок, живот или похожая небольшая зона.", "Mentón, abdomen u otra zona pequeña parecida."),
       price: "$250–$1,000",
     },
     {

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/content";
 import { getCopy } from "@/lib/copy";
 import { href, isLocale, locales, pageMeta } from "@/lib/locale";
 import type { Metadata } from "next";
@@ -29,6 +30,8 @@ export async function generateMetadata({
   return pageMeta(locale, `/policies/${slug}`, title, title);
 }
 
+const plain = tx("in plain words.", "простыми словами.", "en palabras simples.");
+
 export default async function PolicyPage({
   params,
 }: {
@@ -54,9 +57,11 @@ export default async function PolicyPage({
 
   return (
     <main className="dl-inner dl-policy">
-      <header className="wrap dl-masthead">
-        <p className="eyebrow">{t.footer.legal}</p>
-        <h1 className="display dl-title">{title}</h1>
+      <header className="wrap dl-hero dl-policy-hero">
+        <h1 className="display dl-hero-title">
+          <span>{title}</span>
+          <mark>{plain[raw]}</mark>
+        </h1>
       </header>
       <div className="wrap dl-policy-grid">
         <article className="dl-policy-text">
@@ -65,6 +70,7 @@ export default async function PolicyPage({
           ))}
         </article>
         <nav className="dl-policy-nav" aria-label={t.footer.legal}>
+          <p className="day-label">{t.footer.legal}</p>
           <ul role="list">
             {slugs.map((item) => (
               <li key={item}>
