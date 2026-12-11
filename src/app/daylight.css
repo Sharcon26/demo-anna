@@ -2054,6 +2054,11 @@ html:is([lang="ru"], [lang="es"]) .day-cover h1 {
     line-height: 1.08;
   }
 
+  /* The base ivory hover is for the title over the photo; here the card is light. */
+  .day-treatment h3 a:hover {
+    color: var(--accent);
+  }
+
   .day-treatment h3 .day-number {
     color: var(--accent);
   }
